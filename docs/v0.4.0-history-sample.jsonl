@@ -1,0 +1,11 @@
+{"ts":"2026-12-19T17:04:22+08:00","ms":640,"ev":"boot","fw":"0.4.0","reset":11,"heap":171636,"wifi":1,"deepseek":1,"xixiapi":1,"anim":1,"lang":0,"tz_min":480,"poll_s":300}
+{"ts":"2026-12-19T17:04:22+08:00","ms":644,"ev":"wifi","configured":1,"connected":0}
+{"ts":"2026-12-19T17:04:22+08:00","ms":644,"ev":"balance","src":"deepseek","state":"stale"}
+{"ts":"2026-12-19T17:04:22+08:00","ms":645,"ev":"balance","src":"xixiapi","state":"stale"}
+{"ts":"2026-12-19T17:04:25+08:00","ms":3719,"ev":"wifi","configured":1,"connected":1}
+{"ts":"2026-12-19T17:04:25+08:00","ms":3721,"ev":"time_sync","epoch":1797671065,"rtc_write":1}
+{"ts":"2026-12-19T17:04:25+08:00","ms":3722,"ev":"balance","src":"deepseek","state":"fetching"}
+{"ts":"2026-12-19T17:04:25+08:00","ms":4249,"ev":"balance","src":"deepseek","state":"fresh","usable":1,"amount":"7.08","cur":"CNY","fetched_at":1797671065}
+{"ts":"2026-12-19T17:04:25+08:00","ms":4548,"ev":"balance","src":"xixiapi","state":"fetching"}
+{"ts":"2026-12-19T17:04:27+08:00","ms":6025,"ev":"balance","src":"xixiapi","state":"fresh","usable":1,"amount":"14.598292","cur":"USD","fetched_at":1797671067}
+{"ts":"2026-12-19T17:04:27+08:00","ms":6303,"ev":"wifi","configured":1,"connected":0}

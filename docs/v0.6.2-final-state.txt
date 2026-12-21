@@ -1,0 +1,8 @@
+# Final v0.6.2 read-only state after wider-digit/rounded-API-card firmware upload (approx 22:19 +08).
+# Sampling keeps running every 30 s, so log byte count grows.
+...
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[cfg] wifi=SET deepseek=SET xixiapi=SET poll=300s
+[cfg] prefs lang=zh anim=on tz=UTC+08:00
+[ota] fw=0.6.2 running=app0 offset=0x10000 state=-1 next=app1 next_size=3145728 busy=0 stage=idle percent=0
+[log] state=mounted current=21647 old=0 total=21647 rotations=0 dropped=0 queued=0 qa=0

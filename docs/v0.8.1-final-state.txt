@@ -1,0 +1,124 @@
+AIQuotaMeter v0.8.1 — 最终只读状态（2026-12-21 22:00 左右，Asia/Shanghai）
+
+[cfg] accounts=2 max=16 slot0=#1 slot1=#2
+[cfg] prefs lang=zh anim=on tz=UTC+08:00
+[ota] fw=0.8.1 running=app0 offset=0x10000 state=-1 next=app1 next_size=3145728 busy=0 stage=idle percent=0
+[log] state=mounted current=545345 old=0 total=545345 rotations=0 dropped=0 queued=0 qa=0
+[photo] page=0 active=0 paused=0 interval=60s current=(none)
+
+wifi.status（SSID/IP与邻近网络名已从本证据文档脱敏）:
+{
+  "rid": 6012,
+  "op": "wifi.status",
+  "configured": true,
+  "link": "off",
+  "lastResult": "succeeded",
+  "rssi": -29,
+  "scanning": false,
+  "scanOk": true,
+  "scanVersion": 3,
+  "scanCount": 14,
+  "ok": true
+}
+
+accounts（list，无 Key）:
+{
+  "rid": 6011,
+  "op": "list",
+  "count": 2,
+  "maxProfiles": 16,
+  "fw": "0.8.1",
+  "configVersion": 5,
+  "busy": false,
+  "accounts": [
+    {
+      "id": 1,
+      "provider": "deepseek",
+      "label": "Level_D (DS)",
+      "hasKey": true,
+      "bound": [
+        0
+      ],
+      "state": "fresh",
+      "usable": true,
+      "amount": "7.08",
+      "currency": "CNY",
+      "fetchedAt": 1797861465,
+      "updated": "21:57"
+    },
+    {
+      "id": 2,
+      "provider": "xixiapi",
+      "label": "xixiapi API",
+      "hasKey": true,
+      "bound": [
+        1
+      ],
+      "state": "fresh",
+      "usable": true,
+      "amount": "9.18199",
+      "currency": "USD",
+      "fetchedAt": 1797861473,
+      "updated": "21:57"
+    }
+  ],
+  "slots": [
+    {
+      "slot": 0,
+      "profileId": 1,
+      "label": "Level_D (DS)",
+      "provider": "deepseek",
+      "ready": true
+    },
+    {
+      "slot": 1,
+      "profileId": 2,
+      "label": "xixiapi API",
+      "provider": "xixiapi",
+      "ready": true
+    }
+  ],
+  "ok": true
+}
+
+photo.status:
+{
+  "rid": 6013,
+  "op": "photo.status",
+  "interval": 60,
+  "active": false,
+  "paused": false,
+  "current": "",
+  "framesDir": "/sdcard/ai-dash/frames",
+  "width": 400,
+  "height": 300,
+  "ok": true
+}
+
+frames（fs.list；用户自行管理的图片名已脱敏）:
+{
+  "rid": 6014,
+  "op": "fs.list",
+  "path": "/sdcard/ai-dash/frames",
+  "entries": [
+    {
+      "index": 1,
+      "name": "<user-image-1.bmp>",
+      "dir": false,
+      "size": 15662,
+      "mtime": 1797858532
+    },
+    {
+      "index": 2,
+      "name": "<user-image-2.bmp>",
+      "dir": false,
+      "size": 15662,
+      "mtime": 1797857934
+    }
+  ],
+  "count": 2,
+  "nextOffset": -1,
+  "ok": true
+}
+
+说明：设备最终保持 v0.8.1 / Dashboard，原 WiFi 已恢复并重新联网；WPA 密码从未记录在此文件。验收时留下的两张样例已被用户自行更换为另行上传的BMP，本迭代没有删除或覆盖这些用户图片。

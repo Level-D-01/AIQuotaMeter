@@ -1,0 +1,52 @@
+[env] T=26.3 C RH=23.8 %
+[heartbeat] t=70s RTC=valid ENV=26.3C/24% BAT=4.10V/90% frames=81(+11) loopMax=133ms skipped=0 freeHeap=132612 internalFree=132612 psramFree=8342688
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=23.8 %
+[env] T=26.3 C RH=23.8 %
+[log] clear requested
+[log] state=mounted current=0 old=0 total=0 rotations=0 dropped=0 queued=0 qa=0
+[log] QA queued lines=102000
+[env] T=26.3 C RH=23.6 %
+[log] state=mounted current=786888 old=0 total=786888 rotations=0 dropped=0 queued=0 qa=96944
+[log] state=mounted current=1503907 old=0 total=1503907 rotations=0 dropped=0 queued=0 qa=92400
+[heartbeat] t=100s RTC=valid ENV=26.3C/24% BAT=4.10V/90% frames=111(+10) loopMax=169ms skipped=0 freeHeap=132356 internalFree=132356 psramFree=8342688
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=23.6 %
+[log] state=mounted current=2219246 old=0 total=2219246 rotations=0 dropped=0 queued=0 qa=87856
+[log] state=mounted current=2935700 old=0 total=2935700 rotations=0 dropped=0 queued=0 qa=83376
+[log] state=mounted current=3656765 old=0 total=3656765 rotations=0 dropped=0 queued=0 qa=78832
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.3 C RH=23.6 %
+[log] state=mounted current=4374968 old=0 total=4374968 rotations=0 dropped=0 queued=0 qa=74288
+[log] state=mounted current=5083949 old=0 total=5083949 rotations=0 dropped=0 queued=0 qa=69872
+[log] state=mounted current=536148 old=5242790 total=5778938 rotations=1 dropped=0 queued=0 qa=65456
+[heartbeat] t=110s RTC=valid ENV=26.3C/24% BAT=4.10V/90% frames=121(+10) loopMax=168ms skipped=0 freeHeap=132356 internalFree=132356 psramFree=8342688
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=23.6 %
+[log] state=mounted current=1246719 old=5242790 total=6489509 rotations=1 dropped=0 queued=0 qa=61040
+[log] state=mounted current=1963968 old=5242790 total=7206758 rotations=1 dropped=0 queued=0 qa=56496
+[log] state=mounted current=2667066 old=5242790 total=7909856 rotations=1 dropped=0 queued=0 qa=52080
+[env] T=26.3 C RH=23.7 %
+[log] state=mounted current=3374298 old=5242790 total=8617088 rotations=1 dropped=0 queued=0 qa=47600
+[log] state=mounted current=4081689 old=5242790 total=9324479 rotations=1 dropped=0 queued=0 qa=43184
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[log] state=mounted current=4825014 old=5242790 total=10067804 rotations=1 dropped=0 queued=0 qa=38512
+[heartbeat] t=120s RTC=valid ENV=26.3C/24% BAT=4.10V/90% frames=131(+10) loopMax=169ms skipped=0 freeHeap=132356 internalFree=132356 psramFree=8342688
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=23.6 %
+[log] state=mounted current=287631 old=5242866 total=5530497 rotations=2 dropped=0 queued=0 qa=34096
+[log] state=mounted current=939213 old=5242866 total=6182079 rotations=2 dropped=0 queued=0 qa=30000
+[env] T=26.3 C RH=23.5 %
+[log] state=mounted current=1639926 old=5242866 total=6882792 rotations=2 dropped=0 queued=0 qa=25584
+[log] state=mounted current=2348748 old=5242866 total=7591614 rotations=2 dropped=0 queued=0 qa=21104
+[log] state=mounted current=3087621 old=5242866 total=8330487 rotations=2 dropped=0 queued=0 qa=16432
+[heartbeat] t=130s RTC=valid ENV=26.3C/24% BAT=4.10V/90% frames=141(+10) loopMax=169ms skipped=0 freeHeap=132356 internalFree=132356 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=23.4 %
+[log] state=mounted current=3754467 old=5242866 total=8997333 rotations=2 dropped=0 queued=0 qa=12272
+[log] state=mounted current=4464084 old=5242866 total=9706950 rotations=2 dropped=0 queued=0 qa=7792
+[log] state=mounted current=5161458 old=5242866 total=10404324 rotations=2 dropped=0 queued=0 qa=3440
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.3 C RH=23.5 %
+[log] state=mounted current=468988 old=5242866 total=5711854 rotations=3 dropped=0 queued=0 qa=0
+[log] state=mounted current=468988 old=5242866 total=5711854 rotations=3 dropped=0 queued=0 qa=0

@@ -1,0 +1,16 @@
+{"t": 1797684175.3801997, "path": "/ota/manifest_051.json", "bytes": 179, "sent": 0}
+{"end": true, "path": "/ota/manifest_051.json", "t": 1797684175.3813825, "sent": 179, "done": true, "error": ""}
+{"t": 1797684175.6549766, "path": "/ota/fw_051.bin", "bytes": 1529216, "sent": 0}
+{"end": true, "path": "/ota/fw_051.bin", "t": 1797684183.5311265, "sent": 1529216, "done": true, "error": ""}
+{"t": 1797684214.7556307, "path": "/ota/manifest_052_bad.json", "bytes": 183, "sent": 0}
+{"end": true, "path": "/ota/manifest_052_bad.json", "t": 1797684214.756631, "sent": 183, "done": true, "error": ""}
+{"t": 1797684215.021806, "path": "/ota/fw_052_bad.bin", "bytes": 1529072, "sent": 0}
+{"end": true, "path": "/ota/fw_052_bad.bin", "t": 1797684222.296763, "sent": 1529072, "done": true, "error": ""}
+{"t": 1797684271.5875838, "path": "/ota/manifest_053_badsha.json", "bytes": 183, "sent": 0}
+{"end": true, "path": "/ota/manifest_053_badsha.json", "t": 1797684271.5875838, "sent": 183, "done": true, "error": ""}
+{"t": 1797684271.8358848, "path": "/ota/fw_052_bad.bin", "bytes": 1529072, "sent": 0}
+{"end": true, "path": "/ota/fw_052_bad.bin", "t": 1797684278.440855, "sent": 1529072, "done": true, "error": ""}
+{"t": 1797684311.1636312, "path": "/ota/manifest_052_bad_slow.json", "bytes": 188, "sent": 0}
+{"end": true, "path": "/ota/manifest_052_bad_slow.json", "t": 1797684311.1706173, "sent": 188, "done": true, "error": ""}
+{"t": 1797684311.4102144, "path": "/ota/fw_052_bad_slow.bin", "bytes": 1529072, "sent": 0}
+{"end": true, "path": "/ota/fw_052_bad_slow.bin", "t": 1797684336.2065973, "sent": 724992, "done": false, "error": "ConnectionResetError"}

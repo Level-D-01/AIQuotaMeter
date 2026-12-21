@@ -1,0 +1,1 @@
+647e250d6adc27eb249aee20cabf465d5883163531f920ad7334b2100bb9850c  AIQuotaMeter-v0.5.0-esp32s3.bin

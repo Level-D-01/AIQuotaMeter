@@ -1,0 +1,7 @@
+# Serial excerpt: plan [timeout,dry-success]; 10s read timeout then 60s retry and success
+[net] manual poll queued
+[net-event] wifi configured=1 connected=1
+[net] GET 192.168.31.229 transport error -11 (read Timeout), tls=48 UNKNOWN ERROR CODE (0030), heap=102048
+[net] xixiapi failed state=7; retry in 60s
+[net-event] wifi configured=1 connected=1
+[net] xixiapi refreshed in 344ms: state=Fresh usable=1 (amount shown only on device screen)

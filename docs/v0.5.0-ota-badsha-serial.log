@@ -1,0 +1,140 @@
+[battery] V=4.103 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=30s RTC=valid ENV=25.0C/28% BAT=4.10V/90% frames=39(+10) loopMax=136ms skipped=0 freeHeap=131864 internalFree=131864 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.0 C RH=27.4 %
+[env] T=25.0 C RH=27.5 %
+[ota] manifest request queued; do not power off during download
+[ota] fw=0.5.1 running=app1 offset=0x310000 state=2 next=app0 next_size=3145728 busy=1 stage=idle percent=0
+[ota] preparing percent=0
+[ota-event] stage=1 percent=0
+[net-event] wifi configured=1 connected=0
+[battery] V=4.106 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.1 C RH=27.7 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-28 (OTA window)
+[net-event] wifi configured=1 connected=1
+[ota] manifest ok: target=0.5.1 version=0.5.3 size=1529072 sha256=000000000000... slot=app0
+[ota] downloading percent=0
+[ota] downloading 1529072 B to app0
+[ota-event] stage=2 percent=0
+[ota-event] stage=2 percent=1
+[ota-event] stage=2 percent=2
+[ota-event] stage=2 percent=3
+[ota-event] stage=2 percent=4
+[ota-event] stage=2 percent=5
+[ota] downloading percent=10
+[ota-event] stage=2 percent=6
+[ota-event] stage=2 percent=7
+[ota-event] stage=2 percent=8
+[ota-event] stage=2 percent=9
+[ota-event] stage=2 percent=10
+[ota-event] stage=2 percent=11
+[ota-event] stage=2 percent=12
+[ota-event] stage=2 percent=13
+[ota-event] stage=2 percent=14
+[ota-event] stage=2 percent=15
+[ota-event] stage=2 percent=16
+[ota-event] stage=2 percent=17
+[ota-event] stage=2 percent=18
+[ota] downloading percent=20
+[ota-event] stage=2 percent=19
+[ota-event] stage=2 percent=20
+[ota-event] stage=2 percent=21
+[ota-event] stage=2 percent=22
+[ota-event] stage=2 percent=23
+[ota-event] stage=2 percent=24
+[ota-event] stage=2 percent=25
+[ota-event] stage=2 percent=26
+[ota-event] stage=2 percent=27
+[ota-event] stage=2 percent=28
+[ota] downloading percent=30
+[env] T=25.0 C RH=27.6 %
+[ota-event] stage=2 percent=29
+[ota-event] stage=2 percent=30
+[ota-event] stage=2 percent=31
+[ota-event] stage=2 percent=32
+[ota-event] stage=2 percent=33
+[heartbeat] t=50s RTC=valid ENV=25.0C/28% BAT=4.11V/90% frames=71(+20) loopMax=1297ms skipped=0 freeHeap=65100 internalFree=65100 psramFree=8326800
+[heartbeat-io] wifiCfg=1 wifiUp=1 dsState=3 xxState=3
+[ota-event] stage=2 percent=34
+[ota-event] stage=2 percent=35
+[ota-event] stage=2 percent=36
+[ota-event] stage=2 percent=37
+[ota] downloading percent=40
+[ota-event] stage=2 percent=38
+[ota-event] stage=2 percent=39
+[ota-event] stage=2 percent=40
+[ota-event] stage=2 percent=41
+[ota-event] stage=2 percent=42
+[ota-event] stage=2 percent=43
+[ota-event] stage=2 percent=44
+[ota-event] stage=2 percent=45
+[ota-event] stage=2 percent=46
+[ota] downloading percent=50
+[ota-event] stage=2 percent=47
+[ota-event] stage=2 percent=48
+[ota-event] stage=2 percent=49
+[ota-event] stage=2 percent=50
+[ota-event] stage=2 percent=51
+[ota-event] stage=2 percent=52
+[ota-event] stage=2 percent=53
+[ota-event] stage=2 percent=54
+[ota-event] stage=2 percent=55
+[ota-event] stage=2 percent=56
+[ota-event] stage=2 percent=57
+[ota-event] stage=2 percent=58
+[ota-event] stage=2 percent=59
+[ota] downloading percent=60
+[ota-event] stage=2 percent=60
+[ota-event] stage=2 percent=61
+[ota-event] stage=2 percent=62
+[ota-event] stage=2 percent=63
+[ota-event] stage=2 percent=64
+[ota-event] stage=2 percent=65
+[ota-event] stage=2 percent=66
+[ota-event] stage=2 percent=67
+[ota-event] stage=2 percent=68
+[ota-event] stage=2 percent=69
+[ota] downloading percent=70
+[ota-event] stage=2 percent=70
+[ota-event] stage=2 percent=71
+[ota-event] stage=2 percent=72
+[ota-event] stage=2 percent=73
+[ota-event] stage=2 percent=74
+[ota-event] stage=2 percent=75
+[ota-event] stage=2 percent=76
+[ota-event] stage=2 percent=77
+[ota-event] stage=2 percent=78
+[ota] downloading percent=80
+[ota-event] stage=2 percent=79
+[ota-event] stage=2 percent=80
+[ota-event] stage=2 percent=81
+[ota-event] stage=2 percent=82
+[ota-event] stage=2 percent=83
+[ota-event] stage=2 percent=84
+[ota-event] stage=2 percent=85
+[ota-event] stage=2 percent=86
+[ota] downloading percent=90
+[ota-event] stage=2 percent=87
+[ota-event] stage=2 percent=88
+[ota-event] stage=2 percent=89
+[ota-event] stage=2 percent=90
+[ota-event] stage=2 percent=91
+[ota-event] stage=2 percent=92
+[ota-event] stage=2 percent=93
+[ota-event] stage=2 percent=94
+[ota-event] stage=2 percent=95
+[ota-event] stage=2 percent=96
+[ota-event] stage=2 percent=97
+[ota-event] stage=2 percent=98
+[ota] downloading percent=100
+[ota] FAILED: sha256 mismatch (old firmware remains active)
+[ota] failed percent=0
+[ota-event] stage=2 percent=99
+[ota-event] stage=2 percent=100
+[net-event] wifi configured=1 connected=0
+[ota-event] stage=5 percent=0
+[env] T=25.0 C RH=27.5 %
+[battery] V=4.103 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=60s RTC=valid ENV=25.0C/27% BAT=4.10V/90% frames=94(+23) loopMax=239ms skipped=0 freeHeap=131864 internalFree=131864 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.0 C RH=27.3 %

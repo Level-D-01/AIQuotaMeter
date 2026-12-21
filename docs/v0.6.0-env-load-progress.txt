@@ -1,0 +1,11 @@
+# UI navigation and TF env history load (serial log excerpt)
+[ui] focus -> XIXIAPI
+[ui] focus -> ENVIRONMENT
+[ui] open environment history
+[envlog] loaded 13 samples from TF
+[envlog] loaded 3 samples from TF (first open, 21:29)
+[envlog] loaded 7 samples from TF (English re-open, 21:31)
+[envlog] loaded 8 samples from TF (same run re-open, 21:34)
+[envlog] loaded 11 samples from TF (cold reset + KEY KEY BOOT, 21:36)
+[envlog] loaded 13 samples from TF (final build re-open, 21:39)
+[envlog] loaded 25 samples from TF (final visual re-open, 21:45)

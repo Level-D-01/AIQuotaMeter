@@ -1,0 +1,12 @@
+# Actual env JSONL lines read back from TF current segment tail (21:39:17..21:43:17 +08)
+# ts is local fixed-offset ISO, ms is boot uptime, epoch is UTC, temp_c/rh have one decimal, ok=1
+# Consecutive ms deltas are 30064..30088 ms, i.e. 30 s scheduling + loop/Wi-Fi jitter
+{"ts":"2026-12-19T21:39:17+08:00","ms":60787,"ev":"env","epoch":1797687557,"temp_c":26.1,"rh":27.6,"ok":1}
+{"ts":"2026-12-19T21:39:47+08:00","ms":90851,"ev":"env","epoch":1797687587,"temp_c":26.1,"rh":27.7,"ok":1}
+{"ts":"2026-12-19T21:40:17+08:00","ms":120924,"ev":"env","epoch":1797687617,"temp_c":26.1,"rh":27.6,"ok":1}
+{"ts":"2026-12-19T21:40:47+08:00","ms":150988,"ev":"env","epoch":1797687647,"temp_c":26.1,"rh":27.8,"ok":1}
+{"ts":"2026-12-19T21:41:17+08:00","ms":181058,"ev":"env","epoch":1797687677,"temp_c":26.1,"rh":27.8,"ok":1}
+{"ts":"2026-12-19T21:41:47+08:00","ms":211123,"ev":"env","epoch":1797687707,"temp_c":26.1,"rh":27.7,"ok":1}
+{"ts":"2026-12-19T21:42:17+08:00","ms":241186,"ev":"env","epoch":1797687737,"temp_c":26.2,"rh":27.6,"ok":1}
+{"ts":"2026-12-19T21:42:47+08:00","ms":271275,"ev":"env","epoch":1797687767,"temp_c":26.2,"rh":27.6,"ok":1}
+{"ts":"2026-12-19T21:43:17+08:00","ms":301451,"ev":"env","epoch":1797687797,"temp_c":26.1,"rh":27.6,"ok":1}

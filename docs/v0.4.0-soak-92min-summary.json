@@ -1,0 +1,89 @@
+{
+  "baseline": "production v0.4.0, real WiFi/DeepSeek/xixiapi, poll=300s",
+  "soak_scope_change": "user revised 72h to a DIY 1.5-hour short soak",
+  "capture_start_utc": "2026-12-19T09:34:11.5181057Z",
+  "capture_end_utc_approx": "2026-12-19T11:06:37Z",
+  "elapsed_seconds_approx": 5546,
+  "heartbeats": {
+    "count": 555,
+    "first_t_s": 40,
+    "last_t_s": 5597,
+    "first_frames": 52,
+    "last_frames": 5941,
+    "frames_delta": 5889,
+    "first_loopMax_ms": 129,
+    "last_loopMax_ms": 151,
+    "min_loopMax_ms": 129,
+    "max_loopMax_ms": 165,
+    "p50_loopMax_ms": 136,
+    "p99_loopMax_ms": 164,
+    "initial_heap_bytes": 132372,
+    "last_heap_bytes": 132224,
+    "min_transient_heap_bytes": 56128,
+    "min_heap_at_t_s": 1522,
+    "psram_last_bytes": 8342708,
+    "skipped_first": 0,
+    "skipped_last": 150,
+    "skipped_note": "increased only during physical settings navigation around t=2754-2764s; no skipped next to normal frames"
+  },
+  "network": {
+    "deepseek_fresh": 19,
+    "xixiapi_fresh": 19,
+    "automatic_cycles": 18,
+    "manual_bootlong_cycles": 1,
+    "transport_errors": 0,
+    "http_errors": 0,
+    "failed_lines": 0,
+    "timeouts": 0,
+    "sntp_syncs_inside_capture": 0,
+    "rtc_valid_all_heartbeats": true
+  },
+  "reset_markers_in_capture": 0,
+  "physical_actions_during_soak": [
+    {
+      "t_s": 2750,
+      "event": "KEY_LONG -> settings"
+    },
+    {
+      "t_s_between": "2755-2758",
+      "event": "settings navigation + BOOT toggle language zh->en (saved=1)"
+    },
+    {
+      "t_s": 2763,
+      "event": "KEY_LONG -> dashboard"
+    },
+    {
+      "t_s": 2777,
+      "event": "BOOT_LONG -> refresh all, extra full refresh at t≈2774 heartbeat"
+    }
+  ],
+  "final_status_at_soak_stop": {
+    "wifi": "SET",
+    "deepseek": "SET",
+    "xixiapi": "SET",
+    "poll_s": 300,
+    "prefs": "lang=en anim=on tz=UTC+08:00",
+    "dsState": 3,
+    "xxState": 3,
+    "tf_log_current_bytes": 21906,
+    "tf_log_old_bytes": 0,
+    "tf_log_rotations": 0,
+    "tf_log_dropped": 0
+  },
+  "post_cleanup_status": {
+    "prefs": "lang=zh anim=on tz=UTC+08:00",
+    "poll_s": 300,
+    "credentials": {
+      "wifi": "SET",
+      "deepseek": "SET",
+      "xixiapi": "SET"
+    },
+    "dsState": 3,
+    "xxState": 3,
+    "tf_log_mounted": true,
+    "tf_log_current_bytes": 23077,
+    "tf_log_dropped": 0,
+    "cleanup_setting_event_logged": true,
+    "note": "language restored zh via Settings after soak; user's poll=300s preserved"
+  }
+}

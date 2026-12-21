@@ -1,0 +1,7 @@
+# Captured device history excerpt for QA 429/429/fresh (from TF JSONL via log read)
+{"ts":"2026-12-19T17:24:08+08:00","ms":49060,"ev":"balance","src":"xixiapi","state":"fetching"}
+{"ts":"2026-12-19T17:24:08+08:00","ms":49432,"ev":"balance","src":"xixiapi","state":"network_error"}
+{"ts":"2026-12-19T17:25:11+08:00","ms":112502,"ev":"balance","src":"xixiapi","state":"fetching"}
+{"ts":"2026-12-19T17:25:12+08:00","ms":112808,"ev":"balance","src":"xixiapi","state":"network_error"}
+{"ts":"2026-12-19T17:27:15+08:00","ms":236150,"ev":"balance","src":"xixiapi","state":"fetching"}
+{"ts":"2026-12-19T17:27:15+08:00","ms":236552,"ev":"balance","src":"xixiapi","state":"fresh","usable":1,"amount":"12.345678","cur":"USD","fetched_at":1797672435}

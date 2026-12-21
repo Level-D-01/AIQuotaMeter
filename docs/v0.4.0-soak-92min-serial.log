@@ -1,0 +1,2793 @@
+#SOAK_START_UTC=2026-12-19T09:34:11.5181057Z DURATION_S=259200
+[env] T=25.9 C RH=26.0 %
+[heartbeat] t=40s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=52(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=25.8 %
+[env] T=25.9 C RH=25.8 %
+[env] T=25.9 C RH=25.7 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=60s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=72(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=25.7 %
+[env] T=25.9 C RH=25.8 %
+[heartbeat] t=70s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=82(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.1 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.1 %
+[heartbeat] t=80s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=92(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.1 %
+[env] T=25.9 C RH=26.1 %
+[heartbeat] t=90s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=102(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.0 %
+[env] T=25.9 C RH=26.0 %
+[heartbeat] t=100s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=112(+10) loopMax=137ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=25.9 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=25.9 %
+[heartbeat] t=110s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=122(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=25.9 %
+[env] T=25.9 C RH=25.9 %
+[heartbeat] t=120s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=132(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=25.9 %
+[env] T=25.9 C RH=25.9 %
+[heartbeat] t=130s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=142(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=25.9 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=25.9 %
+[heartbeat] t=140s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=152(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=25.9 %
+[env] T=25.9 C RH=25.9 %
+[heartbeat] t=150s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=162(+10) loopMax=135ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.0 %
+[env] T=25.9 C RH=26.1 %
+[heartbeat] t=160s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=172(+10) loopMax=144ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.1 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.1 %
+[heartbeat] t=170s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=182(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.2 %
+[env] T=25.9 C RH=26.2 %
+[heartbeat] t=180s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=192(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.1 %
+[env] T=25.9 C RH=26.2 %
+[heartbeat] t=190s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=202(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.6 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.9 %
+[heartbeat] t=200s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=213(+11) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=27.0 %
+[env] T=25.9 C RH=27.0 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=210s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=223(+10) loopMax=137ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=27.0 %
+[env] T=25.9 C RH=26.8 %
+[heartbeat] t=220s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=233(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.6 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.4 %
+[heartbeat] t=230s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=244(+11) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.5 %
+[env] T=25.9 C RH=26.3 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=240s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=254(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.4 %
+[env] T=25.9 C RH=26.3 %
+[heartbeat] t=250s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=264(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.3 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.2 %
+[heartbeat] t=260s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=274(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.2 %
+[env] T=25.9 C RH=26.1 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=270s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=284(+10) loopMax=137ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.0 %
+[env] T=25.9 C RH=25.9 %
+[heartbeat] t=280s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=294(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.0 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.1 %
+[heartbeat] t=290s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=304(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.1 %
+[env] T=25.9 C RH=26.1 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=300s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=314(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.1 %
+[net-event] wifi configured=1 connected=0
+[env] T=25.9 C RH=26.1 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-57
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 533ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[net-event] wifi configured=1 connected=0
+[heartbeat] t=310s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=327(+13) loopMax=142ms skipped=0 freeHeap=107272 internalFree=107272 psramFree=8332020
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net] Wi-Fi connected: 192.168.31.178 rssi=-55
+[net-event] wifi configured=1 connected=1
+[env] T=25.9 C RH=26.2 %
+[net] xixiapi refreshed in 1928ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=320s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=341(+14) loopMax=152ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[env] T=25.9 C RH=26.1 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=330s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=352(+11) loopMax=138ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.0 %
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=340s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=363(+11) loopMax=148ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.4 %
+[heartbeat] t=350s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=373(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.9 C RH=26.4 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=360s RTC=valid ENV=25.9C/26% BAT=4.10V/90% frames=384(+11) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=370s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=395(+11) loopMax=145ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.2 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=380s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=405(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[env] T=25.8 C RH=26.0 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=390s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=415(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.1 %
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=400s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=427(+12) loopMax=161ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=410s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=437(+10) loopMax=137ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.0 %
+[env] T=25.8 C RH=26.0 %
+[battery] V=4.094 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=420s RTC=valid ENV=25.8C/26% BAT=4.09V/90% frames=447(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.2 %
+[heartbeat] t=430s RTC=valid ENV=25.8C/26% BAT=4.09V/90% frames=457(+10) loopMax=137ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=440s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=467(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.9 %
+[env] T=25.8 C RH=25.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=450s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=477(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.0 %
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=461s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=487(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.8 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=25.8 %
+[heartbeat] t=471s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=497(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.8 %
+[env] T=25.8 C RH=25.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=481s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=507(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.8 %
+[env] T=25.8 C RH=25.8 %
+[heartbeat] t=491s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=517(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.7 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=25.8 %
+[heartbeat] t=501s RTC=valid ENV=25.8C/26% BAT=4.09V/90% frames=527(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.8 %
+[env] T=25.8 C RH=25.9 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=511s RTC=valid ENV=25.8C/26% BAT=4.09V/90% frames=537(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.9 %
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=521s RTC=valid ENV=25.8C/26% BAT=4.09V/90% frames=547(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.0 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=531s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=557(+10) loopMax=137ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.9 %
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=541s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=567(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.2 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=551s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=577(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.2 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=561s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=587(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=571s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=597(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.2 %
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=581s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=607(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.0 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=25.9 %
+[heartbeat] t=591s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=617(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.9 %
+[env] T=25.8 C RH=25.8 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=601s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=627(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.8 %
+[env] T=25.8 C RH=25.9 %
+[net-event] wifi configured=1 connected=0
+[heartbeat] t=611s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=637(+10) loopMax=130ms skipped=0 freeHeap=107272 internalFree=107272 psramFree=8332312
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net] Wi-Fi connected: 192.168.31.178 rssi=-32
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 477ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=25.8 %
+[net-event] wifi configured=1 connected=0
+[battery] V=4.105 V ~90% (voltage curve, not a fuel gauge)
+[net] Wi-Fi connected: 192.168.31.178 rssi=-58
+[net-event] wifi configured=1 connected=1
+[env] T=25.8 C RH=25.9 %
+[heartbeat] t=621s RTC=valid ENV=25.8C/26% BAT=4.11V/90% frames=651(+14) loopMax=155ms skipped=0 freeHeap=65252 internalFree=65252 psramFree=8329080
+[heartbeat-io] wifiCfg=1 wifiUp=1 dsState=3 xxState=2
+[env] T=25.8 C RH=25.9 %
+[net] xixiapi refreshed in 7165ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=25.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=631s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=663(+12) loopMax=161ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.9 %
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=641s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=673(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.0 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=651s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=683(+10) loopMax=137ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=661s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=693(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=671s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=703(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=681s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=713(+10) loopMax=134ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.9 %
+[env] T=25.8 C RH=25.9 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=691s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=723(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.9 %
+[env] T=25.8 C RH=25.9 %
+[heartbeat] t=701s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=733(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=711s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=743(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[env] T=25.8 C RH=25.9 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=721s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=753(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.9 %
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=731s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=763(+10) loopMax=137ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=741s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=773(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.6 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=751s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=784(+11) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.7 %
+[env] T=25.8 C RH=26.7 %
+[heartbeat] t=761s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=794(+10) loopMax=137ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.7 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.6 %
+[heartbeat] t=771s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=804(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[env] T=25.8 C RH=26.7 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=781s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=814(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.9 %
+[env] T=25.8 C RH=26.9 %
+[heartbeat] t=791s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=824(+10) loopMax=134ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.8 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=801s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=834(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[env] T=25.8 C RH=26.5 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=811s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=845(+11) loopMax=154ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.8 C RH=26.4 %
+[heartbeat] t=821s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=857(+12) loopMax=151ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=831s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=867(+10) loopMax=135ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.2 %
+[env] T=25.8 C RH=26.3 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=841s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=877(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.2 %
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=851s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=887(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=861s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=897(+10) loopMax=149ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[env] T=25.8 C RH=26.0 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=871s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=907(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.0 %
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=881s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=917(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=26.0 %
+[heartbeat] t=891s RTC=valid ENV=25.7C/26% BAT=4.10V/90% frames=928(+11) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.0 %
+[env] T=25.8 C RH=25.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=901s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=939(+11) loopMax=154ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.2 %
+[env] T=25.8 C RH=26.2 %
+[heartbeat] t=911s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=950(+11) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.2 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-55
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 530ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=921s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=962(+12) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.2 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-53
+[net-event] wifi configured=1 connected=1
+[net] xixiapi refreshed in 1897ms: state=Fresh usable=1 (amount shown only on device screen)
+[env] T=25.8 C RH=26.5 %
+[net-event] wifi configured=1 connected=0
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=931s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=976(+14) loopMax=153ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.8 C RH=26.4 %
+[heartbeat] t=941s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=986(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.4 %
+[heartbeat] t=951s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=997(+11) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.8 C RH=26.6 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=961s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1008(+11) loopMax=142ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[env] T=25.8 C RH=26.6 %
+[heartbeat] t=971s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1018(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.6 %
+[heartbeat] t=981s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1028(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.8 %
+[env] T=25.8 C RH=26.8 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=991s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1038(+10) loopMax=134ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.9 %
+[env] T=25.8 C RH=26.8 %
+[heartbeat] t=1001s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1048(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=1011s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1059(+11) loopMax=162ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[env] T=25.8 C RH=26.7 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1021s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1070(+11) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.7 %
+[env] T=25.8 C RH=26.8 %
+[heartbeat] t=1031s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1080(+10) loopMax=134ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.9 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.8 %
+[heartbeat] t=1041s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1090(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.8 %
+[env] T=25.8 C RH=26.7 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1051s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1100(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[env] T=25.7 C RH=26.5 %
+[heartbeat] t=1061s RTC=valid ENV=25.7C/27% BAT=4.10V/90% frames=1111(+11) loopMax=133ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.7 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.6 %
+[heartbeat] t=1071s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1122(+11) loopMax=140ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1081s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1133(+11) loopMax=133ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=1091s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1143(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=1101s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1153(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1111s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1163(+10) loopMax=134ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=1121s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1173(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=1131s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1184(+11) loopMax=132ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[env] T=25.8 C RH=26.5 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1141s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1195(+11) loopMax=149ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[env] T=25.8 C RH=26.4 %
+[heartbeat] t=1151s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1207(+12) loopMax=135ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.4 %
+[heartbeat] t=1161s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1217(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1171s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1227(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=1181s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1238(+11) loopMax=135ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=1191s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1248(+10) loopMax=137ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[env] T=25.8 C RH=26.5 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1201s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1258(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=1211s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1270(+12) loopMax=151ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[net-event] wifi configured=1 connected=0
+[battery] V=4.101 V ~90% (voltage curve, not a fuel gauge)
+[net] Wi-Fi connected: 192.168.31.178 rssi=-32
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 478ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.8 %
+[heartbeat] t=1221s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1284(+14) loopMax=134ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.8 %
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.8 %
+[battery] V=4.102 V ~90% (voltage curve, not a fuel gauge)
+[net-event] wifi configured=1 connected=1
+[heartbeat] t=1231s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1295(+11) loopMax=148ms skipped=0 freeHeap=104800 internalFree=104800 psramFree=8331964
+[heartbeat-io] wifiCfg=1 wifiUp=1 dsState=3 xxState=2
+[env] T=25.8 C RH=26.6 %
+[net] xixiapi refreshed in 3783ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.6 %
+[heartbeat] t=1241s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1307(+12) loopMax=142ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.8 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.0 %
+[heartbeat] t=1251s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1317(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.9 %
+[env] T=25.8 C RH=26.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1261s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1327(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.0 %
+[env] T=25.8 C RH=27.0 %
+[heartbeat] t=1271s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1337(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.1 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.2 %
+[heartbeat] t=1281s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1347(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.2 %
+[env] T=25.8 C RH=27.3 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1291s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1357(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.3 %
+[env] T=25.8 C RH=27.2 %
+[heartbeat] t=1301s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1367(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.2 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.3 %
+[heartbeat] t=1311s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1377(+10) loopMax=134ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.3 %
+[env] T=25.8 C RH=27.3 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1321s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1387(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.4 %
+[env] T=25.8 C RH=27.4 %
+[heartbeat] t=1331s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1397(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.2 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.2 %
+[heartbeat] t=1341s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1407(+10) loopMax=134ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.2 %
+[env] T=25.8 C RH=27.2 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1351s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1417(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.2 %
+[env] T=25.8 C RH=27.1 %
+[heartbeat] t=1361s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1427(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.1 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.3 %
+[heartbeat] t=1371s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1437(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.4 %
+[env] T=25.8 C RH=27.4 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1381s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1447(+10) loopMax=134ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.5 %
+[env] T=25.8 C RH=27.5 %
+[heartbeat] t=1391s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1459(+12) loopMax=157ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.4 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.3 %
+[heartbeat] t=1401s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1469(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.3 %
+[env] T=25.8 C RH=27.3 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1411s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1479(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.4 %
+[env] T=25.8 C RH=27.3 %
+[heartbeat] t=1421s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1489(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.3 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.3 %
+[heartbeat] t=1431s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1499(+10) loopMax=129ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.1 %
+[env] T=25.8 C RH=27.0 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1441s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1509(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.1 %
+[env] T=25.8 C RH=27.1 %
+[heartbeat] t=1452s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1519(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.1 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.1 %
+[heartbeat] t=1462s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1529(+10) loopMax=150ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.9 %
+[env] T=25.8 C RH=26.6 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1472s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1539(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.8 C RH=26.4 %
+[heartbeat] t=1482s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1549(+10) loopMax=149ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=1492s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1559(+10) loopMax=150ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1502s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1569(+10) loopMax=136ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.2 %
+[heartbeat] t=1512s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1579(+10) loopMax=130ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.0 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-32
+[net-event] wifi configured=1 connected=1
+[heartbeat] t=1522s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1590(+11) loopMax=153ms skipped=0 freeHeap=56128 internalFree=56128 psramFree=8331672
+[heartbeat-io] wifiCfg=1 wifiUp=1 dsState=2 xxState=3
+[net] DeepSeek refreshed in 540ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.0 %
+[env] T=25.8 C RH=26.0 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1532s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1602(+12) loopMax=149ms skipped=0 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.0 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-52
+[net-event] wifi configured=1 connected=1
+[net] xixiapi refreshed in 1960ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=1542s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1614(+12) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.2 %
+[heartbeat] t=1552s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1624(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1562s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1636(+12) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=26.3 %
+[env] T=25.8 C RH=26.2 %
+[heartbeat] t=1572s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1648(+12) loopMax=165ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.2 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=1582s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1658(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.0 %
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1592s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1668(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[env] T=25.8 C RH=26.2 %
+[heartbeat] t=1602s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1678(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=1612s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1688(+10) loopMax=134ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1622s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1698(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[env] T=25.8 C RH=26.4 %
+[heartbeat] t=1632s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1708(+10) loopMax=134ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.6 %
+[heartbeat] t=1642s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1719(+11) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[env] T=25.8 C RH=26.3 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1652s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1730(+11) loopMax=165ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=1662s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1740(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=1672s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1751(+11) loopMax=156ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1682s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1762(+11) loopMax=143ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=1692s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1772(+10) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=1702s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1782(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.2 %
+[env] T=25.8 C RH=26.2 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1712s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1792(+10) loopMax=135ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=26.1 %
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=1722s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1804(+12) loopMax=159ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=26.1 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=1732s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1816(+12) loopMax=158ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.2 %
+[env] T=25.8 C RH=26.3 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1742s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1826(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=1752s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1836(+10) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=26.3 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=26.3 %
+[heartbeat] t=1762s RTC=valid ENV=25.7C/26% BAT=4.10V/90% frames=1847(+11) loopMax=135ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1772s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1858(+11) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=1782s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=1870(+12) loopMax=151ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=26.4 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.6 %
+[heartbeat] t=1792s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1882(+12) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[env] T=25.8 C RH=26.6 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1802s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1892(+10) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=26.7 %
+[env] T=25.8 C RH=26.8 %
+[heartbeat] t=1812s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1904(+12) loopMax=154ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=26.8 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.8 %
+[heartbeat] t=1822s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1916(+12) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net-event] wifi configured=1 connected=0
+[net] Wi-Fi connected: 192.168.31.178 rssi=-34
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 477ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.8 %
+[env] T=25.8 C RH=26.8 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1832s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1929(+13) loopMax=141ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.9 %
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=27.0 %
+[heartbeat] t=1842s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1939(+10) loopMax=129ms skipped=0 freeHeap=107104 internalFree=107104 psramFree=8331996
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net] Wi-Fi connected: 192.168.31.178 rssi=-55
+[net-event] wifi configured=1 connected=1
+[net] xixiapi refreshed in 2423ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.8 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.8 %
+[heartbeat] t=1852s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1952(+13) loopMax=161ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.1 %
+[env] T=25.8 C RH=27.1 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1862s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1962(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.1 %
+[env] T=25.8 C RH=27.0 %
+[heartbeat] t=1872s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1972(+10) loopMax=132ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.1 %
+[battery] V=4.102 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.3 %
+[heartbeat] t=1882s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1982(+10) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.3 %
+[env] T=25.8 C RH=27.3 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1892s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=1992(+10) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.3 %
+[env] T=25.8 C RH=27.2 %
+[heartbeat] t=1902s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2002(+10) loopMax=144ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.0 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.9 %
+[heartbeat] t=1912s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2012(+10) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=26.8 %
+[env] T=25.7 C RH=26.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1922s RTC=valid ENV=25.7C/27% BAT=4.10V/90% frames=2023(+11) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.0 %
+[env] T=25.8 C RH=27.0 %
+[heartbeat] t=1932s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2034(+11) loopMax=162ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.9 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.8 %
+[heartbeat] t=1942s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2044(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.8 %
+[env] T=25.8 C RH=26.9 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1952s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2054(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.9 %
+[env] T=25.8 C RH=26.8 %
+[heartbeat] t=1962s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2064(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.6 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=1972s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2075(+11) loopMax=163ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.8 C RH=26.5 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=1982s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2086(+11) loopMax=139ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.7 %
+[env] T=25.8 C RH=26.6 %
+[heartbeat] t=1992s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2096(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=2002s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2108(+12) loopMax=158ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.8 C RH=26.5 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=2012s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2119(+11) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.8 C RH=26.9 %
+[heartbeat] t=2022s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2130(+11) loopMax=160ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.2 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.4 %
+[heartbeat] t=2032s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2140(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.7 %
+[env] T=25.8 C RH=27.8 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=2042s RTC=valid ENV=25.8C/28% BAT=4.10V/90% frames=2151(+11) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.9 %
+[env] T=25.8 C RH=27.8 %
+[heartbeat] t=2052s RTC=valid ENV=25.8C/28% BAT=4.10V/90% frames=2161(+10) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.6 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.5 %
+[heartbeat] t=2062s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2172(+11) loopMax=156ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.0 %
+[env] T=25.8 C RH=27.0 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=2072s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2183(+11) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.0 %
+[env] T=25.8 C RH=26.9 %
+[heartbeat] t=2082s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2193(+10) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.7 %
+[env] T=25.8 C RH=26.6 %
+[heartbeat] t=2092s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2203(+10) loopMax=157ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=2102s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2213(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.7 C RH=26.4 %
+[heartbeat] t=2112s RTC=valid ENV=25.7C/26% BAT=4.10V/90% frames=2225(+12) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=2122s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2236(+11) loopMax=147ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.3 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-56
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 481ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.4 %
+[heartbeat] t=2132s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2249(+13) loopMax=148ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.5 %
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=2142s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2260(+11) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net-event] wifi configured=1 connected=0
+[battery] V=4.102 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.5 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-56
+[net-event] wifi configured=1 connected=1
+[net] xixiapi refreshed in 2707ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=26.4 %
+[heartbeat] t=2152s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2274(+14) loopMax=158ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.2 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=26.1 %
+[heartbeat] t=2162s RTC=valid ENV=25.7C/26% BAT=4.10V/90% frames=2285(+11) loopMax=148ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=2172s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2296(+11) loopMax=133ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.6 %
+[env] T=25.8 C RH=26.5 %
+[heartbeat] t=2182s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2307(+11) loopMax=148ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.4 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=2192s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2318(+11) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=2202s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2328(+10) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.3 %
+[env] T=25.8 C RH=26.3 %
+[heartbeat] t=2212s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2338(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.0 %
+[heartbeat] t=2222s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2348(+10) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.9 %
+[env] T=25.7 C RH=25.8 %
+[heartbeat] t=2233s RTC=valid ENV=25.7C/26% BAT=4.10V/90% frames=2359(+11) loopMax=144ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.0 %
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=2243s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2370(+11) loopMax=144ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.1 %
+[heartbeat] t=2253s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2380(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.1 %
+[env] T=25.8 C RH=26.4 %
+[heartbeat] t=2263s RTC=valid ENV=25.8C/26% BAT=4.10V/90% frames=2390(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.9 %
+[env] T=25.8 C RH=27.1 %
+[heartbeat] t=2273s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2401(+11) loopMax=146ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.0 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.2 %
+[heartbeat] t=2283s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2411(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.3 %
+[env] T=25.8 C RH=27.3 %
+[heartbeat] t=2293s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2421(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.3 %
+[env] T=25.8 C RH=27.3 %
+[heartbeat] t=2303s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2431(+10) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.3 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.2 %
+[heartbeat] t=2313s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2441(+10) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.2 %
+[env] T=25.8 C RH=27.1 %
+[heartbeat] t=2323s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2451(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.0 %
+[env] T=25.8 C RH=27.0 %
+[heartbeat] t=2333s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2461(+10) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.0 %
+[heartbeat] t=2343s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2471(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.9 %
+[env] T=25.8 C RH=27.0 %
+[heartbeat] t=2353s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2481(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.9 %
+[env] T=25.8 C RH=26.8 %
+[heartbeat] t=2363s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2491(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=26.7 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=26.9 %
+[heartbeat] t=2373s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2501(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.0 %
+[env] T=25.8 C RH=27.0 %
+[heartbeat] t=2383s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2511(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.0 %
+[env] T=25.9 C RH=27.1 %
+[heartbeat] t=2393s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=2522(+11) loopMax=155ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.1 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=27.2 %
+[heartbeat] t=2403s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2533(+11) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=27.0 %
+[env] T=25.8 C RH=27.0 %
+[heartbeat] t=2413s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2543(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.9 %
+[env] T=25.8 C RH=26.9 %
+[heartbeat] t=2423s RTC=valid ENV=25.8C/27% BAT=4.10V/90% frames=2556(+13) loopMax=150ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=27.0 %
+[net-event] wifi configured=1 connected=0
+[net] Wi-Fi connected: 192.168.31.178 rssi=-34
+[net-event] wifi configured=1 connected=1
+[battery] V=4.105 V ~90% (voltage curve, not a fuel gauge)
+[net] DeepSeek refreshed in 471ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.9 C RH=26.9 %
+[heartbeat] t=2433s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=2569(+13) loopMax=151ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=27.0 %
+[env] T=25.9 C RH=27.1 %
+[heartbeat] t=2443s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=2580(+11) loopMax=150ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=27.1 %
+[net-event] wifi configured=1 connected=0
+[env] T=25.9 C RH=27.1 %
+[heartbeat] t=2453s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=2590(+10) loopMax=138ms skipped=0 freeHeap=107096 internalFree=107096 psramFree=8332024
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net] Wi-Fi connected: 192.168.31.178 rssi=-64
+[net-event] wifi configured=1 connected=1
+[net] xixiapi refreshed in 2888ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.9 C RH=26.9 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.9 %
+[heartbeat] t=2463s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=2602(+12) loopMax=152ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=27.0 %
+[env] T=25.9 C RH=27.0 %
+[heartbeat] t=2473s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=2612(+10) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=27.0 %
+[env] T=25.9 C RH=27.0 %
+[heartbeat] t=2483s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=2622(+10) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=27.1 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=27.1 %
+[heartbeat] t=2493s RTC=valid ENV=25.9C/27% BAT=4.09V/90% frames=2632(+10) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=27.2 %
+[env] T=25.9 C RH=27.1 %
+[heartbeat] t=2503s RTC=valid ENV=25.9C/27% BAT=4.09V/90% frames=2642(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.9 %
+[env] T=25.9 C RH=27.0 %
+[heartbeat] t=2513s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=2652(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.9 %
+[battery] V=4.093 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.8 %
+[heartbeat] t=2523s RTC=valid ENV=25.9C/27% BAT=4.09V/90% frames=2664(+12) loopMax=133ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.8 %
+[env] T=25.9 C RH=26.9 %
+[heartbeat] t=2534s RTC=valid ENV=25.9C/27% BAT=4.09V/90% frames=2674(+10) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=26.8 %
+[env] T=25.9 C RH=26.8 %
+[heartbeat] t=2544s RTC=valid ENV=25.9C/27% BAT=4.10V/90% frames=2684(+10) loopMax=137ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.8 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.9 %
+[heartbeat] t=2554s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2695(+11) loopMax=134ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=26.9 %
+[env] T=26.0 C RH=26.9 %
+[heartbeat] t=2564s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2707(+12) loopMax=164ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.8 %
+[env] T=26.0 C RH=26.9 %
+[heartbeat] t=2574s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2717(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.8 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.9 %
+[heartbeat] t=2584s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2727(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.8 %
+[env] T=26.0 C RH=26.9 %
+[heartbeat] t=2594s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2737(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.9 %
+[env] T=26.0 C RH=26.9 %
+[heartbeat] t=2604s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2747(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.8 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.8 %
+[heartbeat] t=2614s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2757(+10) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.8 %
+[env] T=26.0 C RH=26.8 %
+[heartbeat] t=2624s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2767(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.7 %
+[env] T=26.0 C RH=26.5 %
+[heartbeat] t=2634s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2777(+10) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.5 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.5 %
+[heartbeat] t=2644s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2787(+10) loopMax=135ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.7 %
+[env] T=26.0 C RH=26.8 %
+[heartbeat] t=2654s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2797(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.7 %
+[env] T=26.0 C RH=26.7 %
+[heartbeat] t=2664s RTC=valid ENV=26.0C/27% BAT=4.09V/90% frames=2807(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.5 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.6 %
+[heartbeat] t=2674s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2817(+10) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.7 %
+[env] T=26.0 C RH=26.8 %
+[heartbeat] t=2684s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2827(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.094 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.7 %
+[env] T=26.0 C RH=26.7 %
+[heartbeat] t=2694s RTC=valid ENV=26.0C/27% BAT=4.09V/90% frames=2837(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.6 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.6 %
+[heartbeat] t=2704s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2847(+10) loopMax=130ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.6 %
+[env] T=26.0 C RH=26.8 %
+[heartbeat] t=2714s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2857(+10) loopMax=129ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=26.9 %
+[env] T=26.0 C RH=27.0 %
+[heartbeat] t=2724s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2867(+10) loopMax=134ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=26.9 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[net-event] wifi configured=1 connected=0
+[env] T=26.0 C RH=26.9 %
+[heartbeat] t=2734s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2877(+10) loopMax=129ms skipped=0 freeHeap=107000 internalFree=107000 psramFree=8332944
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net] Wi-Fi connected: 192.168.31.178 rssi=-33
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 600ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=26.0 C RH=26.9 %
+[env] T=26.0 C RH=27.0 %
+[heartbeat] t=2744s RTC=valid ENV=26.0C/27% BAT=4.10V/90% frames=2891(+14) loopMax=136ms skipped=0 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.094 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=27.0 %
+[key] event=2 at 2750334 ms
+[ui] dashboard -> settings
+[key] event=1 at 2751601 ms
+[ui] settings select=1
+[key] event=1 at 2752270 ms
+[ui] settings select=2
+[key] event=1 at 2753226 ms
+[ui] settings select=3
+[key] event=1 at 2754298 ms
+[ui] settings select=4
+[heartbeat] t=2754s RTC=valid ENV=26.0C/27% BAT=4.09V/90% frames=2901(+10) loopMax=145ms skipped=47 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=27.6 %
+[key] event=1 at 2755064 ms
+[ui] settings select=0
+[key] event=1 at 2755724 ms
+[ui] settings select=1
+[key] event=3 at 2757370 ms
+[ui] settings action=2
+[cfg] settings anim=1 lang=1 tz=480 poll=300s saved=1
+[net-event] wifi configured=1 connected=0
+[env] T=26.0 C RH=28.2 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-55
+[net-event] wifi configured=1 connected=1
+[net] xixiapi refreshed in 2113ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[key] event=2 at 2763178 ms
+[ui] settings -> dashboard
+[heartbeat] t=2764s RTC=valid ENV=26.0C/28% BAT=4.10V/90% frames=2907(+6) loopMax=155ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=28.5 %
+[env] T=26.1 C RH=28.0 %
+[heartbeat] t=2774s RTC=valid ENV=26.1C/28% BAT=4.10V/90% frames=2917(+10) loopMax=153ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=27.9 %
+[key] event=4 at 2776727 ms
+[ui] refresh queued for all
+[net-event] wifi configured=1 connected=0
+[battery] V=4.102 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=28.0 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-59
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 525ms: state=Fresh usable=1 (amount shown only on device screen)
+[net] xixiapi refreshed in 1707ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[heartbeat] t=2784s RTC=valid ENV=26.1C/28% BAT=4.10V/90% frames=2934(+17) loopMax=137ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342688
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=28.0 %
+[env] T=26.3 C RH=28.8 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=2794s RTC=valid ENV=26.3C/29% BAT=4.10V/90% frames=2946(+12) loopMax=152ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342688
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=28.6 %
+[env] T=26.3 C RH=28.7 %
+[heartbeat] t=2804s RTC=valid ENV=26.3C/29% BAT=4.10V/90% frames=2956(+10) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342688
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.4 C RH=28.6 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.5 C RH=28.4 %
+[heartbeat] t=2814s RTC=valid ENV=26.5C/28% BAT=4.10V/90% frames=2968(+12) loopMax=139ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.6 C RH=28.3 %
+[env] T=26.7 C RH=28.2 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=2824s RTC=valid ENV=26.7C/28% BAT=4.10V/90% frames=2980(+12) loopMax=152ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.7 C RH=27.6 %
+[env] T=26.7 C RH=27.1 %
+[heartbeat] t=2834s RTC=valid ENV=26.7C/27% BAT=4.10V/90% frames=2991(+11) loopMax=149ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.6 C RH=26.9 %
+[battery] V=4.101 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.7 C RH=26.8 %
+[heartbeat] t=2844s RTC=valid ENV=26.7C/27% BAT=4.10V/90% frames=3003(+12) loopMax=136ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.7 C RH=26.7 %
+[env] T=26.6 C RH=26.5 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=2854s RTC=valid ENV=26.6C/26% BAT=4.10V/90% frames=3014(+11) loopMax=138ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.6 C RH=26.7 %
+[env] T=26.6 C RH=26.7 %
+[heartbeat] t=2864s RTC=valid ENV=26.6C/27% BAT=4.10V/90% frames=3025(+11) loopMax=137ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.5 C RH=26.7 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.6 C RH=26.6 %
+[heartbeat] t=2874s RTC=valid ENV=26.6C/27% BAT=4.10V/90% frames=3037(+12) loopMax=161ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.5 C RH=26.5 %
+[env] T=26.5 C RH=26.6 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=2884s RTC=valid ENV=26.5C/27% BAT=4.10V/90% frames=3048(+11) loopMax=145ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.5 C RH=26.6 %
+[env] T=26.5 C RH=26.6 %
+[heartbeat] t=2894s RTC=valid ENV=26.5C/27% BAT=4.10V/90% frames=3058(+10) loopMax=129ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.5 C RH=26.6 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.5 C RH=26.5 %
+[heartbeat] t=2904s RTC=valid ENV=26.5C/26% BAT=4.10V/90% frames=3069(+11) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.4 C RH=26.4 %
+[env] T=26.4 C RH=26.3 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=2914s RTC=valid ENV=26.4C/26% BAT=4.09V/90% frames=3080(+11) loopMax=144ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.4 C RH=26.2 %
+[env] T=26.4 C RH=26.2 %
+[heartbeat] t=2924s RTC=valid ENV=26.4C/26% BAT=4.09V/90% frames=3090(+10) loopMax=136ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.4 C RH=26.2 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.4 C RH=26.2 %
+[heartbeat] t=2934s RTC=valid ENV=26.4C/26% BAT=4.10V/90% frames=3100(+10) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.4 C RH=26.2 %
+[env] T=26.3 C RH=26.2 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=2944s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3111(+11) loopMax=160ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=26.1 %
+[env] T=26.3 C RH=26.0 %
+[heartbeat] t=2954s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3121(+10) loopMax=134ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=26.0 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.3 C RH=25.9 %
+[heartbeat] t=2964s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3131(+10) loopMax=137ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=25.9 %
+[env] T=26.3 C RH=25.9 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=2974s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3141(+10) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=25.9 %
+[env] T=26.3 C RH=25.9 %
+[heartbeat] t=2984s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3151(+10) loopMax=136ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=25.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.3 C RH=25.9 %
+[heartbeat] t=2994s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3161(+10) loopMax=131ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=26.0 %
+[env] T=26.3 C RH=26.0 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3004s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3171(+10) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=26.0 %
+[env] T=26.3 C RH=26.0 %
+[heartbeat] t=3014s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3181(+10) loopMax=134ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=26.0 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.3 C RH=25.9 %
+[heartbeat] t=3024s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3191(+10) loopMax=136ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=25.9 %
+[env] T=26.3 C RH=26.0 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3034s RTC=valid ENV=26.3C/26% BAT=4.09V/90% frames=3201(+10) loopMax=156ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=25.9 %
+[env] T=26.3 C RH=26.0 %
+[heartbeat] t=3044s RTC=valid ENV=26.3C/26% BAT=4.09V/90% frames=3211(+10) loopMax=137ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=26.0 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.3 C RH=26.0 %
+[heartbeat] t=3054s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3221(+10) loopMax=148ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=26.1 %
+[env] T=26.3 C RH=26.0 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3064s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3231(+10) loopMax=137ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=25.9 %
+[env] T=26.3 C RH=25.9 %
+[heartbeat] t=3074s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3241(+10) loopMax=136ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=26.0 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.9 %
+[net-event] wifi configured=1 connected=0
+[net] Wi-Fi connected: 192.168.31.178 rssi=-41
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 490ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[net-event] wifi configured=1 connected=0
+[heartbeat] t=3084s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3255(+14) loopMax=149ms skipped=150 freeHeap=107144 internalFree=107144 psramFree=8333076
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.9 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-65
+[net-event] wifi configured=1 connected=1
+[env] T=26.3 C RH=25.9 %
+[net] xixiapi refreshed in 3096ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3094s RTC=valid ENV=26.3C/26% BAT=4.10V/90% frames=3269(+14) loopMax=135ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.9 %
+[env] T=26.2 C RH=25.8 %
+[heartbeat] t=3104s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3280(+11) loopMax=155ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.9 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.9 %
+[heartbeat] t=3114s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3290(+10) loopMax=135ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.9 %
+[env] T=26.2 C RH=25.8 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3124s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3300(+10) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.3 C RH=25.8 %
+[env] T=26.2 C RH=25.9 %
+[heartbeat] t=3135s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3312(+12) loopMax=148ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.8 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.7 %
+[heartbeat] t=3145s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3322(+10) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.5 %
+[env] T=26.2 C RH=25.5 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3155s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3332(+10) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.5 %
+[env] T=26.2 C RH=25.4 %
+[heartbeat] t=3165s RTC=valid ENV=26.2C/25% BAT=4.10V/90% frames=3343(+11) loopMax=136ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.4 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.4 %
+[heartbeat] t=3175s RTC=valid ENV=26.2C/25% BAT=4.10V/90% frames=3353(+10) loopMax=137ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.5 %
+[env] T=26.2 C RH=25.5 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3185s RTC=valid ENV=26.2C/25% BAT=4.10V/90% frames=3363(+10) loopMax=129ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.5 %
+[env] T=26.2 C RH=25.5 %
+[heartbeat] t=3195s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3374(+11) loopMax=140ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.5 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.6 %
+[heartbeat] t=3205s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3384(+10) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.7 %
+[env] T=26.2 C RH=25.6 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3215s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3394(+10) loopMax=136ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.6 %
+[env] T=26.2 C RH=25.5 %
+[heartbeat] t=3225s RTC=valid ENV=26.2C/25% BAT=4.10V/90% frames=3405(+11) loopMax=161ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.4 %
+[heartbeat] t=3235s RTC=valid ENV=26.2C/25% BAT=4.10V/90% frames=3417(+12) loopMax=145ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.5 %
+[env] T=26.2 C RH=25.7 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3245s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3428(+11) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.7 %
+[env] T=26.1 C RH=25.6 %
+[heartbeat] t=3255s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3439(+11) loopMax=158ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.7 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.7 %
+[heartbeat] t=3265s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3450(+11) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.7 %
+[env] T=26.2 C RH=25.7 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3275s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3460(+10) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.7 %
+[env] T=26.1 C RH=25.7 %
+[heartbeat] t=3285s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3471(+11) loopMax=156ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.7 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.7 %
+[heartbeat] t=3295s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3482(+11) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[env] T=26.1 C RH=25.7 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3305s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3493(+11) loopMax=155ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.7 %
+[env] T=26.1 C RH=25.6 %
+[heartbeat] t=3315s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3505(+12) loopMax=158ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.7 %
+[heartbeat] t=3325s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3516(+11) loopMax=136ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.6 %
+[env] T=26.1 C RH=25.7 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3335s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3527(+11) loopMax=152ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[env] T=26.1 C RH=25.8 %
+[heartbeat] t=3345s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3537(+10) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.7 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.8 %
+[heartbeat] t=3355s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3548(+11) loopMax=129ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.8 %
+[env] T=26.1 C RH=25.8 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3365s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3559(+11) loopMax=136ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=26.0 %
+[env] T=26.2 C RH=26.0 %
+[heartbeat] t=3375s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3570(+11) loopMax=130ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=26.0 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.9 %
+[net-event] wifi configured=1 connected=0
+[heartbeat] t=3385s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3581(+11) loopMax=136ms skipped=150 freeHeap=107144 internalFree=107144 psramFree=8333148
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.9 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-81
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 488ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[net-event] wifi configured=1 connected=0
+[env] T=26.1 C RH=25.9 %
+[battery] V=4.102 V ~90% (voltage curve, not a fuel gauge)
+[net] Wi-Fi connected: 192.168.31.178 rssi=-74
+[net-event] wifi configured=1 connected=1
+[heartbeat] t=3395s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3595(+14) loopMax=158ms skipped=150 freeHeap=58396 internalFree=58396 psramFree=8326908
+[heartbeat-io] wifiCfg=1 wifiUp=1 dsState=3 xxState=2
+[net] xixiapi refreshed in 1606ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=26.1 C RH=25.9 %
+[env] T=26.1 C RH=25.9 %
+[heartbeat] t=3405s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3607(+12) loopMax=141ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.8 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.8 %
+[heartbeat] t=3415s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3618(+11) loopMax=151ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[env] T=26.1 C RH=25.8 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3425s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3629(+11) loopMax=140ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.8 %
+[env] T=26.2 C RH=25.9 %
+[heartbeat] t=3435s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3640(+11) loopMax=139ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.9 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.8 %
+[heartbeat] t=3445s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3651(+11) loopMax=136ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[env] T=26.2 C RH=25.7 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3455s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3662(+11) loopMax=130ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.6 %
+[env] T=26.1 C RH=25.6 %
+[heartbeat] t=3465s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3673(+11) loopMax=146ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.8 %
+[heartbeat] t=3475s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3683(+10) loopMax=136ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.9 %
+[env] T=26.1 C RH=25.9 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3485s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3695(+12) loopMax=129ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.9 %
+[env] T=26.1 C RH=25.8 %
+[heartbeat] t=3495s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3705(+10) loopMax=135ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.8 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.7 %
+[heartbeat] t=3505s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3717(+12) loopMax=145ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[env] T=26.1 C RH=25.7 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3515s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3727(+10) loopMax=137ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[env] T=26.2 C RH=25.6 %
+[heartbeat] t=3525s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3738(+11) loopMax=129ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.6 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.2 C RH=25.6 %
+[heartbeat] t=3535s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3748(+10) loopMax=134ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[env] T=26.1 C RH=25.7 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3545s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3759(+11) loopMax=161ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[env] T=26.1 C RH=25.7 %
+[heartbeat] t=3555s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3769(+10) loopMax=136ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.7 %
+[heartbeat] t=3565s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3779(+10) loopMax=134ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.2 C RH=25.6 %
+[env] T=26.1 C RH=25.7 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3575s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3791(+12) loopMax=161ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.7 %
+[env] T=26.1 C RH=25.6 %
+[heartbeat] t=3585s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3801(+10) loopMax=130ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.094 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3595s RTC=valid ENV=26.1C/26% BAT=4.09V/90% frames=3811(+10) loopMax=129ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.6 %
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3605s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3821(+10) loopMax=136ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.2 C RH=25.5 %
+[heartbeat] t=3615s RTC=valid ENV=26.2C/26% BAT=4.10V/90% frames=3832(+11) loopMax=155ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.6 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.7 %
+[heartbeat] t=3625s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3843(+11) loopMax=129ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.6 %
+[env] T=26.1 C RH=25.6 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3635s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3853(+10) loopMax=137ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.3 %
+[heartbeat] t=3645s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=3864(+11) loopMax=139ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.3 %
+[heartbeat] t=3655s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=3874(+10) loopMax=137ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.2 %
+[env] T=26.1 C RH=25.3 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3665s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=3884(+10) loopMax=137ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3675s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=3894(+10) loopMax=130ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3685s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=3905(+11) loopMax=134ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[net-event] wifi configured=1 connected=0
+[net] Wi-Fi connected: 192.168.31.178 rssi=-69
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 483ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3695s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=3918(+13) loopMax=141ms skipped=150 freeHeap=132076 internalFree=132076 psramFree=8342776
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net-event] wifi configured=1 connected=0
+[env] T=26.1 C RH=25.5 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-70
+[net-event] wifi configured=1 connected=1
+[net] xixiapi refreshed in 1589ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3705s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=3931(+13) loopMax=146ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342704
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[battery] V=4.106 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.4 %
+[heartbeat] t=3715s RTC=valid ENV=26.1C/25% BAT=4.11V/90% frames=3941(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342704
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3725s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=3951(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342704
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.4 %
+[heartbeat] t=3735s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=3962(+11) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342704
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3745s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=3971(+9) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342704
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3755s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=3983(+12) loopMax=153ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342704
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.4 %
+[heartbeat] t=3765s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=3993(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342704
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.4 %
+[heartbeat] t=3775s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4003(+10) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342704
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3785s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4013(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342704
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3795s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4023(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342704
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.6 %
+[heartbeat] t=3805s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=4034(+11) loopMax=165ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342704
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.6 %
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3815s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=4044(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3825s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=4054(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.6 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3835s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=4065(+11) loopMax=135ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.101 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3845s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=4074(+9) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.6 %
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3855s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=4085(+11) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.094 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.6 %
+[heartbeat] t=3865s RTC=valid ENV=26.1C/26% BAT=4.09V/90% frames=4095(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.6 %
+[env] T=26.1 C RH=25.6 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3875s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=4105(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3885s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4116(+11) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3895s RTC=valid ENV=26.1C/26% BAT=4.10V/90% frames=4127(+11) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3905s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4138(+11) loopMax=139ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[env] T=26.1 C RH=25.4 %
+[heartbeat] t=3915s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4148(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.4 %
+[heartbeat] t=3925s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4158(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3935s RTC=valid ENV=26.1C/25% BAT=4.09V/90% frames=4168(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=3945s RTC=valid ENV=26.1C/25% BAT=4.09V/90% frames=4178(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.3 %
+[heartbeat] t=3955s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4188(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[env] T=26.1 C RH=25.2 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=3965s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4198(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.2 %
+[env] T=26.1 C RH=25.1 %
+[heartbeat] t=3975s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4208(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.2 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.2 %
+[heartbeat] t=3985s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4218(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[net-event] wifi configured=1 connected=0
+[env] T=26.1 C RH=25.3 %
+[net-event] wifi configured=1 connected=1
+[battery] V=4.101 V ~90% (voltage curve, not a fuel gauge)
+[net] DeepSeek refreshed in 498ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[heartbeat] t=3995s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4231(+13) loopMax=147ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[net-event] wifi configured=1 connected=0
+[net] Wi-Fi connected: 192.168.31.178 rssi=-68
+[net-event] wifi configured=1 connected=1
+[env] T=26.1 C RH=25.3 %
+[net] xixiapi refreshed in 2909ms: state=Fresh usable=1 (amount shown only on device screen)
+[heartbeat] t=4005s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4243(+12) loopMax=143ms skipped=150 freeHeap=107256 internalFree=107256 psramFree=8329032
+[heartbeat-io] wifiCfg=1 wifiUp=1 dsState=3 xxState=3
+[net-event] wifi configured=1 connected=0
+[env] T=26.1 C RH=25.3 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=25.2 %
+[heartbeat] t=4015s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4255(+12) loopMax=139ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[env] T=26.1 C RH=25.2 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4025s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4266(+11) loopMax=133ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.2 %
+[env] T=26.1 C RH=25.1 %
+[heartbeat] t=4035s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4276(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.1 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.2 %
+[heartbeat] t=4045s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4286(+10) loopMax=132ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.1 %
+[env] T=26.1 C RH=25.1 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4055s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4298(+12) loopMax=153ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.1 %
+[env] T=26.1 C RH=25.1 %
+[heartbeat] t=4065s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4308(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.2 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.1 %
+[heartbeat] t=4075s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4318(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.0 %
+[env] T=26.0 C RH=25.0 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4085s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4329(+11) loopMax=148ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.1 %
+[env] T=26.1 C RH=25.1 %
+[heartbeat] t=4095s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4340(+11) loopMax=164ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.1 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.2 %
+[heartbeat] t=4105s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4352(+12) loopMax=144ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.2 %
+[env] T=26.0 C RH=25.2 %
+[battery] V=4.101 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4115s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4363(+11) loopMax=142ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.2 %
+[env] T=26.0 C RH=25.2 %
+[heartbeat] t=4125s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4375(+12) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.2 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.2 %
+[heartbeat] t=4135s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4386(+11) loopMax=144ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.3 %
+[env] T=26.1 C RH=25.3 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4145s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4398(+12) loopMax=141ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[env] T=26.0 C RH=25.4 %
+[heartbeat] t=4156s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4409(+11) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.3 %
+[heartbeat] t=4166s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4420(+11) loopMax=142ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[env] T=26.1 C RH=25.3 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4176s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4430(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[env] T=26.1 C RH=25.4 %
+[heartbeat] t=4186s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4440(+10) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.5 %
+[heartbeat] t=4196s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4450(+10) loopMax=134ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4206s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4460(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[env] T=26.1 C RH=25.4 %
+[heartbeat] t=4216s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4470(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=25.3 %
+[heartbeat] t=4226s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4481(+11) loopMax=153ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4236s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4492(+11) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[env] T=26.1 C RH=25.3 %
+[heartbeat] t=4246s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4502(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.3 %
+[heartbeat] t=4256s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4512(+10) loopMax=132ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[env] T=26.0 C RH=25.2 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4266s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4523(+11) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.2 %
+[env] T=26.1 C RH=25.3 %
+[heartbeat] t=4276s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4534(+11) loopMax=158ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.3 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=25.3 %
+[heartbeat] t=4286s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4545(+11) loopMax=134ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.2 %
+[env] T=26.1 C RH=25.2 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[net-event] wifi configured=1 connected=0
+[heartbeat] t=4296s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4556(+11) loopMax=136ms skipped=150 freeHeap=107256 internalFree=107256 psramFree=8332272
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net] Wi-Fi connected: 192.168.31.178 rssi=-31
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 464ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=26.0 C RH=25.1 %
+[env] T=26.0 C RH=25.2 %
+[net-event] wifi configured=1 connected=0
+[heartbeat] t=4306s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4570(+14) loopMax=136ms skipped=150 freeHeap=107304 internalFree=107304 psramFree=8333076
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net] Wi-Fi connected: 192.168.31.178 rssi=-64
+[net-event] wifi configured=1 connected=1
+[env] T=26.1 C RH=25.2 %
+[battery] V=4.102 V ~90% (voltage curve, not a fuel gauge)
+[net] xixiapi refreshed in 2147ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=26.1 C RH=25.2 %
+[heartbeat] t=4316s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4584(+14) loopMax=145ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.1 %
+[env] T=26.0 C RH=25.2 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4326s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4595(+11) loopMax=135ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.1 %
+[env] T=26.1 C RH=25.0 %
+[heartbeat] t=4336s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4606(+11) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.0 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.0 %
+[heartbeat] t=4346s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4616(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=24.9 %
+[env] T=26.0 C RH=24.9 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4356s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4627(+11) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=24.9 %
+[env] T=26.1 C RH=24.9 %
+[heartbeat] t=4366s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4638(+11) loopMax=133ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=24.9 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=25.0 %
+[heartbeat] t=4376s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4650(+12) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=24.9 %
+[env] T=26.0 C RH=24.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4386s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4661(+11) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=24.9 %
+[env] T=26.1 C RH=24.8 %
+[heartbeat] t=4396s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4672(+11) loopMax=134ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=24.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=24.9 %
+[heartbeat] t=4406s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4683(+11) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=24.9 %
+[env] T=26.0 C RH=24.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4416s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4695(+12) loopMax=153ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=24.9 %
+[env] T=26.1 C RH=24.9 %
+[heartbeat] t=4426s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4706(+11) loopMax=149ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=24.9 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.1 C RH=24.9 %
+[heartbeat] t=4436s RTC=valid ENV=26.1C/25% BAT=4.10V/90% frames=4718(+12) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=24.9 %
+[env] T=26.0 C RH=25.1 %
+[battery] V=4.102 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4446s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4729(+11) loopMax=145ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.5 %
+[env] T=26.0 C RH=25.5 %
+[heartbeat] t=4456s RTC=valid ENV=26.0C/26% BAT=4.10V/90% frames=4741(+12) loopMax=149ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.1 C RH=25.4 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=25.3 %
+[heartbeat] t=4466s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4753(+12) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.3 %
+[env] T=26.0 C RH=25.3 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4476s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4763(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.2 %
+[env] T=26.0 C RH=25.1 %
+[heartbeat] t=4486s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4773(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.1 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=25.1 %
+[heartbeat] t=4496s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4783(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.0 %
+[env] T=26.0 C RH=25.1 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4506s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4793(+10) loopMax=134ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.1 %
+[env] T=26.0 C RH=25.0 %
+[heartbeat] t=4516s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4803(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.0 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=25.0 %
+[heartbeat] t=4526s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4813(+10) loopMax=132ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.0 %
+[env] T=26.0 C RH=25.0 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=4536s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4823(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.0 %
+[env] T=26.0 C RH=25.0 %
+[heartbeat] t=4546s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4833(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=25.0 %
+[env] T=26.0 C RH=25.0 %
+[heartbeat] t=4556s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4843(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.0 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=26.0 C RH=25.0 %
+[heartbeat] t=4566s RTC=valid ENV=26.0C/25% BAT=4.10V/90% frames=4853(+10) loopMax=135ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.0 %
+[env] T=25.9 C RH=25.0 %
+[heartbeat] t=4576s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4864(+11) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.9 %
+[env] T=25.9 C RH=24.9 %
+[heartbeat] t=4586s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4874(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=26.0 C RH=25.0 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.9 %
+[heartbeat] t=4596s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4886(+12) loopMax=158ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net-event] wifi configured=1 connected=0
+[env] T=25.9 C RH=25.0 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-66
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 606ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.9 C RH=25.0 %
+[heartbeat] t=4606s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4899(+13) loopMax=155ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=25.0 %
+[net-event] wifi configured=1 connected=0
+[net] Wi-Fi connected: 192.168.31.178 rssi=-66
+[net-event] wifi configured=1 connected=1
+[env] T=25.9 C RH=24.9 %
+[net] xixiapi refreshed in 1604ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[heartbeat] t=4616s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4912(+13) loopMax=142ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342688
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=24.9 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.9 %
+[heartbeat] t=4626s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4922(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=24.9 %
+[env] T=25.9 C RH=24.9 %
+[heartbeat] t=4636s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4932(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.9 %
+[env] T=25.9 C RH=24.9 %
+[heartbeat] t=4646s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4942(+10) loopMax=132ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=24.9 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.9 %
+[heartbeat] t=4656s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4952(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=24.9 %
+[env] T=25.9 C RH=24.9 %
+[heartbeat] t=4666s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4962(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.8 %
+[env] T=25.9 C RH=24.8 %
+[heartbeat] t=4676s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4972(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=24.8 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.8 %
+[heartbeat] t=4686s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4982(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=24.7 %
+[env] T=25.9 C RH=24.6 %
+[heartbeat] t=4696s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=4992(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.6 %
+[env] T=25.9 C RH=24.6 %
+[heartbeat] t=4706s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=5002(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342720
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=24.6 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.6 %
+[heartbeat] t=4716s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=5012(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=24.6 %
+[env] T=25.9 C RH=24.6 %
+[heartbeat] t=4726s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=5022(+10) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342784
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.6 %
+[env] T=25.9 C RH=24.6 %
+[heartbeat] t=4736s RTC=valid ENV=25.9C/25% BAT=4.10V/90% frames=5032(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.6 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.6 %
+[heartbeat] t=4746s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5043(+11) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=24.6 %
+[env] T=25.8 C RH=24.6 %
+[heartbeat] t=4756s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5055(+12) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.7 %
+[env] T=25.8 C RH=24.6 %
+[heartbeat] t=4766s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5067(+12) loopMax=165ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.9 C RH=24.7 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.9 C RH=24.6 %
+[heartbeat] t=4776s RTC=valid ENV=25.9C/25% BAT=4.09V/90% frames=5078(+11) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.6 %
+[env] T=25.8 C RH=24.6 %
+[heartbeat] t=4786s RTC=valid ENV=25.8C/25% BAT=4.09V/90% frames=5089(+11) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.6 %
+[env] T=25.8 C RH=24.6 %
+[heartbeat] t=4796s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5099(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.5 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.5 %
+[heartbeat] t=4806s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5109(+10) loopMax=134ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.6 %
+[env] T=25.8 C RH=24.5 %
+[heartbeat] t=4816s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5119(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.5 %
+[env] T=25.8 C RH=24.6 %
+[heartbeat] t=4826s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5129(+10) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.5 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.5 %
+[heartbeat] t=4836s RTC=valid ENV=25.8C/24% BAT=4.10V/90% frames=5140(+11) loopMax=146ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.5 %
+[env] T=25.8 C RH=24.5 %
+[heartbeat] t=4846s RTC=valid ENV=25.8C/24% BAT=4.10V/90% frames=5150(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.5 %
+[env] T=25.8 C RH=24.5 %
+[heartbeat] t=4856s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5161(+11) loopMax=158ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.6 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.7 %
+[heartbeat] t=4866s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5172(+11) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.7 %
+[env] T=25.8 C RH=24.7 %
+[heartbeat] t=4876s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5181(+9) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.8 %
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=4886s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5192(+11) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.8 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=4896s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5202(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.8 %
+[net-event] wifi configured=1 connected=0
+[net] Wi-Fi connected: 192.168.31.178 rssi=-74
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 539ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=4906s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5214(+12) loopMax=133ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.8 %
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=4916s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5223(+9) loopMax=136ms skipped=150 freeHeap=107304 internalFree=107304 psramFree=8333108
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net] Wi-Fi connected: 192.168.31.178 rssi=-70
+[net-event] wifi configured=1 connected=1
+[net] xixiapi refreshed in 1610ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=24.8 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=4926s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5236(+13) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.8 %
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=4936s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5247(+11) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.8 %
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=4946s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5256(+9) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.8 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=4956s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5267(+11) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.8 %
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=4966s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5277(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=4976s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5287(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=4986s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5297(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=4996s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5307(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=5006s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5317(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5016s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5327(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=5026s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5337(+10) loopMax=135ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342780
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=5036s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5347(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342780
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5046s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5357(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.8 %
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=5056s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5367(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.0 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=5066s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5377(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5076s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5387(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=5086s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5397(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=5096s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5407(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.8 %
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5106s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5417(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=5116s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5427(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=5126s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5437(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5136s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5447(+10) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=5146s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5457(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=5156s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5467(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5166s RTC=valid ENV=25.8C/25% BAT=4.09V/90% frames=5477(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=5176s RTC=valid ENV=25.8C/25% BAT=4.09V/90% frames=5487(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.8 %
+[heartbeat] t=5186s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5497(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.8 %
+[env] T=25.8 C RH=24.8 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5196s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5507(+10) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.8 %
+[env] T=25.8 C RH=24.9 %
+[net-event] wifi configured=1 connected=0
+[heartbeat] t=5206s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5519(+12) loopMax=153ms skipped=150 freeHeap=107256 internalFree=107256 psramFree=8332088
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.9 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-65
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 495ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.8 C RH=24.9 %
+[heartbeat] t=5216s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5532(+13) loopMax=139ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.9 %
+[net-event] wifi configured=1 connected=0
+[env] T=25.8 C RH=24.9 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-42
+[net-event] wifi configured=1 connected=1
+[net] xixiapi refreshed in 1925ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5226s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5547(+15) loopMax=134ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.8 %
+[env] T=25.7 C RH=24.8 %
+[heartbeat] t=5236s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5558(+11) loopMax=155ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.8 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=24.8 %
+[heartbeat] t=5246s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5570(+12) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.8 %
+[env] T=25.7 C RH=24.8 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5257s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5580(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.8 %
+[env] T=25.7 C RH=24.8 %
+[heartbeat] t=5267s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5590(+10) loopMax=137ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.8 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=24.8 %
+[heartbeat] t=5277s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5600(+10) loopMax=135ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.8 %
+[env] T=25.7 C RH=24.8 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5287s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5610(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.7 %
+[env] T=25.8 C RH=24.7 %
+[heartbeat] t=5297s RTC=valid ENV=25.8C/25% BAT=4.10V/90% frames=5621(+11) loopMax=139ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.7 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=24.7 %
+[heartbeat] t=5307s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5632(+11) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.7 %
+[env] T=25.7 C RH=24.7 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5317s RTC=valid ENV=25.7C/25% BAT=4.09V/90% frames=5642(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342740
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.6 %
+[env] T=25.8 C RH=24.6 %
+[heartbeat] t=5327s RTC=valid ENV=25.8C/25% BAT=4.09V/90% frames=5653(+11) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342780
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.6 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=24.6 %
+[heartbeat] t=5337s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5664(+11) loopMax=153ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342780
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.6 %
+[env] T=25.7 C RH=24.5 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5347s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5674(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=24.5 %
+[env] T=25.7 C RH=24.5 %
+[heartbeat] t=5357s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5686(+12) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.5 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=24.5 %
+[heartbeat] t=5367s RTC=valid ENV=25.7C/24% BAT=4.10V/90% frames=5697(+11) loopMax=138ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.5 %
+[env] T=25.7 C RH=24.5 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5377s RTC=valid ENV=25.7C/24% BAT=4.10V/90% frames=5709(+12) loopMax=146ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.5 %
+[env] T=25.7 C RH=24.5 %
+[heartbeat] t=5387s RTC=valid ENV=25.7C/24% BAT=4.10V/90% frames=5719(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.5 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=24.5 %
+[heartbeat] t=5397s RTC=valid ENV=25.7C/24% BAT=4.10V/90% frames=5729(+10) loopMax=130ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.5 %
+[env] T=25.7 C RH=24.5 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5407s RTC=valid ENV=25.7C/24% BAT=4.10V/90% frames=5739(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.5 %
+[env] T=25.7 C RH=24.6 %
+[heartbeat] t=5417s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5750(+11) loopMax=160ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.6 %
+[battery] V=4.099 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=24.7 %
+[heartbeat] t=5427s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5760(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.8 %
+[env] T=25.7 C RH=24.8 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5437s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5770(+10) loopMax=134ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.8 %
+[env] T=25.7 C RH=24.7 %
+[heartbeat] t=5447s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5780(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.6 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=24.6 %
+[heartbeat] t=5457s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5790(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=24.6 %
+[env] T=25.7 C RH=24.8 %
+[battery] V=4.098 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5467s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5800(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=25.0 %
+[env] T=25.7 C RH=25.8 %
+[heartbeat] t=5477s RTC=valid ENV=25.7C/26% BAT=4.10V/90% frames=5811(+11) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=25.9 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=25.6 %
+[heartbeat] t=5487s RTC=valid ENV=25.7C/26% BAT=4.10V/90% frames=5821(+10) loopMax=129ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=25.5 %
+[env] T=25.7 C RH=25.5 %
+[battery] V=4.096 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5497s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5832(+11) loopMax=141ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=25.4 %
+[env] T=25.7 C RH=25.4 %
+[heartbeat] t=5507s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5842(+10) loopMax=136ms skipped=150 freeHeap=132372 internalFree=132372 psramFree=8342816
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=25.2 %
+[net-event] wifi configured=1 connected=0
+[battery] V=4.102 V ~90% (voltage curve, not a fuel gauge)
+[net] Wi-Fi connected: 192.168.31.178 rssi=-77
+[net-event] wifi configured=1 connected=1
+[net] DeepSeek refreshed in 473ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.7 C RH=25.1 %
+[heartbeat] t=5517s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5855(+13) loopMax=149ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342744
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=25.0 %
+[env] T=25.7 C RH=25.0 %
+[net-event] wifi configured=1 connected=0
+[battery] V=4.101 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5527s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5865(+10) loopMax=129ms skipped=150 freeHeap=107124 internalFree=107124 psramFree=8332020
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[net] Wi-Fi connected: 192.168.31.178 rssi=-70
+[net-event] wifi configured=1 connected=1
+[env] T=25.7 C RH=25.1 %
+[net] xixiapi refreshed in 1825ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.7 C RH=25.0 %
+[heartbeat] t=5537s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5878(+13) loopMax=145ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=25.0 %
+[battery] V=4.100 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=25.0 %
+[heartbeat] t=5547s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5888(+10) loopMax=134ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=25.0 %
+[env] T=25.7 C RH=25.0 %
+[battery] V=4.095 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5557s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5898(+10) loopMax=136ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=25.3 %
+[env] T=25.7 C RH=25.3 %
+[heartbeat] t=5567s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5908(+10) loopMax=136ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=25.4 %
+[battery] V=4.101 V ~90% (voltage curve, not a fuel gauge)
+[env] T=25.7 C RH=25.4 %
+[heartbeat] t=5577s RTC=valid ENV=25.7C/25% BAT=4.10V/90% frames=5918(+10) loopMax=137ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.7 C RH=25.5 %
+[env] T=25.7 C RH=25.5 %
+[battery] V=4.097 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=5587s RTC=valid ENV=25.7C/26% BAT=4.10V/90% frames=5929(+11) loopMax=131ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.8 C RH=25.5 %
+[env] T=25.7 C RH=25.5 %
+[heartbeat] t=5597s RTC=valid ENV=25.7C/26% BAT=4.10V/90% frames=5941(+12) loopMax=151ms skipped=150 freeHeap=132224 internalFree=132224 psramFree=8342708
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3

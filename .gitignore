@@ -1,0 +1,9 @@
+# Arduino/ESP-IDF local build output
+build/
+*.elf
+*.map
+*.o
+*.d
+# Never commit provisioning data or captures containing personal data
+secrets.h
+.env

@@ -1,0 +1,68 @@
+AIQuotaMeter v0.7.0 — 最终只读状态（2026-12-21 00:40 左右，Asia/Shanghai）
+
+[cfg] wifi=SET deepseek=SET xixiapi=SET poll=300s
+[cfg] accounts=2 max=16 slot0=#1 slot1=#2
+[cfg] prefs lang=zh anim=on tz=UTC+08:00
+[ota] fw=0.7.0 running=app0 offset=0x10000 state=-1 next=app1 next_size=3145728 busy=0 stage=idle percent=0
+[log] state=mounted current=485102 old=0 total=485102 rotations=0 dropped=0 queued=0 qa=0
+
+{
+  "rid": 501,
+  "op": "list",
+  "count": 2,
+  "maxProfiles": 16,
+  "fw": "0.7.0",
+  "configVersion": 1,
+  "busy": false,
+  "accounts": [
+    {
+      "id": 1,
+      "provider": "deepseek",
+      "label": "DeepSeek 1",
+      "hasKey": true,
+      "bound": [
+        0
+      ],
+      "state": "fresh",
+      "usable": true,
+      "amount": "7.08",
+      "currency": "CNY",
+      "fetchedAt": 1797784652,
+      "updated": "00:37"
+    },
+    {
+      "id": 2,
+      "provider": "xixiapi",
+      "label": "xixiapi 1",
+      "hasKey": true,
+      "bound": [
+        1
+      ],
+      "state": "fresh",
+      "usable": true,
+      "amount": "10.608417",
+      "currency": "USD",
+      "fetchedAt": 1797784654,
+      "updated": "00:37"
+    }
+  ],
+  "slots": [
+    {
+      "slot": 0,
+      "profileId": 1,
+      "label": "DeepSeek 1",
+      "provider": "deepseek",
+      "ready": true
+    },
+    {
+      "slot": 1,
+      "profileId": 2,
+      "label": "xixiapi 1",
+      "provider": "xixiapi",
+      "ready": true
+    }
+  ],
+  "ok": true
+}
+
+说明：以上协议列表响应不包含任何 API Key；HOST 最终焦点已恢复 DeepSeek 1（slot 0）。

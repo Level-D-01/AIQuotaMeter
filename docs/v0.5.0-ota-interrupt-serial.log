@@ -1,0 +1,69 @@
+#HOST send ota slow at 2026-12-19T20:45:07.6812934+08:00
+[env] T=25.0 C RH=27.4 %
+[env] T=25.1 C RH=27.5 %
+[heartbeat] t=70s RTC=valid ENV=25.1C/27% BAT=4.10V/90% frames=106(+12) loopMax=167ms skipped=0 freeHeap=131864 internalFree=131864 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.1 C RH=27.5 %
+[ota] manifest request queued; do not power off during download
+[ota] preparing percent=0
+[ota-event] stage=1 percent=0
+[net-event] wifi configured=1 connected=0
+[env] T=25.0 C RH=27.7 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-27 (OTA window)
+[net-event] wifi configured=1 connected=1
+[ota] manifest ok: target=0.5.1 version=0.5.2 size=1529072 sha256=643bd22d4820... slot=app0
+[ota] downloading percent=0
+[ota] downloading 1529072 B to app0
+[ota-event] stage=2 percent=0
+[ota-event] stage=2 percent=1
+[ota-event] stage=2 percent=2
+[ota-event] stage=2 percent=3
+[ota-event] stage=2 percent=4
+[ota-event] stage=2 percent=5
+[ota-event] stage=2 percent=6
+[ota-event] stage=2 percent=7
+[ota-event] stage=2 percent=8
+[battery] V=4.107 V ~90% (voltage curve, not a fuel gauge)
+[ota-event] stage=2 percent=9
+[env] T=25.1 C RH=27.8 %
+[heartbeat] t=90s RTC=valid ENV=25.1C/28% BAT=4.11V/90% frames=134(+18) loopMax=1924ms skipped=0 freeHeap=65052 internalFree=65052 psramFree=8331580
+[heartbeat-io] wifiCfg=1 wifiUp=1 dsState=3 xxState=3
+[ota] downloading percent=10
+[ota-event] stage=2 percent=10
+[ota-event] stage=2 percent=11
+[ota-event] stage=2 percent=12
+[ota-event] stage=2 percent=13
+[ota-event] stage=2 percent=14
+[ota-event] stage=2 percent=15
+[ota-event] stage=2 percent=16
+[ota-event] stage=2 percent=17
+[ota-event] stage=2 percent=18
+[ota-event] stage=2 percent=19
+[ota] downloading percent=20
+[env] T=25.1 C RH=27.8 %
+[ota-event] stage=2 percent=20
+[ota-event] stage=2 percent=21
+[ota-event] stage=2 percent=22
+[ota-event] stage=2 percent=23
+[ota-event] stage=2 percent=24
+[ota-event] stage=2 percent=25
+[ota-event] stage=2 percent=26
+[ota-event] stage=2 percent=27
+[ota-event] stage=2 percent=28
+[ota-event] stage=2 percent=29
+[ota] downloading percent=30
+[ota-event] stage=2 percent=30
+[heartbeat] t=100s RTC=valid ENV=25.1C/28% BAT=4.11V/90% frames=165(+31) loopMax=156ms skipped=0 freeHeap=65052 internalFree=65052 psramFree=8331580
+[heartbeat-io] wifiCfg=1 wifiUp=1 dsState=3 xxState=3
+[env] T=25.1 C RH=27.5 %
+[ota-event] stage=2 percent=31
+[ota-event] stage=2 percent=32
+[ota-event] stage=2 percent=33
+[ota-event] stage=2 percent=34
+[ota-event] stage=2 percent=35
+[ota-event] stage=2 percent=36
+[ota-event] stage=2 percent=37
+[ota-event] stage=2 percent=38
+[ota-event] stage=2 percent=39
+[ota] downloading percent=40
+[ota-event] stage=2 percent=40

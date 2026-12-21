@@ -1,0 +1,30 @@
+
+
+AIQuotaMeter v0.5.0 | reset=11 | chip=ESP32-S3 rev=2 | cores=2
+[boot] flash=16 MB psram=8 MB
+[selftest] balance parsers: 9 passed, 0 failed
+[boot] parser selftest=1
+[boot] board=1 panel=1 te=59 ms
+[clock] RTC valid: 2026-12-19 12:48:28 UTC
+
+[net] xixiapi refreshed in 1970ms: state=Fresh usable=1 (amount shown only on device screen)
+[cfg] wifi=SET deepseek=SET xixiapi=SET poll=300s
+[cfg] prefs lang=zh anim=on tz=UTC+08:00
+[ota] fw=0.5.0 running=app0 offset=0x10000 state=-1 next=app1 next_size=3145728 busy=0 stage=idle percent=0
+[log] state=mounted current=1213 old=0 total=1213 rotations=0 dropped=0 queued=0 qa=0
+
+[log] BEGIN cur 1213
+{"ts":"2026-12-19T20:48:28+08:00","ms":647,"ev":"boot","fw":"0.5.0","reset":11,"heap":171356,"wifi":1,"deepseek":1,"xixiapi":1,"anim":1,"lang":0,"tz_min":480,"poll_s":300}
+{"ts":"2026-12-19T20:48:28+08:00","ms":651,"ev":"wifi","configured":1,"connected":0}
+{"ts":"2026-12-19T20:48:28+08:00","ms":652,"ev":"balance","src":"deepseek","state":"stale"}
+{"ts":"2026-12-19T20:48:28+08:00","ms":652,"ev":"balance","src":"xixiapi","state":"stale"}
+{"ts":"2026-12-19T20:48:28+08:00","ms":652,"ev":"wifi","configured":1,"connected":0}
+{"ts":"2026-12-19T20:48:30+08:00","ms":3570,"ev":"wifi","configured":1,"connected":1}
+{"ts":"2026-12-19T20:48:30+08:00","ms":3573,"ev":"time_sync","epoch":1797684510,"rtc_write":1}
+{"ts":"2026-12-19T20:48:30+08:00","ms":3573,"ev":"balance","src":"deepseek","state":"fetching"}
+{"ts":"2026-12-19T20:48:31+08:00","ms":4133,"ev":"balance","src":"deepseek","state":"fresh","usable":1,"amount":"7.08","cur":"CNY","fetched_at":1797684511}
+{"ts":"2026-12-19T20:48:31+08:00","ms":4318,"ev":"balance","src":"xixiapi","state":"fetching"}
+{"ts":"2026-12-19T20:48:45+08:00","ms":6288,"ev":"balance","src":"xixiapi","state":"fresh","usable":1,"amount":"13.111018","cur":"USD","fetched_at":1797684525}
+
+[log] END
+[net-event] wifi configured=1 connected=0

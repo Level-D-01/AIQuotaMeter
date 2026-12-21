@@ -1,0 +1,23 @@
+[env] T=25.2 C RH=27.5 %
+[heartbeat] t=10s RTC=valid ENV=25.2C/28% BAT=4.10V/90% frames=23(+23) loopMax=211ms skipped=0 freeHeap=131856 internalFree=131856 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.2 C RH=27.6 %
+[ota] manifest request queued; do not power off during download
+[ota] fw=0.5.0 running=app0 offset=0x10000 state=-1 next=app1 next_size=3145728 busy=1 stage=idle percent=0
+[ota] preparing percent=0
+[ota-event] stage=1 percent=0
+[net-event] wifi configured=1 connected=0
+[heartbeat] t=20s RTC=valid ENV=25.2C/28% BAT=4.10V/90% frames=34(+11) loopMax=154ms skipped=0 freeHeap=106712 internalFree=106712 psramFree=8332196
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3
+[env] T=25.2 C RH=27.6 %
+[net] Wi-Fi connected: 192.168.31.178 rssi=-27 (OTA window)
+[net-event] wifi configured=1 connected=1
+[ota] FAILED: manifest HTTP 401 (old firmware remains active)
+[ota] failed percent=0
+[net-event] wifi configured=1 connected=0
+[ota-event] stage=5 percent=0
+[env] T=25.2 C RH=27.5 %
+[env] T=25.2 C RH=27.7 %
+[battery] V=4.102 V ~90% (voltage curve, not a fuel gauge)
+[heartbeat] t=30s RTC=valid ENV=25.2C/28% BAT=4.10V/90% frames=46(+12) loopMax=136ms skipped=0 freeHeap=131856 internalFree=131856 psramFree=8342712
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3

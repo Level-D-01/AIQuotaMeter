@@ -1,0 +1,198 @@
+[env] T=25.0 C RH=27.3 %
+[ota] manifest request queued; do not power off during download
+[ota] preparing percent=0
+[ota-event] stage=1 percent=0
+[net-event] wifi configured=1 connected=0
+[net] Wi-Fi connected: 192.168.31.178 rssi=-27 (OTA window)
+[net-event] wifi configured=1 connected=1
+[ota] manifest ok: target=0.5.1 version=0.5.2 size=1529072 sha256=643bd22d4820... slot=app0
+[battery] V=4.106 V ~90% (voltage curve, not a fuel gauge)
+[ota] downloading percent=0
+[ota] downloading 1529072 B to app0
+[heartbeat] t=30s RTC=valid ENV=25.0C/27% BAT=4.11V/90% frames=43(+13) loopMax=166ms skipped=0 freeHeap=64936 internalFree=64936 psramFree=8321912
+[heartbeat-io] wifiCfg=1 wifiUp=1 dsState=3 xxState=3
+[env] T=25.0 C RH=27.6 %
+[ota-event] stage=2 percent=0
+[ota-event] stage=2 percent=1
+[ota-event] stage=2 percent=2
+[ota-event] stage=2 percent=3
+[ota-event] stage=2 percent=4
+[ota-event] stage=2 percent=5
+[ota-event] stage=2 percent=6
+[ota-event] stage=2 percent=7
+[ota-event] stage=2 percent=8
+[ota] downloading percent=10
+[ota-event] stage=2 percent=9
+[ota-event] stage=2 percent=10
+[ota-event] stage=2 percent=11
+[ota-event] stage=2 percent=12
+[ota-event] stage=2 percent=13
+[ota-event] stage=2 percent=14
+[ota-event] stage=2 percent=15
+[ota-event] stage=2 percent=16
+[ota-event] stage=2 percent=17
+[ota-event] stage=2 percent=18
+[ota] downloading percent=20
+[ota-event] stage=2 percent=19
+[ota-event] stage=2 percent=20
+[ota-event] stage=2 percent=21
+[ota-event] stage=2 percent=22
+[ota-event] stage=2 percent=23
+[ota-event] stage=2 percent=24
+[ota-event] stage=2 percent=25
+[ota-event] stage=2 percent=26
+[ota-event] stage=2 percent=27
+[ota] downloading percent=30
+[ota-event] stage=2 percent=28
+[ota-event] stage=2 percent=29
+[ota-event] stage=2 percent=30
+[ota-event] stage=2 percent=31
+[ota-event] stage=2 percent=32
+[ota-event] stage=2 percent=33
+[ota-event] stage=2 percent=34
+[ota-event] stage=2 percent=35
+[ota-event] stage=2 percent=36
+[ota-event] stage=2 percent=37
+[ota] downloading percent=40
+[ota-event] stage=2 percent=38
+[ota-event] stage=2 percent=39
+[ota-event] stage=2 percent=40
+[ota-event] stage=2 percent=41
+[ota-event] stage=2 percent=42
+[ota-event] stage=2 percent=43
+[ota-event] stage=2 percent=44
+[ota-event] stage=2 percent=45
+[ota-event] stage=2 percent=46
+[ota-event] stage=2 percent=47
+[ota-event] stage=2 percent=48
+[ota-event] stage=2 percent=49
+[ota] downloading percent=50
+[ota-event] stage=2 percent=50
+[ota-event] stage=2 percent=51
+[ota-event] stage=2 percent=52
+[ota-event] stage=2 percent=53
+[ota-event] stage=2 percent=54
+[ota-event] stage=2 percent=55
+[ota-event] stage=2 percent=56
+[ota] downloading percent=60
+[ota-event] stage=2 percent=57
+[ota-event] stage=2 percent=58
+[ota-event] stage=2 percent=59
+[ota-event] stage=2 percent=60
+[ota-event] stage=2 percent=61
+[ota-event] stage=2 percent=62
+[ota-event] stage=2 percent=63
+[ota-event] stage=2 percent=64
+[ota-event] stage=2 percent=65
+[ota-event] stage=2 percent=66
+[ota] downloading percent=70
+[ota-event] stage=2 percent=67
+[ota-event] stage=2 percent=68
+[ota-event] stage=2 percent=69
+[ota-event] stage=2 percent=70
+[ota-event] stage=2 percent=71
+[ota-event] stage=2 percent=72
+[ota-event] stage=2 percent=73
+[ota-event] stage=2 percent=74
+[ota-event] stage=2 percent=75
+[ota-event] stage=2 percent=76
+[ota-event] stage=2 percent=77
+[ota] downloading percent=80
+[ota-event] stage=2 percent=78
+[ota-event] stage=2 percent=79
+[ota-event] stage=2 percent=80
+[ota-event] stage=2 percent=81
+[ota-event] stage=2 percent=82
+[ota-event] stage=2 percent=83
+[ota-event] stage=2 percent=84
+[ota-event] stage=2 percent=85
+[ota-event] stage=2 percent=86
+[ota-event] stage=2 percent=87
+[ota-event] stage=2 percent=88
+[ota] downloading percent=90
+[env] T=25.0 C RH=27.6 %
+[ota-event] stage=2 percent=89
+[ota-event] stage=2 percent=90
+[ota-event] stage=2 percent=91
+[ota-event] stage=2 percent=92
+[ota-event] stage=2 percent=93
+[ota-event] stage=2 percent=94
+[ota-event] stage=2 percent=95
+[ota-event] stage=2 percent=96
+[ota-event] stage=2 percent=97
+[ota] downloading percent=100
+[ota] verifying percent=100
+[ota] sha256 verified; finalizing image
+[ota-event] stage=2 percent=98
+[ota-event] stage=2 percent=99
+[ota-event] stage=2 percent=100
+[ota-event] stage=3 percent=100
+[ota] rebooting percent=100
+[ota-event] stage=4 percent=100
+[ota] image verified; next boot=app0 version=0.5.2; restart pending
+[ota] rebooting percent=100
+[ota] verified and boot slot set; restarting
+
+[ota-event] stage=4 percent=100
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4037e885
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+
+
+AIQuotaMeter v0.5.2 | reset=3 | chip=ESP32-S3 rev=2 | cores=2
+[boot] flash=16 MB psram=8 MB
+[selftest] balance parsers: 9 passed, 0 failed
+[boot] parser selftest=1
+[boot] board=1 panel=1 te=59 ms
+[boot] ui=1 freeHeap=199032 internalFree=199032 psramFree=8368952
+[clock] RTC valid: 2026-12-19 12:43:34 UTC
+[env] T=25.0 C RH=27.6 %
+[battery] V=4.110 V ~91% (voltage curve, not a fuel gauge)
+[cfg] USB console ready. Type help for provisioning commands.
+[net] config loaded: wifi=1 deepseek=1 xixiapi=1 poll=300s
+[ota] new-firmware self-test failed: core selftest; rolling back previous firmware
+[log] TF mounted: current=21906 old=0 bytes
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x42075837
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x10cc
+load:0x403c8700,len:0xc2c
+load:0x403cb700,len:0x30b0
+entry 0x403c88b8
+
+
+AIQuotaMeter v0.5.1 | reset=3 | chip=ESP32-S3 rev=2 | cores=2
+[boot] flash=16 MB psram=8 MB
+[selftest] balance parsers: 9 passed, 0 failed
+[boot] parser selftest=1
+[boot] board=1 panel=1 te=58 ms
+[boot] ui=1 freeHeap=199032 internalFree=199032 psramFree=8368952
+[clock] RTC valid: 2026-12-19 12:43:35 UTC
+[env] T=25.0 C RH=27.6 %
+[battery] V=4.101 V ~90% (voltage curve, not a fuel gauge)
+[cfg] USB console ready. Type help for provisioning commands.
+[net] config loaded: wifi=1 deepseek=1 xixiapi=1 poll=300s
+[net-event] wifi configured=1 connected=0
+[net-event] wifi configured=1 connected=0
+[log] TF mounted: current=21906 old=0 bytes
+[net] Wi-Fi connected: 192.168.31.178 rssi=-70
+[net] SNTP synced epoch=1797684217
+[net-event] wifi configured=1 connected=1
+[net-event] time sync epoch=1797684217 RTC write=1
+[net] DeepSeek refreshed in 517ms: state=Fresh usable=1 (amount shown only on device screen)
+[env] T=25.0 C RH=27.6 %
+[net] xixiapi refreshed in 3267ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=0
+[env] T=25.0 C RH=27.7 %
+[heartbeat] t=10s RTC=valid ENV=25.0C/28% BAT=4.10V/90% frames=19(+19) loopMax=209ms skipped=0 freeHeap=131864 internalFree=131864 psramFree=8342752
+[heartbeat-io] wifiCfg=1 wifiUp=0 dsState=3 xxState=3

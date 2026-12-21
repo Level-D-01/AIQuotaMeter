@@ -1,0 +1,8 @@
+# Serial excerpt: plan [503,fresh]; 60s retry then success
+[net] manual poll queued
+[net] DeepSeek refreshed in 493ms: state=Fresh usable=1 (amount shown only on device screen)
+[net-event] wifi configured=1 connected=1
+[net] GET HTTP 503
+[net] xixiapi failed state=7; retry in 60s
+[net-event] wifi configured=1 connected=1
+[net] xixiapi refreshed in 292ms: state=Fresh usable=1 (amount shown only on device screen)
