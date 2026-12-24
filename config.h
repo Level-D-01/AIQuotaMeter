@@ -6,7 +6,7 @@
 // Pin numbers come from the board schematic and the hardware-tested examples.
 namespace cfg {
 
-constexpr const char* kFirmwareVersion = "0.8.1";
+constexpr const char* kFirmwareVersion = "0.9.0";
 constexpr size_t kOtaUrlMax = 384;
 
 constexpr int kScreenW = 400;
@@ -23,11 +23,21 @@ constexpr int kLcdTe = 6;
 constexpr int kLcdSpiHz = 10 * 1000 * 1000;
 
 // Shared I2C bus: PCF85063(0x51), SHTC3(0x70), ES8311(0x18), ES7210(0x40).
-// Audio codecs are deliberately not initialised in this project.
+// ES8311 output-only alert audio is initialised on demand; ES7210/microphones stay unused.
 constexpr int kI2cSda = 13;
 constexpr int kI2cScl = 14;
 constexpr uint8_t kRtcAddress = 0x51;
 constexpr uint8_t kShtc3Address = 0x70;
+
+  // Output-only alert audio (ES8311 + speaker). ES7210 microphone is never opened.
+  constexpr int kAudioMclkPin = 16;
+  constexpr int kAudioBclkPin = 9;
+  constexpr int kAudioWsPin = 45;
+  constexpr int kAudioDinPin = 10;
+  constexpr int kAudioDoutPin = 8;
+  constexpr int kAudioPaPin = 46;
+  constexpr uint8_t kAudioEs8311Address = 0x30; // 8-bit form of 7-bit 0x18 used by esp_codec_dev
+  constexpr uint32_t kAudioSampleRate = 16000;
 
 // User controls (active low, internal pull-ups).
 constexpr int kBootPin = 0;

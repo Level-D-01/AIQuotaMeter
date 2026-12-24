@@ -1,5 +1,6 @@
 #include "config_store.h"
 #include "ui_label_chars.h"
+#include "money_utils.h"
 #include <esp_log.h>
 #include <cstring>
 
@@ -25,6 +26,42 @@ struct ProfileMetaRecord {
   uint8_t reserved = 0;
   char label[kProfileLabelMax]{};
 };
+constexpr uint32_t kGuardSettingsMagic = 0x41514753; // AQGS
+constexpr uint32_t kGuardProfileMagic = 0x41514750;  // AQGP
+constexpr uint8_t kGuardRecordVersion = 1;
+struct GuardSettingsRecord {
+  uint32_t magic = kGuardSettingsMagic;
+  uint8_t version = kGuardRecordVersion;
+  uint8_t autoSound = 0, volume = 50, quietEnabled = 1;
+  uint16_t quietStartMin = 22 * 60, quietEndMin = 8 * 60, repeatMinutes = 60;
+};
+struct GuardProfileRecord {
+  uint32_t magic = kGuardProfileMagic;
+  uint8_t version = kGuardRecordVersion;
+  uint8_t enabled = 0, lowEnabled = 0, runwayDays = 0;
+  int64_t lowMicros = 0;
+  char currency[8]{};
+  uint8_t activeMask = 0, ackedMask = 0, soundedMask = 0, reserved0 = 0;
+  uint32_t lastSoundEpoch[guardlogic::ReasonCount]{};
+  uint32_t lastAlertEpoch = 0;
+  uint32_t freshEpoch = 0;
+  uint8_t hasFresh = 0;
+  uint8_t reserved[3]{};
+};
+void guardKeyName(char out[8], uint16_t id) { snprintf(out, 8, "gp%02u", static_cast<unsigned>(id)); }
+void loadGuardSettingsLocked(Preferences& p, GuardSettingsRecord& rec) {
+  if(p.getBytesLength("guardset") != sizeof(rec) || p.getBytes("guardset", &rec, sizeof(rec)) != sizeof(rec)) rec = GuardSettingsRecord{};
+}
+void resetGuardProfileRuntime(Preferences& p, uint16_t id) {
+  if(id < 1 || id > kMaxAccountProfiles) return;
+  char name[8]; guardKeyName(name, id);
+  GuardProfileRecord rec;
+  if(p.getBytesLength(name) != sizeof(rec) || p.getBytes(name, &rec, sizeof(rec)) != sizeof(rec) || rec.magic != kGuardProfileMagic) return;
+  rec.activeMask = rec.ackedMask = rec.soundedMask = 0;
+  memset(rec.lastSoundEpoch, 0, sizeof(rec.lastSoundEpoch));
+  rec.lastAlertEpoch = 0; rec.freshEpoch = 0; rec.hasFresh = 0;
+  p.putBytes(name, &rec, sizeof(rec));
+}
 AccountRuntime g_runtime[kMaxAccountProfiles + 1];
 
 void copyFromPreferences(Preferences& p, const char* key, char* dst, size_t cap) {
@@ -247,6 +284,7 @@ bool ConfigStore::updateAccount(uint16_t id, const char* label, const char* newK
   if(changeKey) {
     char kn[8]; profileKeyName(kn, "pk", id); if(prefs_.putString(kn, newKey) != strlen(newKey)) return false;
     char cn[8]; cacheKeyName(cn, id); prefs_.remove(cn); clearAccountRuntime(id);
+    resetGuardProfileRuntime(prefs_, id);
   }
   return true;
 }
@@ -256,6 +294,7 @@ bool ConfigStore::deleteAccount(uint16_t id) {
   ProfileMetaRecord m; if(!readMeta(prefs_, id, m)) return false;
   char kn[8], cn[8], mn[8]; profileKeyName(kn, "pk", id); profileKeyName(mn, "pm", id); cacheKeyName(cn, id);
   prefs_.remove(kn); prefs_.remove(cn); prefs_.remove(mn);
+  char gn[8]; guardKeyName(gn, id); prefs_.remove(gn);
   for(uint8_t slot = 0; slot < 2; ++slot) if(prefs_.getUInt(slotKeyName(slot), 0) == id) prefs_.remove(slotKeyName(slot));
   clearAccountRuntime(id); return true;
 }
@@ -284,7 +323,7 @@ bool ConfigStore::legacySetKey(uint8_t provider, const char* key) {
   uint16_t id = 0;
   for(uint16_t i = 1; i <= kMaxAccountProfiles; ++i) { ProfileMetaRecord m; if(readMeta(prefs_, i, m) && m.provider == provider) { id = i; break; } }
   if(id == 0) { if(!addAccount(provider, nullptr, key, id)) return false; }
-  else { char kn[8]; profileKeyName(kn, "pk", id); if(prefs_.putString(kn, key) != strlen(key)) return false; char cn[8]; cacheKeyName(cn, id); prefs_.remove(cn); clearAccountRuntime(id); }
+  else { char kn[8]; profileKeyName(kn, "pk", id); if(prefs_.putString(kn, key) != strlen(key)) return false; char cn[8]; cacheKeyName(cn, id); prefs_.remove(cn); clearAccountRuntime(id); resetGuardProfileRuntime(prefs_, id); }
   bool bound = false; for(uint8_t s = 0; s < 2; ++s) if(prefs_.getUInt(slotKeyName(s), 0) == id) bound = true;
   if(!bound) { for(uint8_t s = 0; s < 2; ++s) if(prefs_.getUInt(slotKeyName(s), 0) == 0) { prefs_.putUInt(slotKeyName(s), id); break; } }
   return true;
@@ -303,6 +342,7 @@ bool ConfigStore::clearCredentials() {
   for(uint16_t id = 1; id <= kMaxAccountProfiles; ++id) { ProfileMetaRecord m; if(readMeta(prefs_, id, m)) deleteAccount(id); }
   prefs_.remove("s0"); prefs_.remove("s1");
   prefs_.remove("ds_key"); prefs_.remove("xx_key"); prefs_.remove("ds_cache"); prefs_.remove("xx_cache");
+  for(uint16_t id = 1; id <= kMaxAccountProfiles; ++id) { char gn[8]; guardKeyName(gn, id); prefs_.remove(gn); }
   return true;
 }
 
@@ -326,6 +366,8 @@ bool ConfigStore::loadBalance(uint16_t profileId, BalanceModel& value) {
   strncpy(value.currency, rec.currency, sizeof(value.currency) - 1);
   strncpy(value.updated, rec.updated, sizeof(value.updated) - 1);
   value.usable = rec.usable != 0; value.fetchedAt = rec.fetchedAt; value.state = ProviderState::Stale;
+  value.numeric = moneyutil::parse(value.amount, value.amountMicros) && value.amountMicros >= 0;
+  if(!value.numeric) value.amountMicros = 0;
   return true;
 }
 
@@ -335,3 +377,55 @@ void ConfigStore::setAccountRuntime(uint16_t id, ProviderState state, bool usabl
 }
 void ConfigStore::clearAccountRuntime(uint16_t id) { if(validId(id)) g_runtime[id] = AccountRuntime{}; }
 bool ConfigStore::getAccountRuntime(uint16_t id, AccountRuntime& out) const { if(!validId(id) || !g_runtime[id].valid) return false; out = g_runtime[id]; return true; }
+
+bool ConfigStore::loadGuardSettings(guardlogic::Settings& out) {
+  if(!ready_) return false;
+  GuardSettingsRecord rec; loadGuardSettingsLocked(prefs_, rec);
+  if(rec.magic != kGuardSettingsMagic || rec.version != kGuardRecordVersion) return false;
+  guardlogic::Settings s; s.autoSound = rec.autoSound != 0; s.volume = rec.volume; s.quietEnabled = rec.quietEnabled != 0;
+  s.quietStartMin = rec.quietStartMin; s.quietEndMin = rec.quietEndMin; s.repeatMinutes = rec.repeatMinutes;
+  if(!guardlogic::validSettings(s)) return false; out = s; return true;
+}
+
+bool ConfigStore::saveGuardSettings(const guardlogic::Settings& value) {
+  if(!ready_ || !guardlogic::validSettings(value)) return false;
+  GuardSettingsRecord rec;
+  rec.autoSound = value.autoSound ? 1 : 0; rec.volume = value.volume; rec.quietEnabled = value.quietEnabled ? 1 : 0;
+  rec.quietStartMin = value.quietStartMin; rec.quietEndMin = value.quietEndMin; rec.repeatMinutes = value.repeatMinutes;
+  return prefs_.putBytes("guardset", &rec, sizeof(rec)) == sizeof(rec);
+}
+
+bool ConfigStore::loadGuardProfile(uint16_t id, guardlogic::Profile& out) {
+  if(!ready_ || !validId(id)) return false;
+  char name[8]; guardKeyName(name, id); GuardProfileRecord rec;
+  if(prefs_.getBytesLength(name) != sizeof(rec) || prefs_.getBytes(name, &rec, sizeof(rec)) != sizeof(rec)) return false;
+  if(rec.magic != kGuardProfileMagic || rec.version != kGuardRecordVersion) return false;
+  guardlogic::Rule rule; rule.enabled = rec.enabled != 0; rule.lowEnabled = rec.lowEnabled != 0; rule.lowMicros = rec.lowMicros; rule.runwayDays = rec.runwayDays;
+  memcpy(rule.currency, rec.currency, sizeof(rule.currency)); rule.currency[sizeof(rule.currency) - 1] = '\0';
+  if(!guardlogic::validRule(rule)) return false;
+  out = guardlogic::Profile{}; out.id = id; out.rule = rule;
+  const uint8_t validBits = static_cast<uint8_t>((1u << guardlogic::ReasonCount) - 1u);
+  out.activeMask = rec.activeMask & validBits; out.ackedMask = static_cast<uint8_t>(rec.ackedMask & out.activeMask);
+  out.soundedMask = static_cast<uint8_t>(rec.soundedMask & out.activeMask);
+  memcpy(out.lastSoundEpoch, rec.lastSoundEpoch, sizeof(out.lastSoundEpoch));
+  out.lastAlertEpoch = rec.lastAlertEpoch; out.freshEpoch = rec.freshEpoch; out.hasFresh = rec.hasFresh != 0;
+  return true;
+}
+
+bool ConfigStore::saveGuardProfile(const guardlogic::Profile& value) {
+  if(!ready_ || !validId(value.id) || !guardlogic::validRule(value.rule)) return false;
+  GuardProfileRecord rec;
+  rec.enabled = value.rule.enabled ? 1 : 0; rec.lowEnabled = value.rule.lowEnabled ? 1 : 0; rec.runwayDays = value.rule.runwayDays;
+  rec.lowMicros = value.rule.lowMicros; memcpy(rec.currency, value.rule.currency, sizeof(rec.currency));
+  const uint8_t active = value.rule.enabled ? static_cast<uint8_t>(value.activeMask & 0x1f) : 0;
+  rec.activeMask = active; rec.ackedMask = static_cast<uint8_t>(value.ackedMask & active); rec.soundedMask = static_cast<uint8_t>(value.soundedMask & active);
+  memcpy(rec.lastSoundEpoch, value.lastSoundEpoch, sizeof(rec.lastSoundEpoch));
+  rec.lastAlertEpoch = value.lastAlertEpoch; rec.freshEpoch = value.freshEpoch; rec.hasFresh = value.hasFresh ? 1 : 0;
+  char name[8]; guardKeyName(name, value.id);
+  return prefs_.putBytes(name, &rec, sizeof(rec)) == sizeof(rec);
+}
+
+bool ConfigStore::removeGuardProfile(uint16_t id) {
+  if(!ready_ || !validId(id)) return false;
+  char name[8]; guardKeyName(name, id); prefs_.remove(name); return true;
+}

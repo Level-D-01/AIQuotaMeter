@@ -1,10 +1,10 @@
 # AIQuotaMeter
 
-**ESP32-S3 单色桌面仪表 · DeepSeek / xixiapi 多账号余额 · 单色相框 · SD 卡文件管理 · WiFi 配网**
+**ESP32-S3 单色桌面仪表 · DeepSeek / xixiapi 多账号余额 · 余额守护与本地告警 · 单色相框 · SD 卡文件管理 · WiFi 配网**
 
-AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套离线桌面信息终端。它用一块 400×300 的反射式 1-bit 单色屏显示时间、日期、温湿度、电池估算和两家 AI 服务的剩余余额，并把环境采样和事件记录写入 TF 卡。设备本身联网、解析余额；Windows 电脑只在需要时通过 USB 串口进行账号、相框、文件和 WiFi 的配置管理。
+AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套离线桌面信息终端。它用一块 400×300 的反射式 1-bit 单色屏显示时间、日期、温湿度、电池估算和两家 AI 服务的剩余余额，并把环境采样和事件记录写入 TF 卡。设备本身联网、解析余额；Windows 电脑只在需要时通过 USB 串口进行账号、相框、文件、WiFi 和余额告警规则的配置管理。
 
-当前版本：**v0.8.1**。
+当前版本：**v0.9.0**。
 
 | 实机 Dashboard | Windows 管理上位机 |
 |---|---|
@@ -14,10 +14,15 @@ AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套�
 |---|---|
 | ![Photo frame](docs/v0.8.0-photo-scenic.png) | ![WiFi provisioning](docs/v0.8.1-wifi-success.png) |
 
-> 截图来自实机 I1 帧缓冲回读或 Windows 实际窗口。完整版本记录与验证数据见 [CHANGELOG.md](CHANGELOG.md) 和 [docs](docs)。
+| 实机低余额守护界面 | 余额守护窗口（趋势为 QA 合成样本） |
+|---|---|
+| ![Device guard](docs/v0.9.0-device-low-balance.png) | ![Guard host](docs/v0.9.0-guard-trend-qa.png) |
+
+> 截图来自实机 I1 帧缓冲回读或 Windows 实际窗口。余额守护趋势截图使用 RAM QA 合成样本验证，不代表实际消费预测。完整版本记录与验证数据见 [CHANGELOG.md](CHANGELOG.md) 和 [docs](docs)。
 
 ## 功能概览
 
+- **余额守护与本地告警（v0.9.0）**：设备按账号规则监测低余额、预计可用不足、鉴权失败、账号不可用与数据过期；通过板载 ES8311+扬声器发出四类短提示音（仅输出、不用麦克风），默认自动发声关闭。支持阈值回差、静音时段、重复提醒、任意键/上位机确认、重启保持确认状态；屏幕卡片/详情显示告警与趋势估算。
 - **桌面仪表**：400×300、1-bit 反射式单色显示；七段数字时钟、日期/星期、实时温湿度、电池电压估算；两张大号余额卡。
 - **余额详情**：DeepSeek 与 xixiapi 独立详情页，显示原始金额精度、来源地址、更新时间和缓存/鉴权失败状态。
 - **多账号 Profile**：设备最多保存 16 个 DeepSeek / xixiapi 账号（独立 Key、别名、最近成功缓存）。左右两张余额卡可以绑定任意账号，支持交叉绑定、重命名、换 Key 和删除。
@@ -37,7 +42,7 @@ AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套�
 | 屏幕 | ST7305，400×300，1-bit 反射式单色屏 |
 | 板载外设 | PCF85063 RTC、SHTC3 温湿度、电池 ADC、TF 卡槽 |
 | TF 卡 | FAT32，建议 ≥128 MB；相框单张 BMP 约 15 KB，日志硬上限 10 MiB |
-| 固件 | 本仓库 `AIQuotaMeter.ino`；已验证 Arduino-ESP32 **3.3.12-cn**、LVGL **9.3.0**、SensorLib **0.3.1** |
+| 固件 | 本仓库 `AIQuotaMeter.ino`；已验证 Arduino-ESP32 **3.3.12-cn**、LVGL **9.3.0**、SensorLib **0.3.1**；告警音内嵌 Apache-2.0 的 ES8311 驱动子集 |
 | 电脑端 | Windows 10/11；.NET Framework 4.8；单文件 `AIQuotaKeyManager.exe`，无需安装、无需联网* |
 | USB | 支持数据传输的 USB 线；默认串口 115200 8N1 |
 
@@ -65,24 +70,25 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 & $cli upload -p COM3 --fqbn $fqbn --input-dir $build   # COM3 仅为示例，请换成实际端口
 ```
 
-已有兼容引导/分区的开发板也可以烧录 Release 中的应用镜像 `releases/v0.8.1/AIQuotaMeter-v0.8.1-esp32s3.bin`；它是**应用槽镜像**（app0 偏移 `0x10000`），不是包含 bootloader/分区表的完整出厂包。首次使用新板请按上面的 Arduino 方式编译上传。
+已有兼容引导/分区的开发板也可以烧录 Release 中的应用镜像 `releases/v0.9.0/AIQuotaMeter-v0.9.0-esp32s3.bin`；它是**应用槽镜像**（app0 偏移 `0x10000`），不是包含 bootloader/分区表的完整出厂包。首次使用新板请按上面的 Arduino 方式编译上传。
 
 ### 2. 启动电脑上位机
 
-直接运行 [releases/v0.8.1/AIQuotaKeyManager-v0.8.1.exe](releases/v0.8.1/AIQuotaKeyManager-v0.8.1.exe)：
+直接运行 [releases/v0.9.0/AIQuotaKeyManager-v0.9.0.exe](releases/v0.9.0/AIQuotaKeyManager-v0.9.0.exe)：
 
 1. 用 USB 线连接开发板，关闭其他串口监视器/工具，避免占用端口。
-2. 在顶部“串口”下拉框选择开发板端口（如 COM3），点击 **连接**；识别到固件后显示 `已连接 · v0.8.1`。
+2. 在顶部“串口”下拉框选择开发板端口（如 COM3），点击 **连接**；识别到固件后显示 `已连接 · v0.9.0`。
 3. 设备刚启动或烧录后可稍等几秒再连接。
-4. 顶部三个入口：**WiFi 配网**、**相框 / 文件**，以及下方主窗口中的账号管理。
+4. 顶部四个入口：**WiFi 配网**、**余额守护**、**相框 / 文件**，以及下方主窗口中的账号管理。
 
-> EXE 未签名，Windows SmartScreen 可能提示；请确认文件来自本仓库 Release。[SHA256SUMS.txt](releases/v0.8.1/SHA256SUMS.txt) 提供校验值。
+> EXE 未签名，Windows SmartScreen 可能提示；请确认文件来自本仓库 Release。[SHA256SUMS.txt](releases/v0.9.0/SHA256SUMS.txt) 提供校验值。
 
 ### 3. 首次配置建议顺序
 
 1. **WiFi 配网**：连接 2.4GHz WiFi；成功后可看到余额 Fresh。
 2. **账号管理**：新增 API Key Profile，绑定到左/右余额卡。
-3. 可选：上传单色相框图片；在设置页第 6 项进入相框。
+3. 可选：打开 **余额守护**，按需启用本地提示音与账号阈值；默认保持关闭。
+4. 可选：上传单色相框图片；在设置页第 6 项进入相框。
 
 ## 设备操作指南
 
@@ -112,6 +118,7 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 - **缓存 / CACHE / Stale**：显示 TF/NVS 中最近成功值；设备未刷新的值不会伪装成 Fresh。
 - **鉴权失败 / AUTH ERROR**：Key 无效或过期，自动轮询暂停；在上位机换 Key 或手动刷新恢复。
 - **网络错误 / 协议错误**：保留最近成功余额，同时按退避重试。
+- **余额守护（v0.9.0）**：启用规则的账号发生低余额/预计可用不足/鉴权失败/账号不可用/数据过期时，卡片标题前显示 `!`、底部显示主摘要，详情页显示原因和趋势估算。任意实体键按下会确认当前全部告警并停止后续重复音，同时保留原导航动作；也可从上位机“余额守护”→“全部确认”确认。确认只静音重复，条件恢复前屏幕提示保留。规则/设置都在上位机完成，设备设置页仍为原6项。
 - 默认 xixiapi 主卡四舍五入到分，DeepSeek 保留两位；完整原始金额仍在缓存、详情页、上位机列表和 TF 日志中。
 
 ## 上位机操作指南
@@ -140,7 +147,22 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 - **立即刷新**：右侧按钮刷新当前账号绑定的卡片；“扫描/刷新”等操作需保持串口连接。
 - 中文别名最多约 7 个汉字（23 UTF-8 字节），仅允许界面内嵌字形集中的中文（350 字，含“备用、账号、测试、公司、家庭、小王”等）或 ASCII 字符。留空自动生成 `DeepSeek N` / `xixiapi N`。
 
-### 3. 单色相框与文件管理
+### 3. 余额守护（v0.9.0）
+
+1. 顶部点击 **余额守护**。窗口顶部是全局提醒设置，下面是全部账号规则/实时状态列表，选中账号后在下方编辑规则。
+2. **提醒设置**：
+   - 自动发声：默认关闭；关闭时屏幕告警仍工作。试听按钮忽略此项和静音时段，但使用设备已保存音量（0 则无声）。
+   - 音量 0–100%（默认50%）；重复提醒 不重复/30分钟/1小时/3小时（默认1小时，只对尚未确认且仍持续的告警生效）。
+   - 静音时段：默认开启22:00–08:00，输入 `HH:MM`，支持跨午夜；起止相同=不静音。静音期间不播声音，屏幕告警保留；若告警在静音期间从未发声，会在静音结束后按计划补发一次。
+3. **账号规则**：勾选“启用此账号的告警”后，才监控该账号的鉴权失败/账号不可用/数据过期；未绑定卡片的账号可预配置但不实际监控。
+   - **低余额阈值**：勾选并输入正数金额，最多6位小数；币种固定为设备最近成功数值余额的币种。若尚无可用数值余额/币种或币种不一致，设备会拒绝并提示先刷新。触发严格小于阈值，回升至阈值105%才清除，避免阈值附近抖动。
+   - **预计可用不足**：勾选后填1–99天（默认3天）；需要趋势有效、日耗>0且预计可用天数低于设定值。回升至阈值120%或趋势无效/无消耗时清除。
+4. 点击 **保存账号规则**：设备保存 NVS，并请求刷新该账号对应绑定槽，随后重新评估；列表/编辑区会显示告警或已确认状态。点击 **全部确认** 等同于任意键确认；**刷新状态** 可手动更新列表。
+5. **五类告警**：低余额（余额低于阈值）、预计可用不足（趋势预测）、鉴权失败（401/403）、账号不可用（响应可用标记为否）、数据过期（超过 `max(3×轮询间隔,15分钟)` 未成功更新）。鉴权失败期间不会重复报数据过期；同一 Profile 绑两卡也只算一个告警、只发一次提示音。
+6. **趋势估算**：设备从 TF 日志最近24小时的 Fresh 数值样本计算，只在具备至少3个样本、有效覆盖≥6小时且覆盖≥观察跨度50%时显示。相邻样本间隔超过 `max(2×轮询,30分钟)` 的断档不计入覆盖；只累计余额下降，余额上升视为充值/返还、不计为消耗。界面显示 `估算日耗` 与 `可用约 N 天`；数据不足/时钟无效时显示“趋势数据不足”。这是估算而非账单，采样间隙内的充值再消耗或长期断网可能导致低估。
+7. **设备按键与告警恢复**：任意键确认不改变当前页面/按键原功能；确认状态写入 NVS，普通重启不重复。充值到阈值以上/新 Fresh 恢复后，对应告警自动清除；换 Key、删除账号、清凭据会清除对应告警状态（清凭据删除全部账号规则，保留全局声音/静音设置）。
+
+### 4. 单色相框与文件管理
 
 顶部点击 **相框 / 文件** 打开图片与 TF 管理窗口：
 
@@ -158,14 +180,14 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 - 根目录 `/sdcard` 不可删除/重命名；`/sdcard/ai-dash/frames/` 中只有合法 400×300 1-bit BMP 会参与相册播放。
 - 旧版历史日志位于 `/sdcard/ai-dash/history*.log`；`log clear` 只清除历史日志，不会删相框目录。通过文件管理器删除日志是永久操作，需二次确认。
 
-### 4. 相册格式与轮播
+### 5. 相册格式与轮播
 
 - 相框目录：`/sdcard/ai-dash/frames/`。
 - 支持的文件：**400×300、1-bit 标准 BMP，固定 15,662 字节**（62 字节头/调色板 + 300×52 字节像素行；index0 黑、index1 白）。上位机会自动生成该格式，不建议手动改写。
 - 轮播按文件名字典序循环；`photo.config` / 上位机“轮播”下拉可选：关闭（仅手动）、30 秒、1 分钟、5 分钟、15 分钟、1 小时；默认 60 秒。
 - 空相册、无 TF 卡、无效 BMP 会显示对应提示页；不崩溃。
 
-### 5. 串口等高级接口
+### 6. 串口等高级接口
 
 日常配置请用上位机。上位机实际通过 USB CDC 串口发送 `@@AQM` JSON 行协议；供调试/二次开发的协议与命令：
 
@@ -173,21 +195,24 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 |---|---|
 | `hello`, `list`, `add`, `update`, `delete`, `bind`, `refresh` | 账号 Profile 管理（响应不回传 Key） |
 | `wifi.status`, `wifi.scan`, `wifi.set {ssid,password}` | WiFi 状态、设备扫描、保存配置；密码不回传 |
+| `guard.status`, `guard.set`, `guard.rule`, `guard.ack`, `guard.test` | 余额守护状态/全局提醒/账号规则/确认/试听（见报告与上位机 README） |
 | `photo.status`, `photo.config {interval}` | 相框状态与轮播间隔 |
 | `fs.list`, `fs.free`, `fs.mkdir`, `fs.rename`, `fs.remove` | SD 卡目录/文件管理 |
 | `fs.put.begin/chunk/end/abort`, `fs.get.begin/chunk/end` | 分块上传/下载（384 B 原始块、CRC32、临时文件原子提交） |
-| 文本串口 `help`, `status`, `wifi`, `key`, `clear`, `poll`, `photo`, `log`, `ota`, `snapshot`, `simkey` | 诊断/底层维护/OTA/测试命令 |
+| 文本串口 `help`, `status`, `wifi`, `key`, `clear`, `poll`, `photo`, `log`, `ota`, `snapshot`, `simkey`, `audio`, `guard` | 诊断/底层维护/OTA/测试命令；`guard selftest` 运行内置逻辑测试，`guard qa trend <id>` 仅向RAM注入6h合成趋势供验收 |
 
-协议格式、校验字段和错误码见 [docs/v0.8.1-wifi-provisioning.md](docs/v0.8.1-wifi-provisioning.md)、[docs/v0.8.0-photo-frame-file-manager.md](docs/v0.8.0-photo-frame-file-manager.md) 和 [docs/v0.7.0-key-profile-manager.md](docs/v0.7.0-key-profile-manager.md)。
+协议格式、校验字段和错误码见 [docs/v0.9.0-balance-guard.md](docs/v0.9.0-balance-guard.md)、[docs/v0.8.1-wifi-provisioning.md](docs/v0.8.1-wifi-provisioning.md)、[docs/v0.8.0-photo-frame-file-manager.md](docs/v0.8.0-photo-frame-file-manager.md) 和 [docs/v0.7.0-key-profile-manager.md](docs/v0.7.0-key-profile-manager.md)。
 
 ## 存储与数据
 
 | 数据 | 位置 | 说明 |
 |---|---|---|
 | WiFi 凭据、API Profile/Key、偏好、槽位绑定、余额缓存 | 内部 NVS 命名空间 `aiqm` | 重启保留；清凭据不会清偏好和轮播间隔 |
+| 余额守护全局设置、每账号规则、告警 latch/确认/最近发声 | 内部 NVS `guardset` / `gpNN` | 重启保留确认状态与规则；清凭据删规则、保留全局提醒设置；换Key清该账号告警/趋势session |
 | 相框 BMP | `/sdcard/ai-dash/frames/*.bmp` | 400×300 1-bit，单张 15,662 B |
 | 事件日志 | `/sdcard/ai-dash/history.log`, `history.1.log` | JSONL；每段 5 MiB，总计硬上限 10 MiB；滚动删除旧段 |
 | 温湿度采样日志 | 同上，`ev:"env"` | 成功约每 30 秒一条，含 epoch/temp_c/rh/ok；失败写 ok:0 |
+| 余额守护趋势与告警事件 | 样本从 `balance` Fresh 日志重载；告警写 `ev:"alert"` | 趋势只保留绑定账号最近24h数值样本于PSRAM≤512/账号；告警记录 trigger/ack/clear/sound/reminder，无API Key/密码 |
 | 环境历史缓存 | PSRAM 环形缓存 | 最多 1440 点（约 12 小时），从 TF 日志重载 |
 
 - 日志记录事件和结果，不写 API Key、WiFi 密码、Authorization 头、IP/MAC。
@@ -198,7 +223,7 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 
 ### 固件
 
-依赖：Arduino IDE 2.3.11 或 Arduino CLI，ESP32 Arduino 核心 3.3.12-cn，LVGL 9.3.0，SensorLib 0.3.1（以及其他 ESP32 核心自带库）。打开 `AIQuotaMeter.ino` 后按上面的板型设置编译/上传。纯 ASCII 的临时 `--build-path` 可避免部分中文路径下链接器问题。
+依赖：Arduino IDE 2.3.11 或 Arduino CLI，ESP32 Arduino 核心 3.3.12-cn，LVGL 9.3.0，SensorLib 0.3.1（以及其他 ESP32 核心自带库）。ES8311 告警音频驱动已作为 Apache-2.0 源码子集放在 `src/esp_codec_dev/`，无需额外安装库；`rollback_hook.cpp` 提供 OTA 延迟自检 C 链接回调。打开 `AIQuotaMeter.ino` 后按上面的板型设置编译/上传。纯 ASCII 的临时 `--build-path` 可避免部分中文路径下链接器问题。
 
 ### Windows 上位机
 
@@ -207,6 +232,7 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 - `Program.cs`：主窗口、串口客户端、账号管理
 - `PhotoManager.cs`：图片识别/裁剪旋转/抖动预览/上传与 SD 文件管理
 - `WifiManagerForm.cs`：WiFi 扫描与配网
+- `GuardManagerForm.cs`：余额守护设置、账号规则、状态与试听
 - `build.ps1`、`app.ico`
 
 在 PowerShell（Windows）中运行：
@@ -230,7 +256,13 @@ serial_console.*       USB CDC 串口台与 @@AQM 协议
 ui.* / ui_font_*.c      LVGL 1-bit 界面、七段数字、字体
 display_st7305.*       ST7305 显示驱动与帧发送
 board.*                RTC、SHTC3、电池 ADC
-history_log.*          TF JSONL 日志/环境历史/滚动
+balance_guard.*        余额守护纯逻辑：趋势估算/告警状态机/确认重复调度
+guard_selftest.cpp     余额守护内置确定性测试
+money_utils.*          金额 micros 解析/格式化/币种归一
+alert_audio.*          ES8311 仅输出短提示音/PA 控制
+src/esp_codec_dev/     内嵌 Espressif Apache-2.0 ES8311 输出驱动子集
+history_log.*          TF JSONL 日志/环境历史/趋势样本恢复/滚动
+rollback_hook.cpp      OTA 延迟验证 C 链接回调
 ota_update.*           HTTPS OTA 与回滚
 trust_roots.h          DeepSeek / xixiapi HTTPS 信任锚
 tools/key_manager/     Windows 单文件上位机源码
@@ -242,6 +274,8 @@ THIRD_PARTY/           第三方许可与归属
 
 ## 文档
 
+- [v0.9.0 余额守护实现与实机验收](docs/v0.9.0-balance-guard.md)
+- [v0.9.0 余额守护方案](docs/v0.9.0-balance-guard-plan.md)
 - [v0.8.1 WiFi 扫描与快速配网](docs/v0.8.1-wifi-provisioning.md)
 - [v0.8.0 单色相框 / 图片编辑 / SD 文件管理](docs/v0.8.0-photo-frame-file-manager.md)
 - [v0.7.0 多账号 Profile 与密钥管理](docs/v0.7.0-key-profile-manager.md)
@@ -251,6 +285,16 @@ THIRD_PARTY/           第三方许可与归属
 - [上位机源码说明](tools/key_manager/README.md)
 - [第三方声明与许可](THIRD_PARTY_NOTICES.md)
 
+## 当前发布（v0.9.0，2026-12-24）
+
+- 构建统计：`Sketch uses 1,783,507 bytes (56%)`；`Global variables use 143,936 bytes (43%)`；Boot 空闲 heap 155,744 B、运行期心跳 heap 106,232 B；告警音频失败时仍保留视觉告警。
+- [AIQuotaMeter-v0.9.0-esp32s3.bin](releases/v0.9.0/AIQuotaMeter-v0.9.0-esp32s3.bin) — **1,783,648 B**，SHA-256 `eddcea59630021120870e45191e2c9be16aa0cdc4cc43cebb804511949e4bc89`（应用槽镜像）
+- [AIQuotaKeyManager-v0.9.0.exe](releases/v0.9.0/AIQuotaKeyManager-v0.9.0.exe) — **192,000 B**，SHA-256 `ee77843ecf9c6712c3c6c0f83e8021bb2b27b7fa8eb1cb3908948ad69f3f5104`（未签名）
+- [AIQuotaKeyManager-v0.9.0-source.zip](releases/v0.9.0/AIQuotaKeyManager-v0.9.0-source.zip) — **76,557 B**，SHA-256 `ec072d16e6050144f6db93837c3d570b6bd14e12745303f91ab83abe4a697c02`
+- [SHA256SUMS.txt](releases/v0.9.0/SHA256SUMS.txt) · [最终只读状态](docs/v0.9.0-final-state.txt)
+- 实机最终状态：设备运行 v0.9.0（app0）；两路账号 Fresh；余额守护恢复默认（自动发声关、两Profile规则关闭、静音开启22:00–08:00、音量50、重复1小时）；真实历史日志恢复约10条近期样本但不足6小时，屏幕/上位机诚实显示趋势数据不足；设备原有相框与用户图片保留。
+- 历史版本（v0.8.1及更早）的发行物/报告未修改；v0.8.1 报告见 [docs/v0.8.1-wifi-provisioning.md](docs/v0.8.1-wifi-provisioning.md)。
+
 ## 已知限制
 
 - 设备只支持 DeepSeek 官方 `/user/balance` 与 xixiapi `/v1/usage` 两种服务，不支持自定义 API 地址/其他中转站。
@@ -259,6 +303,8 @@ THIRD_PARTY/           第三方许可与归属
 - 图片/文件传输单次上限 128 MiB，只支持一个上传/下载会话；上传过程中断线会留下由设备在超时后清理的隐藏临时文件。
 - 相框仅在顶层页面显示 BMP；不播放 GIF/视频/灰度图，也不缩放其他尺寸的 BMP。
 - 尚未实现深度省电、tickless light sleep、云端同步或 OTA 签名验签/托管一键升级；OTA 通过 USB 串口命令触发。
+- 余额守护提示音只做本地扬声器短音，不支持语音/远程推送；默认关闭自动发声。趋势是按采样余额下降推算的估算值，非账单，不承诺剩余天数精度；真实累计6小时趋势在本次验收中由合成样本验证。
+- 告警重复间隔及跨午夜静音的长时间等待未逐一实机等待，由设备内置自测验证；鉴权失败/账号不可用/数据过期故障注入由自测覆盖，真实链路覆盖了低余额、可用不足（QA趋势）、静音、确认与持久化。
 - 上位机 EXE 未签名；单个设备只应由一个程序占用串口。
 - 开放网络、WPA3-only、5GHz-only、多次分配器/其它 TF 卡未做独立实机矩阵验证；当前实机环境为 16 MB Flash、8 MB PSRAM、128 MB 级 FAT32 TF 卡。
 
@@ -269,8 +315,10 @@ THIRD_PARTY/           第三方许可与归属
 - **图片不显示**：确认图片在 `/sdcard/ai-dash/frames/` 且由上位机上传（标准 400×300 1-bit BMP，15,662 B）；旧格式或损坏 BMP 会被跳过。
 - **中文别名显示为问号/被拒**：设备字体为内嵌子集，上位机会拒绝字库外字符；请改用英文、数字或提示中支持的常用汉字。
 - **WiFi 配网后无法联网**：设备只能连接 2.4GHz；新配置会覆盖旧配置，确认 SSID/密码正确并重新扫描选择后重试。
+- **余额守护没有响**：确认该账号已绑定且规则启用；检查自动发声已开、音量>0、当前不在静音时段、没有已确认。静音时段只影响声音，屏幕告警仍显示；RTC无效时静音判断失效但STALE不判断。
+- **趋势显示数据不足**：至少需要3个数值Fresh样本、6小时有效覆盖且覆盖≥跨度50%；断网/断档、UNLIMITED、账号不可用、币种变化会清空或暂停趋势。重启会从TF日志尾恢复最近24h样本。
 - **镜像能直接刷吗**：Release 中 `.bin` 是应用镜像，适用于已有兼容 bootloader 和分区的板卡；新板请用 Arduino 方式编译并上传，或使用完整烧录工具链。
 
 ## 归属
 
-ST7305 初始化/像素布局参考并修改自 QuotaFrame 及 Waveshare 工厂驱动（见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。LVGL、Arduino-ESP32、SensorLib 为外部依赖，其许可和归属见同文件。
+ST7305 初始化/像素布局参考并修改自 QuotaFrame 及 Waveshare 工厂驱动；告警音频使用 Espressif Apache-2.0 ES8311 驱动子集并修改（见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)）。LVGL、Arduino-ESP32、SensorLib 为外部依赖，其许可和归属见同文件。

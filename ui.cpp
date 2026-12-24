@@ -1,5 +1,7 @@
 #include "ui.h"
 #include "display_st7305.h"
+#include "money_utils.h"
+#include "balance_guard.h"
 
 #include <algorithm>
 #include <cmath>
@@ -419,6 +421,8 @@ void Ui::buildUi() {
     balanceSeg_[i]->set("");
     balanceSeg_[i]->setVisible(false);
     balanceFooter_[i] = makeLabel(c, "未配置", smallFont(), 12, 94);
+    lv_label_set_long_mode(balanceFooter_[i], LV_LABEL_LONG_MODE_DOTS);
+    lv_obj_set_width(balanceFooter_[i], 158);
   }
 
   envFocusBox_ = lv_obj_create(scr);
@@ -524,7 +528,10 @@ void Ui::buildDetailUi() {
   detailSource_ = makeLabel(detailRoot_, "来源 --", bodyFont(), 16, 142);
   detailLast_ = makeLabel(detailRoot_, "尚无成功记录", bodyFont(), 16, 164);
   detailNote_ = makeLabel(detailRoot_, "", smallFont(), 16, 187);
-  detailNoticeLabel_ = makeLabel(detailRoot_, "", titleFont(), 16, 216);
+  detailGuard_ = makeLabel(detailRoot_, "", smallFont(), 16, 205);
+  lv_label_set_long_mode(detailGuard_, LV_LABEL_LONG_MODE_DOTS);
+  lv_obj_set_width(detailGuard_, 368);
+  detailNoticeLabel_ = makeLabel(detailRoot_, "", titleFont(), 16, 224);
   makeRule(detailRoot_, 14, 266, 372, 1);
   detailHintLeft_ = makeLabel(detailRoot_, "KEY：返回   BOOT：刷新", smallFont(), 16, 275);
   detailHintRight_ = makeLabel(detailRoot_, "长按 BOOT：全部刷新", smallFont(), 0, 275);
@@ -910,6 +917,14 @@ void Ui::updateDetail(const AppModel& m) {
   } else snprintf(last, sizeof(last), "%s", L("尚无成功记录", "NO SUCCESSFUL UPDATE"));
   setTextIfChanged(detailLast_, lastDetailLast_, sizeof(lastDetailLast_), last);
   setTextIfChanged(detailNote_, lastDetailNote_, sizeof(lastDetailNote_), note);
+  const SlotGuardModel& gm = m.guardSlot[slot];
+  char gsum[56]; formatGuardSummary(gm, gsum, sizeof(gsum));
+  char gtrend[96]; formatGuardTrend(gm, gtrend, sizeof(gtrend));
+  char gline[160];
+  if(gm.activeMask && gsum[0] && gtrend[0]) snprintf(gline, sizeof(gline), "%s · %s", gsum, gtrend);
+  else if(gm.activeMask) snprintf(gline, sizeof(gline), "%s", gsum);
+  else snprintf(gline, sizeof(gline), "%s", gtrend);
+  setTextIfChanged(detailGuard_, lastDetailGuard_, sizeof(lastDetailGuard_), gline);
   setTextIfChanged(detailNoticeLabel_, lastDetailNotice_, sizeof(lastDetailNotice_), detailNotice_);
 }
 void Ui::updateEnvironment(const AppModel& m) {
@@ -1081,8 +1096,51 @@ void Ui::slotTitle(uint8_t provider, const char* alias, char* out, size_t cap) c
   else snprintf(out, cap, "%s", L("未分配账号", "NO ACCOUNT"));
 }
 
-void Ui::updateBalanceCard(int index, const BalanceModel& b, uint8_t provider, const char* alias, int16_t tzMinutes) {
-  char titleText[32]; slotTitle(provider, alias, titleText, sizeof(titleText));
+namespace {
+void formatGuardDays(uint32_t milli, bool infinite, char* out, size_t cap) {
+  if(infinite || milli == 0) { snprintf(out, cap, "--"); return; }
+  if(milli < 1000) { snprintf(out, cap, "<1"); return; }
+  if(milli < 10000) { const uint32_t tenths = (milli + 50u) / 100u; snprintf(out, cap, "%u.%u", static_cast<unsigned>(tenths / 10u), static_cast<unsigned>(tenths % 10u)); return; }
+  if(milli < 99000) { uint32_t d = (milli + 500u) / 1000u; if(d > 99u) d = 99u; snprintf(out, cap, "%u", static_cast<unsigned>(d)); return; }
+  snprintf(out, cap, "99+");
+}
+} // namespace
+
+void Ui::formatGuardSummary(const SlotGuardModel& g, char* out, size_t cap) const {
+  if(!out || cap == 0) return; out[0] = '\0';
+  const uint8_t m = g.activeMask;
+  if(m & guardlogic::bitFor(guardlogic::Auth)) { snprintf(out, cap, "%s", L("! 鉴权失败", "! AUTH ERROR")); return; }
+  if(m & guardlogic::bitFor(guardlogic::Unavailable)) { snprintf(out, cap, "%s", L("! 账户不可用", "! UNAVAILABLE")); return; }
+  if(m & guardlogic::bitFor(guardlogic::LowBalance)) { snprintf(out, cap, "%s", L("! 余额偏低", "! LOW BALANCE")); return; }
+  if(m & guardlogic::bitFor(guardlogic::LowRunway)) {
+    if(g.trendValid && !g.trendInfinite && g.daysLeftMilli > 0) {
+      char days[12]; formatGuardDays(g.daysLeftMilli, false, days, sizeof(days));
+      if(language_ == 1) snprintf(out, cap, "! ~%s DAYS LEFT", days); else snprintf(out, cap, "! 约 %s 天可用", days);
+    } else snprintf(out, cap, "%s", L("! 可用不足", "! LOW RUNWAY"));
+    return;
+  }
+  if(m & guardlogic::bitFor(guardlogic::Stale)) { snprintf(out, cap, "%s", L("! 数据过期", "! DATA STALE")); return; }
+}
+
+void Ui::formatGuardTrend(const SlotGuardModel& g, char* out, size_t cap) const {
+  if(!out || cap == 0) return; out[0] = '\0';
+  if(!g.trendValid) {
+    if(g.trendReason == guardlogic::TimeInvalid) snprintf(out, cap, "%s", L("时钟无效，暂无趋势", "TREND -- RTC INVALID"));
+    else snprintf(out, cap, "%s", L("趋势数据不足", "TREND: NOT ENOUGH DATA"));
+    return;
+  }
+  char amount[24]; moneyutil::format(g.dailyBurnMicros, amount, sizeof(amount));
+  char cur[16]; currencyLabel(g.trendCurrency, language_, cur, sizeof(cur));
+  if(g.trendInfinite) { snprintf(out, cap, "%s %s %s · %s", L("估算日耗", "EST. BURN"), amount, cur, L("暂无消耗", "NO SPEND")); return; }
+  char days[12]; formatGuardDays(g.daysLeftMilli, g.trendInfinite, days, sizeof(days));
+  if(language_ == 1) snprintf(out, cap, "EST. BURN %s %s · ~%s DAYS LEFT", amount, cur, days);
+  else snprintf(out, cap, "估算日耗 %s %s · 可用约 %s 天", amount, cur, days);
+}
+
+void Ui::updateBalanceCard(int index, const BalanceModel& b, uint8_t provider, const char* alias, int16_t tzMinutes, const SlotGuardModel& guard) {
+  char baseTitle[32]; slotTitle(provider, alias, baseTitle, sizeof(baseTitle));
+  char titleText[40];
+  if(guard.activeMask) snprintf(titleText, sizeof(titleText), "! %s", baseTitle); else snprintf(titleText, sizeof(titleText), "%s", baseTitle);
   if(strncmp(lastBalanceTitle_[index], titleText, sizeof(lastBalanceTitle_[index]) - 1) != 0) {
     strncpy(lastBalanceTitle_[index], titleText, sizeof(lastBalanceTitle_[index]) - 1); lastBalanceTitle_[index][sizeof(lastBalanceTitle_[index]) - 1] = '\0';
     lv_label_set_text(balanceTitle_[index], titleText);
@@ -1124,7 +1182,8 @@ void Ui::updateBalanceCard(int index, const BalanceModel& b, uint8_t provider, c
   char hm[8]; formatHHMMAtTz(b.fetchedAt, tzMinutes, hm, sizeof(hm));
   char f[56];
   const bool hasTime = b.fetchedAt != 0;
-  if(b.state == ProviderState::NotConfigured) snprintf(f, sizeof(f), "%s", L("未配置", "NOT CONFIGURED"));
+  if(guard.activeMask) formatGuardSummary(guard, f, sizeof(f));
+  else if(b.state == ProviderState::NotConfigured) snprintf(f, sizeof(f), "%s", L("未配置", "NOT CONFIGURED"));
   else if(!b.usable && (b.state == ProviderState::Fresh || b.state == ProviderState::Stale)) {
     if(hasTime) snprintf(f, sizeof(f), "%s%s%s", b.state == ProviderState::Stale ? L("缓存·不可用 ", "CACHE / UNAVAILABLE ") : L("不可用 ", "UNAVAILABLE "), L("", ""), hm);
     else snprintf(f, sizeof(f), "%s", L("不可用", "UNAVAILABLE"));
@@ -1216,8 +1275,8 @@ void Ui::update(const AppModel& m) {
   setTextIfChanged(wifiLabel_, lastWifi_, sizeof(lastWifi_), top);
 
   cardTitleChanged_ = false;
-  updateBalanceCard(0, m.deepseek, m.slots[0].provider, m.slots[0].alias, m.tzOffsetMinutes);
-  updateBalanceCard(1, m.xixiapi, m.slots[1].provider, m.slots[1].alias, m.tzOffsetMinutes);
+  updateBalanceCard(0, m.deepseek, m.slots[0].provider, m.slots[0].alias, m.tzOffsetMinutes, m.guardSlot[0]);
+  updateBalanceCard(1, m.xixiapi, m.slots[1].provider, m.slots[1].alias, m.tzOffsetMinutes, m.guardSlot[1]);
   if(cardTitleChanged_) { cardTitleChanged_ = false; updateFocusStyle(); }
   (void)bodyFont; (void)titleFont;
 }

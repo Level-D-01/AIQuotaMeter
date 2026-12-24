@@ -8,6 +8,7 @@
 #include <freertos/task.h>
 #include "sdmmc_cmd.h"
 #include "app_state.h"
+#include "balance_guard.h"
 
 // Append-only event history on the TF card. Mounting, I/O, rotation and flush run
 // on a dedicated low-priority worker; callers only format a small JSON line and
@@ -47,6 +48,8 @@ class HistoryLog {
   // ok=false records only a failed sensor read. Environment lines carry temp_c/rh
   // (one decimal) and an epoch for the chart; they contain no credentials.
   void logEnvironment(bool ok, uint32_t epoch, float tempC, float humidity);
+  // Balance Guard state transitions/sound attempts. mask is the alert reason bitmask; no secrets.
+  void logAlert(uint16_t profileId, const char* action, uint8_t mask, uint32_t epoch, int detail);
 
   // QA/support controls; all are non-blocking requests handled by the worker.
   void requestFlush() { flushRequested_.store(true); }
@@ -61,6 +64,9 @@ class HistoryLog {
   // reads up to 256 KiB tail from old then current segment under fsLock, and keeps
   // the newest <=1,440 valid env samples in chronological order.
   bool loadEnvHistory(EnvHistoryModel& out);
+  // Reads bounded tails of old/current balance Fresh events and restores recent
+  // numeric samples into Balance Guard. Returns number of accepted samples.
+  size_t loadGuardSamples(guardlogic::BalanceGuard& guard, uint32_t nowEpoch);
 
  private:
   static constexpr size_t kLineSize = 256;

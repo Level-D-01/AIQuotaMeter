@@ -27,6 +27,8 @@ class Board {
   bool rtcOk() const { return rtc_ok_; }
   bool shtc3Ok() const { return sht_ok_; }
   bool adcOk() const { return adc_ != nullptr; }
+  // Shared I2C master bus handle for output-only ES8311 alert audio.
+  i2c_master_bus_handle_t i2cBusHandle() const { return i2c_; }
   const char* lastRtcError() const { return rtc_error_; }
 
  private:

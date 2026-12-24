@@ -14,9 +14,13 @@
 #include <esp_err.h>
 #include <driver/gpio.h>
 #include <sys/time.h>
+#include <new>
 #include <lvgl.h>
 
 #include "app_state.h"
+#include "alert_audio.h"
+#include "balance_guard.h"
+#include "money_utils.h"
 #include "board.h"
 #include "config.h"
 #include "config_store.h"
@@ -36,6 +40,9 @@ static NetworkService g_net;
 static SerialConsole g_console;
 static HistoryLog g_log;
 static PhotoService g_photo;
+static AlertAudio g_audio;
+static guardlogic::BalanceGuard* g_guard = nullptr;
+static uint32_t g_guardSavedRevision = 0;
 static AppConfig g_config;
 static bool g_systemTimeSeeded = false;
 static uint32_t g_lastTickMs = 0;
@@ -53,12 +60,8 @@ static bool g_rtcWasValid = false;
 static bool g_otaVerifyPending = false;
 static uint32_t g_otaVerifyAtMs = 0;
 
-// Arduino-ESP32 normally calls weak verifyOta() from initArduino() before setup(),
-// which would immediately mark a newly OTA-booted app valid. Defer that decision so
-// this firmware can run its own hardware/UI/store/network self-test first.
-#ifdef CONFIG_APP_ROLLBACK_ENABLE
-extern "C" bool verifyRollbackLater() { return true; }
-#endif
+// OTA rollback deferral lives in rollback_hook.cpp (C linkage) so the Arduino
+// prototype generator cannot give this IDF callback C++ linkage.
 
 // Days since 1970-01-01 from a proleptic Gregorian civil date (Howard Hinnant's algorithm).
 static int64_t daysFromCivil(int y, unsigned m, unsigned d) {
@@ -209,14 +212,14 @@ static void resetUnconfigured(BalanceModel& b) {
   b.state = ProviderState::NotConfigured;
   b.usable = true;
   snprintf(b.amount, sizeof(b.amount), "--");
-  b.currency[0] = '\0'; b.updated[0] = '\0'; b.fetchedAt = 0;
+  b.currency[0] = '\0'; b.updated[0] = '\0'; b.fetchedAt = 0; b.numeric = false; b.amountMicros = 0;
 }
 
 static BalanceModel& slotModel(int slot) { return slot == 0 ? g_model.deepseek : g_model.xixiapi; }
 
 static void resetWaiting(BalanceModel& b) {
   b.state = ProviderState::Idle; b.usable = true;
-  snprintf(b.amount, sizeof(b.amount), "--"); b.currency[0] = '\0'; b.updated[0] = '\0'; b.fetchedAt = 0;
+  snprintf(b.amount, sizeof(b.amount), "--"); b.currency[0] = '\0'; b.updated[0] = '\0'; b.fetchedAt = 0; b.numeric = false; b.amountMicros = 0;
 }
 
 static void syncSlotsFromConfig(bool reloadBalance) {
@@ -234,6 +237,128 @@ static void syncSlotsFromConfig(bool reloadBalance) {
   }
 }
 
+static uint32_t guardEpochNow(bool& valid) {
+  const time_t now = time(nullptr);
+  valid = g_model.timeValid && now >= static_cast<time_t>(1767225600LL) && static_cast<uint64_t>(now) <= 0xffffffffULL;
+  return valid ? static_cast<uint32_t>(now) : 0;
+}
+
+static void copySavedGuardProfile(guardlogic::Profile& dst, const guardlogic::Profile& src) {
+  dst.rule = src.rule;
+  dst.activeMask = src.activeMask; dst.ackedMask = src.ackedMask; dst.soundedMask = src.soundedMask;
+  memcpy(dst.lastSoundEpoch, src.lastSoundEpoch, sizeof(dst.lastSoundEpoch));
+  dst.lastAlertEpoch = src.lastAlertEpoch; dst.freshEpoch = src.freshEpoch; dst.hasFresh = src.hasFresh;
+}
+
+static void syncGuardConfig() {
+  if(!g_guard) return;
+  AccountInfo arr[kMaxAccountProfiles]; const size_t n = g_store.listAccounts(arr, kMaxAccountProfiles);
+  for(size_t i = g_guard->profileCount(); i > 0; --i) {
+    const uint16_t id = g_guard->profileAt(i - 1)->id; AccountInfo tmp;
+    if(!g_store.getAccount(id, tmp)) g_guard->removeProfile(id);
+  }
+  for(size_t i = 0; i < n; ++i) {
+    guardlogic::Profile* p = g_guard->ensureProfile(arr[i].id); if(!p) continue;
+    if(p->rule.enabled == false && p->activeMask == 0 && !p->hasFresh) {
+      guardlogic::Profile saved; if(g_store.loadGuardProfile(arr[i].id, saved)) copySavedGuardProfile(*p, saved);
+      BalanceModel cached; if(g_store.loadBalance(arr[i].id, cached) && cached.fetchedAt >= 1767225600u) {
+        if(!p->hasFresh || cached.fetchedAt > p->freshEpoch) { p->hasFresh = true; p->freshEpoch = cached.fetchedAt; }
+      }
+    }
+  }
+  bool bound[kMaxAccountProfiles + 1]{};
+  for(int slot = 0; slot < 2; ++slot) if(g_config.slotReady(slot) && g_config.slotProfileId[slot] <= kMaxAccountProfiles) bound[g_config.slotProfileId[slot]] = true;
+  bool tv = false; const uint32_t nowE = guardEpochNow(tv);
+  for(size_t i = 0; i < g_guard->profileCount(); ++i) { guardlogic::Profile* p = g_guard->profileAt(i); g_guard->setMonitored(p->id, bound[p->id], nowE); }
+  g_audio.setVolume(g_guard->settings().volume);
+}
+
+static void initGuardEngine() {
+  if(g_guard) return;
+  g_guard = static_cast<guardlogic::BalanceGuard*>(heap_caps_calloc(1, sizeof(guardlogic::BalanceGuard), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+  if(!g_guard) g_guard = static_cast<guardlogic::BalanceGuard*>(calloc(1, sizeof(guardlogic::BalanceGuard)));
+  if(!g_guard) { Serial.println("[guard] allocation failed"); return; }
+  new (g_guard) guardlogic::BalanceGuard();
+  guardlogic::Settings s; if(g_store.loadGuardSettings(s)) g_guard->setSettings(s);
+  syncGuardConfig();
+  bool tv = false; const uint32_t nowE = guardEpochNow(tv);
+  const size_t restored = tv ? g_log.loadGuardSamples(*g_guard, nowE) : 0;
+  g_audio.setVolume(g_guard->settings().volume);
+  g_guardSavedRevision = g_guard->revision();
+  Serial.printf("[guard] ready profiles=%u trendSamplesLoaded=%u autoSound=%d quiet=%d volume=%u repeat=%u\n",
+                static_cast<unsigned>(g_guard->profileCount()), static_cast<unsigned>(restored),
+                g_guard->settings().autoSound ? 1 : 0, g_guard->settings().quietEnabled ? 1 : 0,
+                static_cast<unsigned>(g_guard->settings().volume), static_cast<unsigned>(g_guard->settings().repeatMinutes));
+}
+
+static bool persistGuardNow() {
+  if(!g_guard) return false;
+  bool ok = g_store.saveGuardSettings(g_guard->settings());
+  const size_t n = g_guard->profileCount();
+  for(size_t i = 0; i < n; ++i) {
+    const guardlogic::Profile* p = g_guard->profileAt(i); AccountInfo ai;
+    const bool saved = g_store.getAccount(p->id, ai) ? g_store.saveGuardProfile(*p) : g_store.removeGuardProfile(p->id);
+    ok = ok && saved;
+  }
+  g_guardSavedRevision = g_guard->revision();
+  return ok;
+}
+
+static AlertAudio::Pattern audioPatternForReason(uint8_t reason) {
+  switch(reason) {
+    case guardlogic::LowBalance: return AlertAudio::LowBalance;
+    case guardlogic::LowRunway: return AlertAudio::LowRunway;
+    case guardlogic::Auth: case guardlogic::Unavailable: return AlertAudio::Auth;
+    default: return AlertAudio::Stale;
+  }
+}
+
+static void refreshGuardModel(bool timeValid, uint32_t nowEpoch) {
+  for(int slot = 0; slot < 2; ++slot) {
+    SlotGuardModel info{};
+    const uint16_t id = g_model.slots[slot].profileId;
+    if(g_guard && id != 0) {
+      if(const guardlogic::Profile* p = g_guard->findProfile(id)) info.activeMask = p->activeMask;
+      const guardlogic::TrendResult tr = g_guard->trend(id, nowEpoch, timeValid, g_config.pollSeconds);
+      info.trendValid = tr.valid; info.trendInfinite = tr.infinite; info.trendReason = tr.reason;
+      info.dailyBurnMicros = tr.dailyBurnMicros; info.daysLeftMilli = tr.daysLeftMilli; info.coveredSeconds = tr.coveredSeconds;
+      if(const guardlogic::TrendSeries* s = g_guard->findTrend(id)) snprintf(info.trendCurrency, sizeof(info.trendCurrency), "%s", s->currency);
+      else snprintf(info.trendCurrency, sizeof(info.trendCurrency), "%s", slotModel(slot).currency);
+    }
+    g_model.guardSlot[slot] = info;
+  }
+}
+
+static void serviceGuard(uint32_t nowMs) {
+  if(!g_guard) return;
+  bool tv = false; const uint32_t nowE = guardEpochNow(tv);
+  const guardlogic::Settings& gs = g_guard->settings();
+  g_audio.setVolume(gs.volume);
+  g_guard->tick(nowE, nowMs, tv, g_config.pollSeconds);
+  guardlogic::Event ev;
+  while(g_guard->popEvent(ev)) {
+    const char* action = ev.kind == guardlogic::EvTrigger ? "trigger" : (ev.kind == guardlogic::EvAck ? "ack" : (ev.kind == guardlogic::EvClear ? "clear" : "event"));
+    g_log.logAlert(ev.profileId, action, ev.mask, nowE, -1);
+  }
+  const guardlogic::SoundDue due = g_guard->soundDue(tv, nowE, nowMs);
+  if(due.due) {
+    int localMinute = 0;
+    if(tv) { int64_t lm = (static_cast<int64_t>(nowE) + static_cast<int64_t>(g_config.tzOffsetMinutes) * 60LL) % 86400LL; if(lm < 0) lm += 86400LL; localMinute = static_cast<int>(lm / 60); }
+    const bool quiet = guardlogic::isQuiet(gs, localMinute, tv);
+    if(gs.autoSound && !quiet && g_audio.available() && gs.volume > 0) {
+      if(g_audio.play(audioPatternForReason(due.reason))) {
+        g_guard->markDueSounded(tv, nowE, nowMs);
+        g_log.logAlert(due.profileId, due.reminder ? "reminder" : "sound", due.bit, nowE, static_cast<int>(due.reason));
+      }
+    }
+  }
+  refreshGuardModel(tv, nowE);
+  if(g_guard->revision() != g_guardSavedRevision) {
+    const bool ok = persistGuardNow();
+    if(!ok) Serial.println("[guard] state save failed");
+  }
+}
+
 static void reloadConfigFromStore() {
   g_config = g_store.load();
   syncPreferenceModel();
@@ -242,6 +367,7 @@ static void reloadConfigFromStore() {
   syncSlotsFromConfig(true);
   g_photo.setInterval(g_config.frameIntervalSeconds);
   g_log.setTimezone(g_config.tzOffsetMinutes);
+  syncGuardConfig();
 }
 
 static void syncPreferenceModel() {
@@ -288,6 +414,7 @@ static void applySettingsAction(SettingsAction action) {
 }
 
 static void clearAllCredentials() {
+  g_audio.stop();
   const bool ok = g_store.clearCredentials();
   reloadConfigFromStore();
   g_net.reconfigure(g_config);
@@ -337,11 +464,15 @@ static void applyNetEvent(const NetEvent& ev) {
       strncpy(b.currency, ev.currency, sizeof(b.currency) - 1); b.currency[sizeof(b.currency) - 1] = '\0';
       strncpy(b.updated, ev.updated, sizeof(b.updated) - 1); b.updated[sizeof(b.updated) - 1] = '\0';
       b.fetchedAt = static_cast<uint32_t>(time(nullptr));
+      int64_t micros = 0; const bool numeric = moneyutil::parse(ev.amount, micros) && micros >= 0;
+      b.numeric = numeric; b.amountMicros = numeric ? micros : 0;
       g_store.saveBalance(ev.profileId, b);
+      if(g_guard) { bool tv = false; const uint32_t nowE = guardEpochNow(tv); g_guard->onFresh(ev.profileId, nowE, tv, micros, numeric, ev.usable, ev.currency, g_config.pollSeconds); }
     } else if(ev.state == ProviderState::NotConfigured) { resetUnconfigured(b); }
     // Fetching and failure states deliberately keep the last successful amount visible.
     g_store.setAccountRuntime(ev.profileId, b.state, b.usable);
     g_log.logBalance(ev.provider, ev.kind, ev.profileId, ev.profileLabel, b.state, b.usable, b.amount, b.currency, b.fetchedAt);
+    if(g_guard && ev.state == ProviderState::AuthError) { bool tv = false; const uint32_t nowE = guardEpochNow(tv); g_guard->onAuthError(ev.profileId, nowE); }
     return;
   }
 }
@@ -388,6 +519,8 @@ void setup() {
 
   g_buttons.begin();
   const bool boardOk = g_board.begin();
+  const bool audioOk = boardOk && g_audio.begin(g_board.i2cBusHandle());
+  Serial.printf("[boot] alert audio=%d (output-only ES8311)\n", audioOk ? 1 : 0);
   const bool panelOk = g_panel.begin();
   Serial.printf("[boot] board=%d panel=%d te=%u ms\n", static_cast<int>(boardOk), static_cast<int>(panelOk), static_cast<unsigned>(g_panel.lastTePeriodMs()));
   if(!panelOk) { Serial.println("[boot] ST7305 init failed; staying in fault state"); otaRollbackNow("panel init"); return; }
@@ -415,6 +548,9 @@ void setup() {
   updateLocalClock(g_model);
   serviceEnvironment(millis());
   serviceBattery(millis());
+  // Give the TF worker a short moment so recent balance Fresh records can seed the trend ring before netTask starts.
+  { const uint32_t waitStart = millis(); while(!g_log.sdMounted() && millis() - waitStart < 500) delay(10); }
+  initGuardEngine();
   g_log.logBoot(static_cast<int>(esp_reset_reason()), ESP.getFreeHeap(),
                 g_config.wifiReady(), g_store.hasProvider(kProviderDeepSeek), g_store.hasProvider(kProviderXixiapi),
                 g_config.animationsEnabled, g_config.language, g_config.tzOffsetMinutes, g_config.pollSeconds);
@@ -424,7 +560,7 @@ void setup() {
 
   const bool netOk = g_net.begin(g_config);
   if(!netOk) Serial.println("[net] worker did not start");
-  g_console.begin(&g_store, &g_net, &g_board, &g_ui, &g_log, &g_photo);
+  g_console.begin(&g_store, &g_net, &g_board, &g_ui, &g_log, &g_photo, &g_audio, g_guard);
   Serial.println("[cfg] USB console ready. Type help for provisioning commands.");
   otaScheduleBootValidation(parserOk && boardOk && panelOk && uiOk && storeOk && netOk);
   g_lastLoopStartMs = millis();
@@ -444,6 +580,7 @@ void loop() {
   if(ev != KeyEvent::None) {
     Serial.printf("[key] event=%d at %lu ms\n", static_cast<int>(ev), static_cast<unsigned long>(now));
     g_log.logKey(ev);
+    if(g_guard) { bool tv = false; const uint32_t nowE = guardEpochNow(tv); if(g_guard->ackAll(tv, nowE) > 0) { g_audio.stop(); Serial.println("[guard] acknowledged by key"); } }
     g_ui.handleKey(ev);
   }
 
@@ -494,6 +631,7 @@ void loop() {
     if(netEv.configVersion != currentConfigVersion) continue;
     applyNetEvent(netEv);
   }
+  serviceGuard(now);
   g_ui.update(g_model);
   if(!g_ui.isPhotoImageMode()) lv_timer_handler();
   heartbeat(now);

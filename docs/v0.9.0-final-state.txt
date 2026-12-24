@@ -1,0 +1,29 @@
+AIQuotaMeter v0.9.0 — 最终只读状态（2026-12-24 23:18 左右，Asia/Shanghai）
+
+说明：真实账号余额/别名与原项目文档一致；不含 API Key、WiFi 密码、SSID、IP 或用户相框文件名。测试规则已恢复默认关闭。
+
+FW 0.9.0 ACCOUNTS [(1, 'deepseek', 'fresh', True), (2, 'xixiapi', 'fresh', True)] SLOTS [(0, 1, True), (1, 2, True)]
+GUARD audioOk True settings {'autoSound': False, 'volume': 50, 'quietEnabled': True, 'quietStartMin': 1320, 'quietEndMin': 480, 'repeatMinutes': 60} profiles [(1, True, False, False, 0, [], False, 'need_more_time', 6, 1173), (2, True, False, False, 0, [], False, 'need_more_time', 5, 1171)]
+PHOTO False False 60 /sdcard/ai-dash/frames
+FRAMES 2 valid_photo_files_present
+[boot] board=1 panel=1 te=58 ms
+[boot] ui=1 freeHeap=155744 internalFree=155744 psramFree=8369076
+[clock] RTC valid: 2026-12-24 15:17:55 UTC
+[env] T=26.7 C RH=30.2 %
+[battery] V=4.103 V ~90% (voltage curve, not a fuel gauge)
+[log] TF mounted: current=1885134 old=0 bytes
+[guard] ready profiles=2 trendSamplesLoaded=14 autoSound=0 quiet=1 volume=50 repeat=60
+[cfg] USB console ready. Type help for provisioning commands.
+[net] config loaded: wifi=1 slot0=Level_D (DS) slot1=xixiapi API poll=300s
+[cfg] wifi=SET deepseek=SET xixiapi=SET poll=300s
+[cfg] accounts=2 max=16 slot0=#1 slot1=#2
+[cfg] prefs lang=zh anim=on tz=UTC+08:00
+[ota] fw=0.9.0 running=app0 offset=0x10000 state=-1 next=app1 next_size=3145728 busy=0 stage=idle percent=0
+[guard] profiles=2 audio=1 autoSound=0 vol=50 quiet=1 22:00-08:00 repeat=60
+[guard] #1 off active=0x00 ack=0x00 sent=0x00 sound=0 runway=0 currency=-
+[guard] #2 off active=0x00 ack=0x00 sent=0x00 sound=0 runway=0 currency=-
+[audio] available=1 playing=0 volume=50
+[log] state=mounted current=1885412 old=0 total=1885412 rotations=0 dropped=0 queued=0 qa=0
+[photo] page=0 active=0 paused=0 interval=60s current=(none)
+[net-event] wifi configured=1 connected=0
+[net-event] wifi configured=1 connected=0

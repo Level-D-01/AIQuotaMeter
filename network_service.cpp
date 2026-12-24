@@ -2,6 +2,7 @@
 #include "config.h"
 #include "trust_roots.h"
 #include "ota_update.h"
+#include "money_utils.h"
 
 #include <esp_ota_ops.h>
 #include <esp_partition.h>
@@ -42,63 +43,22 @@ void localHHMM(int64_t epoch, char* out, size_t cap) {
   strftime(out, cap, "%H:%M", &t);
 }
 
-// Money is kept as signed 64-bit micro-units (1e-6) rather than float.
-// DeepSeek returns decimal strings such as "110.00"; the real xixiapi account
-// wallet returned remaining=14.995004 (USD), so two-decimal rounding is not enough.
-constexpr int64_t kMoneyScale = 1000000;
-
-bool parseMoneyString(const char* s, int64_t& micros) {
-  if(!s) return false;
-  while(*s == ' ' || *s == '\t') ++s;
-  bool neg = false;
-  if(*s == '-') { neg = true; ++s; } else if(*s == '+') ++s;
-  int64_t whole = 0; int digits = 0;
-  while(*s >= '0' && *s <= '9') { if(++digits > 15) return false; whole = whole * 10 + (*s - '0'); ++s; }
-  if(digits == 0) return false;
-  int64_t frac = 0; int fdig = 0;
-  if(*s == '.') {
-    ++s;
-    while(*s >= '0' && *s <= '9' && fdig < 6) { frac = frac * 10 + (*s - '0'); ++fdig; ++s; }
-    if(fdig == 0) return false;
-    while(*s >= '0' && *s <= '9') { if(*s != '0') return false; ++s; } // sub-micro fractions are not silently discarded
-  }
-  while(*s == ' ' || *s == '\t') ++s;
-  if(*s != '\0') return false;
-  while(fdig < 6) { frac *= 10; ++fdig; }
-  if(whole > (INT64_MAX - frac) / kMoneyScale) return false;
-  micros = whole * kMoneyScale + frac;
-  if(neg) micros = -micros;
-  return true;
-}
+// Money parsing/formatting/currency normalization are shared with Balance Guard.
+bool parseMoneyString(const char* s, int64_t& micros) { return moneyutil::parse(s, micros); }
 
 bool jsonMoneyToMicros(const cJSON* item, int64_t& micros) {
   if(!item) return false;
-  if(cJSON_IsString(item)) return parseMoneyString(item->valuestring, micros);
+  if(cJSON_IsString(item)) return moneyutil::parse(item->valuestring, micros);
   if(cJSON_IsNumber(item)) {
     if(!std::isfinite(item->valuedouble) || item->valuedouble < -1000000000.0 || item->valuedouble > 1000000000.0) return false;
     char buf[48]; snprintf(buf, sizeof(buf), "%.6f", item->valuedouble);
-    return parseMoneyString(buf, micros);
+    return moneyutil::parse(buf, micros);
   }
   return false;
 }
 
-void formatMicros(int64_t micros, char* out, size_t cap) {
-  const bool neg = micros < 0;
-  uint64_t v = neg ? static_cast<uint64_t>(-micros) : static_cast<uint64_t>(micros);
-  const uint64_t whole = v / kMoneyScale, frac = v % kMoneyScale;
-  char f[8]; snprintf(f, sizeof(f), "%06llu", static_cast<unsigned long long>(frac));
-  int end = 6; while(end > 2 && f[end - 1] == '0') --end; f[end] = '\0';
-  snprintf(out, cap, "%s%llu.%s", neg ? "-" : "", static_cast<unsigned long long>(whole), f);
-}
-
-void mapCurrency(const char* unit, char* out, size_t cap) {
-  if(!out || cap == 0) return;
-  out[0] = '\0';
-  if(!unit || !*unit) return;
-  if(strcasecmp(unit, "USD") == 0) snprintf(out, cap, "USD");
-  else if(strcasecmp(unit, "CNY") == 0 || strcasecmp(unit, "RMB") == 0) snprintf(out, cap, "CNY");
-  else snprintf(out, cap, "%s", unit);
-}
+void formatMicros(int64_t micros, char* out, size_t cap) { moneyutil::format(micros, out, cap); }
+void mapCurrency(const char* unit, char* out, size_t cap) { moneyutil::normalizeCurrency(unit, out, cap); }
 
 NetEvent makeBalanceEvent(int provider, ProviderState state, bool usable = true) {
   NetEvent ev; ev.type = NetEventType::Balance; ev.provider = provider; ev.state = state; ev.usable = usable; return ev;

@@ -6,6 +6,8 @@
 #include "board.h"
 #include "ui.h"
 #include "history_log.h"
+#include "alert_audio.h"
+#include "balance_guard.h"
 
 class PhotoService;
 
@@ -13,7 +15,7 @@ class PhotoService;
 // argument text, never raw secrets in logs or source. See README for the commands.
 class SerialConsole {
  public:
-  void begin(ConfigStore* store, NetworkService* net, Board* board, Ui* ui, HistoryLog* log = nullptr, PhotoService* photo = nullptr);
+  void begin(ConfigStore* store, NetworkService* net, Board* board, Ui* ui, HistoryLog* log = nullptr, PhotoService* photo = nullptr, AlertAudio* audio = nullptr, guardlogic::BalanceGuard* guard = nullptr);
   void poll();
   void printHelp();
 
@@ -31,4 +33,6 @@ class SerialConsole {
   Ui* ui_ = nullptr;
   HistoryLog* log_ = nullptr;
   PhotoService* photo_ = nullptr;
+  AlertAudio* audio_ = nullptr;
+  guardlogic::BalanceGuard* guard_ = nullptr;
 };

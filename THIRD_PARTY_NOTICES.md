@@ -29,3 +29,10 @@
 ## UI Chinese bitmap fonts
 
 - `ui_font_12.c`, `ui_font_14.c`, `ui_font_16.c` are glyph bitmap data generated with `lv_font_conv 1.5.3` from the locally installed Windows font `Deng.ttf` (DengXian), for this personal DIY project. Only ASCII and the UI's actual 171 non-ASCII characters are embedded in 4bpp uncompressed LVGL fonts; the font file itself is not included. For public redistribution, review the font's license or regenerate the subset from an open-licensed CJK font (e.g. Noto Sans SC).
+
+## ES8311 alert audio driver (vendored subset)
+
+- Source: Espressif `esp_codec_dev` component, extracted from the board support package's `07_Audio_Test/src/ExternLib/esp_codec_dev` (Waveshare ESP32-S3-RLCD-4.2 examples, reference supplied with the board).
+- License: Apache License 2.0, SPDX-FileCopyrightText: 2023 Espressif Systems (Shanghai) CO LTD. The original license text is kept at `src/esp_codec_dev/LICENSE` and source headers are unchanged.
+- Included subset: `esp_codec_dev.c/.h`, `esp_codec_dev_if.c`, `esp_codec_dev_vol.c`, `audio_codec_sw_vol.c`, ES8311 driver and the I2C/I2S/GPIO platform adapters, headers needed to build them. The ES7210 microphone driver is not compiled or initialised.
+- AIQuotaMeter modifications: (1) `es8311.c` configures the PA pin but keeps it disabled during codec open; PA is enabled only by `enable(true)` during a short alert tone and disabled on close; (2) `audio_codec_data_i2s.c` avoids disabling an already-disabled channel when the wrapper is closed between tones. No microphone recording/AFE code or vendor media is included.

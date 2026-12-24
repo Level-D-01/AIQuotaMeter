@@ -3,6 +3,7 @@
 #include <Arduino.h>
 #include <Preferences.h>
 #include "app_state.h"
+#include "balance_guard.h"
 
 constexpr size_t kMaxAccountProfiles = 16;
 constexpr size_t kProfileLabelMax = 24; // UTF-8 bytes including NUL
@@ -72,6 +73,14 @@ class ConfigStore {
   // Last-known-good snapshots are per-profile single NVS blobs.
   bool saveBalance(uint16_t profileId, const BalanceModel& value);
   bool loadBalance(uint16_t profileId, BalanceModel& value);
+
+  // Balance Guard settings and per-profile rules/incident latches (namespace aiqm).
+  // These records contain no API keys, Wi-Fi credentials or request bodies.
+  bool loadGuardSettings(guardlogic::Settings& out);
+  bool saveGuardSettings(const guardlogic::Settings& value);
+  bool loadGuardProfile(uint16_t id, guardlogic::Profile& out);
+  bool saveGuardProfile(const guardlogic::Profile& value);
+  bool removeGuardProfile(uint16_t id);
 
   // Display-facing runtime status for the manager protocol; RAM only, not secrets.
   void setAccountRuntime(uint16_t id, ProviderState state, bool usable);

@@ -66,7 +66,9 @@ class Ui {
   static lv_obj_t* makeLabel(lv_obj_t* parent, const char* text, const lv_font_t* font, int x, int y);
   static lv_obj_t* makeRule(lv_obj_t* parent, int x, int y, int w, int h);
   static void setTextIfChanged(lv_obj_t* label, char* last, size_t cap, const char* value);
-  void updateBalanceCard(int index, const BalanceModel& b, uint8_t provider, const char* alias, int16_t tzMinutes);
+  void updateBalanceCard(int index, const BalanceModel& b, uint8_t provider, const char* alias, int16_t tzMinutes, const SlotGuardModel& guard);
+  void formatGuardSummary(const SlotGuardModel& g, char* out, size_t cap) const;
+  void formatGuardTrend(const SlotGuardModel& g, char* out, size_t cap) const;
   void slotTitle(uint8_t provider, const char* alias, char* out, size_t cap) const;
   void updateFocusStyle();
   void startEntranceAnimation(uint32_t nowMs);
@@ -131,6 +133,7 @@ class Ui {
   lv_obj_t* detailSource_ = nullptr;
   lv_obj_t* detailLast_ = nullptr;
   lv_obj_t* detailNote_ = nullptr;
+  lv_obj_t* detailGuard_ = nullptr;
   lv_obj_t* detailNoticeLabel_ = nullptr;
   lv_obj_t* detailHintLeft_ = nullptr;
   lv_obj_t* detailHintRight_ = nullptr;
@@ -146,6 +149,7 @@ class Ui {
   char lastDetailSource_[52]{};
   char lastDetailLast_[40]{};
   char lastDetailNote_[56]{};
+  char lastDetailGuard_[160]{};
   char lastDetailNotice_[24]{};
   char lastDetailHintLeft_[48]{};
   char lastDetailHintRight_[48]{};

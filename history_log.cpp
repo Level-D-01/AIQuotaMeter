@@ -1,5 +1,6 @@
 #include "history_log.h"
 #include "config.h"
+#include "money_utils.h"
 #include <cstdio>
 #include <sys/stat.h>
 #include <esp_err.h>
@@ -340,6 +341,20 @@ void HistoryLog::logEnvironment(bool ok, uint32_t epoch, float tempC, float humi
   finishLine(line, n);
 }
 
+void HistoryLog::logAlert(uint16_t profileId, const char* action, uint8_t mask, uint32_t epoch, int detail) {
+  char line[kLineSize]; int n = static_cast<int>(prefix(line, sizeof(line), "alert"));
+  char act[16]; safeToken(act, sizeof(act), action ? action : "unknown");
+  char reasons[80]; reasons[0] = '\0'; size_t used = 0;
+  for(uint8_t r = 0; r < guardlogic::ReasonCount; ++r) {
+    if(!(mask & guardlogic::bitFor(r))) continue;
+    const int m = snprintf(reasons + used, sizeof(reasons) - used, "%s%s", used ? "+" : "", guardlogic::reasonName(r));
+    if(m < 0) break; const size_t add = static_cast<size_t>(m); if(used + add >= sizeof(reasons)) break; used += add;
+  }
+  n += snprintf(line + n, sizeof(line) - n, ",\"profile\":%u,\"action\":\"%s\",\"mask\":%u,\"reasons\":\"%s\",\"epoch\":%lu,\"detail\":%d",
+                static_cast<unsigned>(profileId), act, static_cast<unsigned>(mask), reasons, static_cast<unsigned long>(epoch), detail);
+  finishLine(line, n);
+}
+
 HistoryLog::Stats HistoryLog::stats() const {
   Stats s;
   s.mounted = mounted_.load();
@@ -394,6 +409,42 @@ void parseEnvTail(const char* path, EnvHistoryModel& out) {
   }
   free(buf);
 }
+constexpr size_t kGuardTailBytes = 768 * 1024;
+bool jsonUintField(const char* line, const char* key, uint32_t& out) {
+  const char* p = strstr(line, key); if(!p) return false; p += strlen(key);
+  if(*p < '0' || *p > '9') return false; char* end = nullptr; const unsigned long v = strtoul(p, &end, 10);
+  if(end == p || v > 0xffffffffUL) return false; out = static_cast<uint32_t>(v); return true;
+}
+bool jsonQuotedField(const char* line, const char* key, char* out, size_t cap) {
+  if(!out || cap == 0) return false; out[0] = '\0';
+  const char* p = strstr(line, key); if(!p) return false; p += strlen(key);
+  size_t n = 0; while(*p && *p != '"' && n + 1 < cap) { const unsigned char ch = static_cast<unsigned char>(*p); if(ch < 0x20 || ch == '\\') return false; out[n++] = *p++; }
+  if(*p != '"') return false; out[n] = '\0'; return n > 0;
+}
+size_t parseGuardTail(const char* path, guardlogic::BalanceGuard& guard, uint32_t nowEpoch) {
+  struct stat st{}; if(stat(path, &st) != 0 || st.st_size <= 0) return 0;
+  const size_t len = static_cast<size_t>(st.st_size); const size_t want = len > kGuardTailBytes ? kGuardTailBytes : len;
+  char* buf = static_cast<char*>(heap_caps_malloc(want + 1, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+  if(!buf) buf = static_cast<char*>(malloc(want + 1)); if(!buf) return 0;
+  FILE* f = fopen(path, "rb"); if(!f) { free(buf); return 0; }
+  fseek(f, -static_cast<long>(want), SEEK_END); const size_t got = fread(buf, 1, want, f); fclose(f); buf[got] = '\0';
+  size_t accepted = 0; char* p = buf; char* end = buf + got;
+  if(want < len) { char* nl = static_cast<char*>(memchr(p, '\n', end - p)); if(!nl) { free(buf); return 0; } p = nl + 1; }
+  while(p < end) {
+    char* nl = static_cast<char*>(memchr(p, '\n', end - p)); char* lineEnd = nl ? nl : end; const char saved = *lineEnd; *lineEnd = '\0';
+    if(strstr(p, "\"ev\":\"balance\"") && strstr(p, "\"state\":\"fresh\"") && strstr(p, "\"usable\":1")) {
+      uint32_t profile = 0, epoch = 0; char amount[28]{}; char currency[12]{}; int64_t micros = 0;
+      if(jsonUintField(p, "\"profile\":", profile) && jsonUintField(p, "\"fetched_at\":", epoch) &&
+         jsonQuotedField(p, "\"amount\":\"", amount, sizeof(amount)) && jsonQuotedField(p, "\"cur\":\"", currency, sizeof(currency)) &&
+         moneyutil::parse(amount, micros) && micros >= 0 && profile >= 1 && profile <= guardlogic::kMaxProfiles &&
+         epoch >= kMinEpoch && epoch <= nowEpoch + 300u && static_cast<uint64_t>(nowEpoch) - epoch <= guardlogic::kTrendWindowSec) {
+        if(guard.restoreSample(static_cast<uint16_t>(profile), epoch, micros, currency)) ++accepted;
+      }
+    }
+    *lineEnd = saved; if(!nl) break; p = nl + 1;
+  }
+  free(buf); return accepted;
+}
 } // namespace
 
 bool HistoryLog::loadEnvHistory(EnvHistoryModel& out) {
@@ -405,6 +456,15 @@ bool HistoryLog::loadEnvHistory(EnvHistoryModel& out) {
   parseEnvTail(kCurrent, out);
   xSemaphoreGive(fsLock_);
   return true;
+}
+
+size_t HistoryLog::loadGuardSamples(guardlogic::BalanceGuard& guard, uint32_t nowEpoch) {
+  if(!mounted_.load() || !fsLock_ || nowEpoch < kMinEpoch) return 0;
+  if(xSemaphoreTake(fsLock_, pdMS_TO_TICKS(700)) != pdTRUE) return 0;
+  if(file_) { fflush(file_); fclose(file_); file_ = nullptr; }
+  const size_t n = parseGuardTail(kOld, guard, nowEpoch) + parseGuardTail(kCurrent, guard, nowEpoch);
+  xSemaphoreGive(fsLock_);
+  return n;
 }
 
 const char* HistoryLog::readSegment(bool oldSegment, size_t maxBytes, size_t& outLen) {

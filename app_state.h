@@ -26,6 +26,8 @@ struct BalanceModel {
   char currency[8] = "";
   char updated[16] = "";
   uint32_t fetchedAt = 0;
+  bool numeric = false; // amount parsed as non-negative micros (UNLIMITED/-- are non-numeric)
+  int64_t amountMicros = 0;
 };
 
 enum class OtaStage : uint8_t { Idle, Preparing, Downloading, Verifying, Rebooting, Failed };
@@ -55,6 +57,17 @@ struct SlotInfo {
   char alias[24] = "";
 };
 
+struct SlotGuardModel {
+  uint8_t activeMask = 0;
+  bool trendValid = false;
+  bool trendInfinite = false;
+  uint8_t trendReason = 0;
+  int64_t dailyBurnMicros = 0;
+  uint32_t daysLeftMilli = 0;
+  uint32_t coveredSeconds = 0;
+  char trendCurrency[8] = "";
+};
+
 struct AppModel {
   bool timeValid = false;
   int hour = 0, minute = 0, second = 0;
@@ -77,6 +90,7 @@ struct AppModel {
   SlotInfo slots[2];
   BalanceModel deepseek; // legacy names = slot 0 / slot 1 cards respectively
   BalanceModel xixiapi;
+  SlotGuardModel guardSlot[2];
 };
 
 enum class KeyEvent : uint8_t { None, KeyShort, KeyLong, BootShort, BootLong };

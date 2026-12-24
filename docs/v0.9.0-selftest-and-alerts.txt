@@ -1,0 +1,36 @@
+AIQuotaMeter v0.9.0 — 设备端自测、QA 趋势与告警日志摘录
+（2026-12-24，来自真实 COM3 串口输出；不含密钥/WiFi 信息）
+
+[最终固件启动（复位日志摘录）]
+AIQuotaMeter v0.9.0 | reset=11 | chip=ESP32-S3 rev=2 | cores=2
+[boot] flash=16 MB psram=8 MB
+[selftest] balance parsers: 9 passed, 0 failed
+[boot] parser selftest=1
+[audio] ES8311 ready (output-only, PA off, 16kHz stereo 16-bit)
+[boot] alert audio=1 (output-only ES8311)
+[boot] board=1 panel=1 te=58 ms
+[boot] ui=1 freeHeap=155744 internalFree=155744 psramFree=8369076
+[clock] RTC valid: 2026-12-24 15:14:56 UTC
+[log] TF mounted: current=1880811 old=0 bytes
+[guard] ready profiles=2 trendSamplesLoaded=10 autoSound=0 quiet=1 volume=50 repeat=60
+
+[设备端纯逻辑自测]
+[guard] selftest=PASS
+
+[QA：仅向 RAM 注入 6h×30min 合成余额样本（100→88 CNY，不是实际账户消耗）]
+[guard] qa trend profile=1 valid=1 burn_micros=48000000 days_milli=1833 samples=13 covered=21600
+[guard] profiles=2 audio=1 autoSound=1 vol=50 quiet=0 22:00-08:00 repeat=60
+[guard] #1 on active=0x02 ack=0x00 sent=0x02 sound=0 runway=3 currency=-
+
+[QA触发后的真实 alert 日志（最终固件）]
+{... "ev":"alert","profile":1,"action":"trigger","mask":2,"reasons":"low_runway","epoch":1798125022,"detail":-1}
+{... "ev":"alert","profile":1,"action":"sound","mask":2,"reasons":"low_runway","epoch":1798125022,"detail":1}
+
+[更早的真实低余额测试日志摘录（来自具体串口输出；当时日志顺序尚未调整为 trigger 先于 sound）]
+{... "ev":"alert","profile":1,"action":"clear","mask":1,"reasons":"low_balance",...}
+{... "ev":"alert","profile":1,"action":"sound","mask":1,"reasons":"low_balance",...}
+{... "ev":"alert","profile":1,"action":"trigger","mask":1,"reasons":"low_balance",...}
+
+[最终恢复默认后重启]
+[guard] ready profiles=2 trendSamplesLoaded=10 autoSound=0 quiet=1 volume=50 repeat=60
+FW 0.9.0 ACCOUNTS fresh/fresh, slots bound #1/#2; GUARD settings default, active=[]; PHOTO idle interval60; FRAMES 2 user files preserved

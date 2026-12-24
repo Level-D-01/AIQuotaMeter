@@ -61,8 +61,8 @@ char* nextToken(char*& p) {
 }
 }
 
-void SerialConsole::begin(ConfigStore* store, NetworkService* net, Board* board, Ui* ui, HistoryLog* log, PhotoService* photo) {
-  store_ = store; net_ = net; board_ = board; ui_ = ui; log_ = log; photo_ = photo; len_ = 0; overflow_ = false;
+void SerialConsole::begin(ConfigStore* store, NetworkService* net, Board* board, Ui* ui, HistoryLog* log, PhotoService* photo, AlertAudio* audio, guardlogic::BalanceGuard* guard) {
+  store_ = store; net_ = net; board_ = board; ui_ = ui; log_ = log; photo_ = photo; audio_ = audio; guard_ = guard; len_ = 0; overflow_ = false;
 }
 
 void SerialConsole::notifyConfigChanged() {
@@ -97,6 +97,10 @@ void SerialConsole::printHelp() {
   Serial.println("  key xixiapi <key>                         legacy: set first xixiapi profile");
   Serial.println("  clear key deepseek|xixiapi                legacy: remove ALL profiles of that provider");
   Serial.println("  @@AQM <json>                              machine account protocol (tools/key_manager; never prints keys)");
+  Serial.println("  audio test low|runway|auth|stale|stop     diagnostic short alert tone (output-only ES8311)");
+  Serial.println("  audio status|vol <0..100>                 alert audio availability and diagnostic volume");
+  Serial.println("  guard status|selftest|ack                  balance guard configuration / logic self-test / acknowledge");
+  Serial.println("  guard qa trend <id>                       QA: feed synthetic 6h trend samples into RAM (not persisted)");
   Serial.println("  photo enter|exit|next|prev|pause|status   photo frame QA / status (images live in /sdcard/ai-dash/frames)");
   Serial.println("  clear wifi                                remove Wi-Fi credentials");
   Serial.println("  poll deepseek|xixiapi|all                 request an immediate refresh");
@@ -215,6 +219,7 @@ void SerialConsole::handleProtocol(char* json) {
     const bool ok = store_->updateAccount(static_cast<uint16_t>(id), li ? li->valuestring : nullptr, key, changeKey);
     memset(key, 0, sizeof(key)); scrubJsonKey(req);
     if(!ok) { finish(false, "update_failed"); return; }
+    if(changeKey && guard_) { const time_t nt = time(nullptr); const bool tv = nt >= static_cast<time_t>(1767225600LL); guard_->resetSession(static_cast<uint16_t>(id), tv ? static_cast<uint32_t>(nt) : 0); }
     if(log_) log_->logAdmin("acct_updated", true);
     notifyConfigChanged(); finish(true, nullptr); return;
   }
@@ -283,6 +288,132 @@ void SerialConsole::handleProtocol(char* json) {
     notifyConfigChanged();
     cJSON_AddStringToObject(resp, "ssid", ssid); cJSON_AddBoolToObject(resp, "configured", true);
     finish(true, nullptr); return;
+  }
+
+  if(strncmp(op, "guard.", 6) == 0) {
+    if(!guard_) { finish(false, "guard_unavailable"); return; }
+    const time_t nowT = time(nullptr);
+    const bool tv = nowT >= static_cast<time_t>(1767225600LL) && static_cast<uint64_t>(nowT) <= 0xffffffffULL;
+    const uint32_t nowE = tv ? static_cast<uint32_t>(nowT) : 0;
+    auto addSettingsObject = [&](cJSON* parent, const guardlogic::Settings& gs) {
+      cJSON* s = cJSON_CreateObject();
+      cJSON_AddBoolToObject(s, "autoSound", gs.autoSound); cJSON_AddNumberToObject(s, "volume", gs.volume);
+      cJSON_AddBoolToObject(s, "quietEnabled", gs.quietEnabled); cJSON_AddNumberToObject(s, "quietStartMin", gs.quietStartMin);
+      cJSON_AddNumberToObject(s, "quietEndMin", gs.quietEndMin); cJSON_AddNumberToObject(s, "repeatMinutes", gs.repeatMinutes);
+      cJSON_AddItemToObject(parent, "settings", s);
+    };
+    if(strcmp(op, "guard.status") == 0) {
+      const guardlogic::Settings& gs = guard_->settings();
+      cJSON_AddBoolToObject(resp, "audioOk", audio_ && audio_->available());
+      cJSON_AddBoolToObject(resp, "timeValid", tv); cJSON_AddNumberToObject(resp, "now", static_cast<double>(nowE));
+      addSettingsObject(resp, gs);
+      AppConfig cfg = store_->load();
+      AccountInfo arr[kMaxAccountProfiles]; const size_t n = store_->listAccounts(arr, kMaxAccountProfiles);
+      cJSON* ps = cJSON_CreateArray();
+      for(size_t i = 0; i < n; ++i) {
+        const AccountInfo& ai = arr[i];
+        cJSON* pr = cJSON_CreateObject(); cJSON_AddNumberToObject(pr, "id", ai.id);
+        cJSON_AddStringToObject(pr, "provider", providerSlug(ai.provider)); cJSON_AddStringToObject(pr, "label", ai.label);
+        cJSON* bound = cJSON_AddArrayToObject(pr, "bound"); bool isBound = false;
+        for(int slot = 0; slot < 2; ++slot) if(cfg.slotReady(slot) && cfg.slotProfileId[slot] == ai.id) { cJSON_AddItemToArray(bound, cJSON_CreateNumber(slot)); isBound = true; }
+        cJSON_AddBoolToObject(pr, "boundNow", isBound);
+        const guardlogic::Profile* gp = guard_->findProfile(ai.id);
+        const guardlogic::Rule rule = gp ? gp->rule : guardlogic::Rule{};
+        cJSON_AddBoolToObject(pr, "enabled", rule.enabled); cJSON_AddBoolToObject(pr, "lowEnabled", rule.lowEnabled);
+        cJSON_AddNumberToObject(pr, "lowMicros", static_cast<double>(rule.lowMicros)); cJSON_AddStringToObject(pr, "currency", rule.currency);
+        cJSON_AddNumberToObject(pr, "runwayDays", rule.runwayDays);
+        const uint8_t active = gp ? static_cast<uint8_t>(gp->activeMask & 0x1f) : 0;
+        cJSON* reasons = cJSON_AddArrayToObject(pr, "reasons");
+        for(uint8_t r = 0; r < guardlogic::ReasonCount; ++r) if(active & guardlogic::bitFor(r)) cJSON_AddItemToArray(reasons, cJSON_CreateString(guardlogic::reasonName(r)));
+        cJSON_AddBoolToObject(pr, "acked", active != 0 && gp && (gp->ackedMask & active) == active);
+        cJSON_AddNumberToObject(pr, "lastAlertAt", gp ? static_cast<double>(gp->lastAlertEpoch) : 0.0);
+        BalanceModel cached; const bool hasCache = store_->loadBalance(ai.id, cached);
+        cJSON_AddBoolToObject(pr, "hasBalance", hasCache); cJSON_AddBoolToObject(pr, "numeric", hasCache && cached.numeric);
+        if(hasCache) {
+          if(cached.numeric) cJSON_AddNumberToObject(pr, "balanceMicros", static_cast<double>(cached.amountMicros));
+          cJSON_AddStringToObject(pr, "balanceCurrency", cached.currency); cJSON_AddNumberToObject(pr, "fetchedAt", static_cast<double>(cached.fetchedAt));
+        }
+        const guardlogic::TrendResult tr = guard_->trend(ai.id, nowE, tv, cfg.pollSeconds);
+        cJSON* trend = cJSON_CreateObject(); cJSON_AddBoolToObject(trend, "valid", tr.valid);
+        const char* rc = "ok"; if(tr.reason == guardlogic::NeedMoreSamples) rc = "need_more_samples"; else if(tr.reason == guardlogic::NeedMoreTime) rc = "need_more_time"; else if(tr.reason == guardlogic::LowCoverage) rc = "low_coverage"; else if(tr.reason == guardlogic::TimeInvalid) rc = "time_invalid";
+        cJSON_AddStringToObject(trend, "reasonCode", tr.valid ? "ok" : rc);
+        cJSON_AddNumberToObject(trend, "dailyBurnMicros", tr.valid ? static_cast<double>(tr.dailyBurnMicros) : 0.0);
+        cJSON_AddBoolToObject(trend, "infinite", tr.valid && tr.infinite);
+        if(tr.valid && !tr.infinite) cJSON_AddNumberToObject(trend, "daysLeftMilli", static_cast<double>(tr.daysLeftMilli));
+        cJSON_AddNumberToObject(trend, "coveredSeconds", tr.coveredSeconds); cJSON_AddNumberToObject(trend, "spanSeconds", tr.spanSeconds);
+        cJSON_AddNumberToObject(trend, "sampleCount", tr.sampleCount);
+        const guardlogic::TrendSeries* ts = guard_->findTrend(ai.id); if(ts && ts->currency[0]) cJSON_AddStringToObject(trend, "currency", ts->currency);
+        cJSON_AddItemToObject(pr, "trend", trend);
+        cJSON_AddItemToArray(ps, pr);
+      }
+      cJSON_AddItemToObject(resp, "profiles", ps);
+      finish(true, nullptr); return;
+    }
+    if(strcmp(op, "guard.set") == 0) {
+      const cJSON* a = cJSON_GetObjectItemCaseSensitive(req, "autoSound");
+      const cJSON* v = cJSON_GetObjectItemCaseSensitive(req, "volume");
+      const cJSON* q = cJSON_GetObjectItemCaseSensitive(req, "quietEnabled");
+      const cJSON* qs = cJSON_GetObjectItemCaseSensitive(req, "quietStartMin");
+      const cJSON* qe = cJSON_GetObjectItemCaseSensitive(req, "quietEndMin");
+      const cJSON* rm = cJSON_GetObjectItemCaseSensitive(req, "repeatMinutes");
+      if(!cJSON_IsBool(a) || !cJSON_IsBool(q) || !cJSON_IsNumber(v) || !cJSON_IsNumber(qs) || !cJSON_IsNumber(qe) || !cJSON_IsNumber(rm)) { finish(false, "invalid_arg"); return; }
+      const double dv = v->valuedouble, dqs = qs->valuedouble, dqe = qe->valuedouble, dr = rm->valuedouble;
+      if(dv < 0 || dv > 100 || dv != std::floor(dv) || dqs < 0 || dqs > 1439 || dqs != std::floor(dqs) || dqe < 0 || dqe > 1439 || dqe != std::floor(dqe) || dr < 0 || dr > 180 || dr != std::floor(dr)) { finish(false, "invalid_arg"); return; }
+      guardlogic::Settings ns; ns.autoSound = cJSON_IsTrue(a); ns.volume = static_cast<uint8_t>(dv); ns.quietEnabled = cJSON_IsTrue(q);
+      ns.quietStartMin = static_cast<uint16_t>(dqs); ns.quietEndMin = static_cast<uint16_t>(dqe); ns.repeatMinutes = static_cast<uint16_t>(dr);
+      if(!guardlogic::validSettings(ns)) { finish(false, "invalid_arg"); return; }
+      if(!store_->saveGuardSettings(ns)) { finish(false, "save_failed"); return; }
+      guard_->setSettings(ns); if(audio_) audio_->setVolume(ns.volume);
+      if(log_) log_->logAdmin("guard_set", true);
+      addSettingsObject(resp, guard_->settings()); finish(true, nullptr); return;
+    }
+    if(strcmp(op, "guard.rule") == 0) {
+      const cJSON* pi = cJSON_GetObjectItemCaseSensitive(req, "profile");
+      if(!cJSON_IsNumber(pi) || pi->valuedouble != std::floor(pi->valuedouble) || pi->valuedouble < 1 || pi->valuedouble > kMaxAccountProfiles) { finish(false, "invalid_arg"); return; }
+      const uint16_t id = static_cast<uint16_t>(pi->valuedouble); AccountInfo ai; if(!store_->getAccount(id, ai)) { finish(false, "profile_not_found"); return; }
+      const cJSON* en = cJSON_GetObjectItemCaseSensitive(req, "enabled");
+      const cJSON* le = cJSON_GetObjectItemCaseSensitive(req, "lowEnabled");
+      const cJSON* lm = cJSON_GetObjectItemCaseSensitive(req, "lowMicros");
+      const cJSON* cu = cJSON_GetObjectItemCaseSensitive(req, "currency");
+      const cJSON* rd = cJSON_GetObjectItemCaseSensitive(req, "runwayDays");
+      if(!cJSON_IsBool(en) || !cJSON_IsBool(le) || !cJSON_IsNumber(rd) || rd->valuedouble < 0 || rd->valuedouble > 99 || rd->valuedouble != std::floor(rd->valuedouble) || (cu && !cJSON_IsString(cu))) { finish(false, "invalid_arg"); return; }
+      guardlogic::Rule rule; rule.enabled = cJSON_IsTrue(en); rule.lowEnabled = cJSON_IsTrue(le); rule.runwayDays = static_cast<uint8_t>(rd->valuedouble);
+      if(cu && cJSON_IsString(cu)) { const size_t cn = strlen(cu->valuestring); if(cn >= sizeof(rule.currency)) { finish(false, "invalid_arg"); return; } memcpy(rule.currency, cu->valuestring, cn + 1); }
+      if(rule.lowEnabled) {
+        if(!cJSON_IsNumber(lm) || !std::isfinite(lm->valuedouble) || lm->valuedouble < 1 || lm->valuedouble > static_cast<double>(guardlogic::kMaxThresholdMicros) || lm->valuedouble != std::floor(lm->valuedouble)) { finish(false, "invalid_arg"); return; }
+        if(!rule.currency[0]) { finish(false, "currency_unknown"); return; }
+        rule.lowMicros = static_cast<int64_t>(lm->valuedouble);
+        BalanceModel cached; if(!store_->loadBalance(id, cached) || !cached.numeric || !cached.currency[0]) { finish(false, "currency_unknown"); return; }
+        if(strcmp(cached.currency, rule.currency) != 0) { finish(false, "currency_mismatch"); return; }
+      } else { rule.lowMicros = 0; }
+      if(!guardlogic::validRule(rule) || !guard_->setRule(id, rule)) { finish(false, "invalid_arg"); return; }
+      const guardlogic::Profile* gp = guard_->findProfile(id); if(!gp || !store_->saveGuardProfile(*gp)) { finish(false, "save_failed"); return; }
+      if(log_) log_->logAdmin("guard_rule", true);
+      if(net_) { AppConfig cfg = store_->load(); uint8_t mask = 0; for(int slot = 0; slot < 2; ++slot) if(cfg.slotReady(slot) && cfg.slotProfileId[slot] == id) mask |= static_cast<uint8_t>(1u << slot); if(mask) net_->requestRefresh(mask); }
+      cJSON_AddNumberToObject(resp, "profile", id); cJSON_AddBoolToObject(resp, "enabled", rule.enabled); cJSON_AddBoolToObject(resp, "lowEnabled", rule.lowEnabled);
+      cJSON_AddNumberToObject(resp, "lowMicros", static_cast<double>(rule.lowMicros)); cJSON_AddStringToObject(resp, "currency", rule.currency); cJSON_AddNumberToObject(resp, "runwayDays", rule.runwayDays);
+      finish(true, nullptr); return;
+    }
+    if(strcmp(op, "guard.ack") == 0) {
+      const uint16_t bits = guard_->ackAll(tv, nowE); if(audio_) audio_->stop();
+      cJSON_AddNumberToObject(resp, "acked", bits); finish(true, nullptr); return;
+    }
+    if(strcmp(op, "guard.test") == 0) {
+      const cJSON* pati = cJSON_GetObjectItemCaseSensitive(req, "pattern");
+      if(!cJSON_IsString(pati) || !pati->valuestring) { finish(false, "invalid_arg"); return; }
+      int pat = -1;
+      if(strcmp(pati->valuestring, "low") == 0) pat = AlertAudio::LowBalance;
+      else if(strcmp(pati->valuestring, "runway") == 0) pat = AlertAudio::LowRunway;
+      else if(strcmp(pati->valuestring, "auth") == 0) pat = AlertAudio::Auth;
+      else if(strcmp(pati->valuestring, "stale") == 0) pat = AlertAudio::Stale;
+      if(pat < 0) { finish(false, "invalid_arg"); return; }
+      if(!audio_ || !audio_->available()) { finish(false, "audio_unavailable"); return; }
+      audio_->setVolume(guard_->settings().volume);
+      if(!audio_->play(static_cast<AlertAudio::Pattern>(pat))) { finish(false, "audio_unavailable"); return; }
+      cJSON_AddStringToObject(resp, "pattern", pati->valuestring); cJSON_AddNumberToObject(resp, "volume", guard_->settings().volume);
+      finish(true, nullptr); return;
+    }
+    finish(false, "unknown_op"); return;
   }
 
   if(strncmp(op, "fs.", 3) == 0) {
@@ -355,6 +486,7 @@ void SerialConsole::dispatch(char* line) {
     if(!decode(valEnc, val, sizeof(val)) || !val[0]) { Serial.println("[cfg] invalid/oversize key"); memset(val, 0, sizeof(val)); return; }
     const bool ok = store_->legacySetKey(ds ? kProviderDeepSeek : kProviderXixiapi, val);
     memset(val, 0, sizeof(val));
+    if(ok && guard_) { AccountInfo tmp[kMaxAccountProfiles]; const size_t an = store_->listAccounts(tmp, kMaxAccountProfiles); const time_t nt = time(nullptr); const bool tv = nt >= static_cast<time_t>(1767225600LL); for(size_t ai = 0; ai < an; ++ai) if(tmp[ai].provider == (ds ? kProviderDeepSeek : kProviderXixiapi)) { guard_->resetSession(tmp[ai].id, tv ? static_cast<uint32_t>(nt) : 0); break; } }
     Serial.printf("[cfg] %s legacy profile key %s\n", which, ok ? "saved" : "failed to save");
     if(log_) log_->logAdmin(ds ? "deepseek_key_saved" : "xixiapi_key_saved", ok);
     if(ok) notifyConfigChanged();
@@ -411,8 +543,8 @@ void SerialConsole::dispatch(char* line) {
     else if(strcmp(which, "boot") == 0) ev = KeyEvent::BootShort;
     else if(strcmp(which, "bootlong") == 0) ev = KeyEvent::BootLong;
     else { Serial.println("[ui] usage: simkey key|keylong|boot|bootlong"); return; }
-    // QA hook only: same Ui::handleKey path as a debounced GPIO event; the main loop
-    // consumes any resulting refresh intent before the next UI paint.
+    // QA hook: exercise the same alert acknowledge path as a physical key, then Ui key path.
+    if(guard_) { const time_t nt = time(nullptr); const bool tv = nt >= static_cast<time_t>(1767225600LL); if(guard_->ackAll(tv, tv ? static_cast<uint32_t>(nt) : 0) > 0 && audio_) audio_->stop(); }
     ui_->handleKey(ev);
     Serial.printf("[ui] injected %s\n", which);
     return;
@@ -459,6 +591,61 @@ void SerialConsole::dispatch(char* line) {
     }
     Serial.println("[log] unknown subcommand"); return;
   }
+  if(strcmp(cmd, "audio") == 0) {
+    char* sub = nextToken(p);
+    if(!audio_ || !sub) { Serial.println("[audio] usage: audio test low|runway|auth|stale|stop | audio status | audio vol <0..100>"); return; }
+    if(strcmp(sub, "status") == 0) {
+      Serial.printf("[audio] available=%d playing=%d volume=%u\n", audio_->available() ? 1 : 0, audio_->isPlaying() ? 1 : 0, static_cast<unsigned>(audio_->volume()));
+    } else if(strcmp(sub, "vol") == 0) {
+      char* num = nextToken(p); char* end = nullptr; const long v = num ? strtol(num, &end, 10) : -1;
+      if(!num || !end || *end || v < 0 || v > 100) { Serial.println("[audio] usage: audio vol <0..100>"); return; }
+      audio_->setVolume(static_cast<uint8_t>(v)); Serial.printf("[audio] volume=%u\n", static_cast<unsigned>(audio_->volume()));
+    } else if(strcmp(sub, "stop") == 0) { audio_->stop(); Serial.println("[audio] stop requested");
+    } else if(strcmp(sub, "test") == 0) {
+      char* which = nextToken(p); int pat = -1;
+      if(which && strcmp(which, "low") == 0) pat = AlertAudio::LowBalance;
+      else if(which && strcmp(which, "runway") == 0) pat = AlertAudio::LowRunway;
+      else if(which && strcmp(which, "auth") == 0) pat = AlertAudio::Auth;
+      else if(which && strcmp(which, "stale") == 0) pat = AlertAudio::Stale;
+      if(pat < 0) { Serial.println("[audio] test pattern low|runway|auth|stale"); return; }
+      const bool ok = audio_->available() && audio_->play(static_cast<AlertAudio::Pattern>(pat));
+      Serial.printf("[audio] test %s queued=%d\n", AlertAudio::patternName(static_cast<uint8_t>(pat)), ok ? 1 : 0);
+      if(!ok) Serial.println("[audio] not available");
+    } else { Serial.println("[audio] unknown subcommand"); }
+    return;
+  }
+
+  if(strcmp(cmd, "guard") == 0) {
+    char* sub = nextToken(p);
+    if(!guard_ || !sub) { Serial.println("[guard] usage: guard status|selftest|ack"); return; }
+    if(strcmp(sub, "selftest") == 0) {
+      char err[40]{}; const bool ok = guardlogic::runSelfTests(err, sizeof(err));
+      Serial.printf("[guard] selftest=%s%s%s\n", ok ? "PASS" : "FAIL", ok ? "" : " case=", ok ? "" : err); return;
+    }
+    if(strcmp(sub, "ack") == 0) { const time_t nt = time(nullptr); const bool tv = nt >= static_cast<time_t>(1767225600LL); const uint16_t bits = guard_->ackAll(tv, tv ? static_cast<uint32_t>(nt) : 0); if(audio_) audio_->stop(); Serial.printf("[guard] ack bits=%u\n", static_cast<unsigned>(bits)); return; }
+    if(strcmp(sub, "qa") == 0) {
+      char* kind = nextToken(p); char* ids = nextToken(p);
+      if(!kind || strcmp(kind, "trend") != 0 || !ids || !board_) { Serial.println("[guard] usage: guard qa trend <profileId>  (QA: feed 6h synthetic 30m samples into RAM trend)"); return; }
+      char* endp = nullptr; const long idl = strtol(ids, &endp, 10); const uint32_t nowT = static_cast<uint32_t>(time(nullptr));
+      if(!endp || *endp || idl < 1 || idl > static_cast<long>(kMaxAccountProfiles) || nowT < 1767225600u) { Serial.println("[guard] qa invalid profile or RTC time"); return; }
+      const uint16_t id = static_cast<uint16_t>(idl); const guardlogic::Profile* gp = guard_->findProfile(id);
+      if(!gp || !gp->monitored) { Serial.println("[guard] qa requires a bound profile"); return; }
+      BalanceModel cached; char cur[8] = ""; if(store_->loadBalance(id, cached) && cached.currency[0]) snprintf(cur, sizeof(cur), "%s", cached.currency); else if(gp->rule.currency[0]) snprintf(cur, sizeof(cur), "%s", gp->rule.currency);
+      if(!cur[0]) { Serial.println("[guard] qa needs known currency"); return; }
+      const AppConfig cfg = store_->load(); guard_->resetTrend(id);
+      for(int i = 0; i < 13; ++i) { const uint32_t ep = nowT - static_cast<uint32_t>(12 - i) * 1800u; guard_->onFresh(id, ep, true, static_cast<int64_t>(100 - i) * 1000000LL, true, true, cur, cfg.pollSeconds); }
+      const guardlogic::TrendResult tr = guard_->trend(id, nowT, true, cfg.pollSeconds);
+      Serial.printf("[guard] qa trend profile=%u valid=%d burn_micros=%lld days_milli=%u samples=%u covered=%u\n", static_cast<unsigned>(id), tr.valid ? 1 : 0, static_cast<long long>(tr.dailyBurnMicros), static_cast<unsigned>(tr.daysLeftMilli), static_cast<unsigned>(tr.sampleCount), static_cast<unsigned>(tr.coveredSeconds)); return;
+    }
+    if(strcmp(sub, "status") == 0) {
+      const guardlogic::Settings& gs = guard_->settings();
+      Serial.printf("[guard] profiles=%u audio=%d autoSound=%d vol=%u quiet=%d %02u:%02u-%02u:%02u repeat=%u\n", static_cast<unsigned>(guard_->profileCount()), (audio_ && audio_->available()) ? 1 : 0, gs.autoSound ? 1 : 0, static_cast<unsigned>(gs.volume), gs.quietEnabled ? 1 : 0, gs.quietStartMin / 60, gs.quietStartMin % 60, gs.quietEndMin / 60, gs.quietEndMin % 60, static_cast<unsigned>(gs.repeatMinutes));
+      for(size_t i = 0; i < guard_->profileCount(); ++i) { const guardlogic::Profile* gp = guard_->profileAt(i); Serial.printf("[guard] #%u %s active=0x%02x ack=0x%02x sent=0x%02x sound=%d runway=%u currency=%s\n", static_cast<unsigned>(gp->id), gp->rule.enabled ? (gp->monitored ? "on" : "unbound") : "off", static_cast<unsigned>(gp->activeMask), static_cast<unsigned>(gp->ackedMask), static_cast<unsigned>(gp->soundedMask), gp->rule.lowEnabled ? 1 : 0, static_cast<unsigned>(gp->rule.runwayDays), gp->rule.currency[0] ? gp->rule.currency : "-"); }
+      return;
+    }
+    Serial.println("[guard] usage: guard status|selftest|ack"); return;
+  }
+
   if(strcmp(cmd, "poll") == 0) {
     char* which = nextToken(p); uint8_t mask = 3;
     if(which) {

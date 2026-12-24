@@ -354,6 +354,7 @@ namespace AiQuotaKeyManager
         private Button connectBtn;
         private Button photoManagerBtn;
         private Button wifiManagerBtn;
+        private Button guardManagerBtn;
         private Label connStatusLabel;
         // list
         private DataGridView accountsGrid;
@@ -412,8 +413,8 @@ namespace AiQuotaKeyManager
             BackColor = Palette.Bg;
             ForeColor = Palette.Ink;
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(1200, 760);
-            MinimumSize = new Size(1120, 700);
+            ClientSize = new Size(1280, 760);
+            MinimumSize = new Size(1240, 700);
             DoubleBuffered = true;
             KeyPreview = true;
 
@@ -502,6 +503,11 @@ namespace AiQuotaKeyManager
             wifiManagerBtn.Click += delegate { OpenWifiManager(); };
             headerFlow.Controls.Add(wifiManagerBtn);
 
+            guardManagerBtn = PlainButton.Make("余额守护", Color.FromArgb(140, 88, 24), Color.White, 86, 31);
+            guardManagerBtn.Margin = new Padding(0, 2, 8, 0);
+            guardManagerBtn.Click += delegate { OpenGuardManager(); };
+            headerFlow.Controls.Add(guardManagerBtn);
+
             photoManagerBtn = PlainButton.Make("相框 / 文件", Color.FromArgb(22, 122, 112), Color.White, 104, 31);
             photoManagerBtn.Margin = new Padding(0, 2, 10, 0);
             photoManagerBtn.Click += delegate { OpenPhotoManager(); };
@@ -521,6 +527,13 @@ namespace AiQuotaKeyManager
             headerPanel.Controls.Add(headerFlow);
             refreshPortsBtn.Click += delegate { RefreshPorts(); };
             connectBtn.Click += async delegate { await ToggleConnectionAsync(); };
+        }
+
+        private void OpenGuardManager()
+        {
+            if (!client.IsConnected) { ShowWarning("请先连接设备，再打开余额守护。"); return; }
+            GuardManagerForm f = new GuardManagerForm(client);
+            f.Show(this);
         }
 
         private void OpenWifiManager()

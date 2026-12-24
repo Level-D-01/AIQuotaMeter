@@ -1,12 +1,12 @@
-# AIQuotaMeter 密钥管理器、单色相框与 WiFi 配网（v0.8.1）
+# AIQuotaMeter 密钥管理器、单色相框、WiFi 配网与余额守护（v0.9.0）
 
-本地 Windows 单文件 WinForms 上位机（.NET Framework 4.8，C#5 源码），用于通过 USB 串口管理 AIQuotaMeter v0.7.0 的多账号 Profile 与两张余额卡绑定。
+本地 Windows 单文件 WinForms 上位机（.NET Framework 4.8，C#5 源码），用于通过 USB 串口管理 AIQuotaMeter 的多账号 Profile、两张余额卡绑定、单色相框、SD 文件、WiFi 配网，以及 v0.9.0 的**余额守护**（阈值/鉴权/可用天数/过期告警、提醒设置、确认和试听）。
 
 ## 运行
 
 - 直接运行 `AIQuotaKeyManager.exe`；不需要安装 .NET（Windows 10/11 已带 .NET Framework 4.8）。EXE 未签名，首次可能遇到 SmartScreen 提示，请自行核对发布 SHA-256。
 - 上位机自动枚举 COM 口并尝试连接上次端口（第一次选最靠前的口）。若被 Arduino 串口监视器占用，请先关闭它；若刚烧录/复位设备，等几秒再点“连接”。
-- 需要设备固件 **v0.7.0 或更新**（握手 `proto=1`、`hello.fw`）。v0.6.x 不支持该协议。
+- 主窗口需要设备固件 **v0.7.0 或更新**（握手 `proto=1`、`hello.fw`）；相框/文件需 v0.8.0+，WiFi 配网需 v0.8.1+，余额守护需 v0.9.0+。旧固件打开新窗口会提示不支持。
 - 只访问本机 USB 串口，不联网；配置只写设备 NVS；本机仅保存上次串口号到 `%APPDATA%\AiQuotaMeterKeyManager\settings.txt`，不含 Key。
 - 不默认显示原始串口日志；普通调试日志忽略，只解析 `@@AQM ` 响应行。
 
@@ -81,8 +81,8 @@
 
 ### 构建
 
-- `build.ps1` 现在编译 `Program.cs` 和 `PhotoManager.cs` 两个C#5源文件，输出同一个单文件 `AIQuotaKeyManager.exe`。无第三方依赖；仍使用 .NET Framework 4.8 自带的 `System.Windows.Forms/System.Drawing/System.Web.Extensions`。
-- 上位机源码包同时包含 `PhotoManager.cs`；`Program.cs` 中 `AqmClient` 的长请求节流为上位机→设备方向，文件下载的大应答由固件分块输出。
+- 早期 `build.ps1` 编译 `Program.cs` 和 `PhotoManager.cs`；v0.8.1 加入 `WifiManagerForm.cs`，v0.9.0 再加入 `GuardManagerForm.cs`。始终输出同一个单文件 `AIQuotaKeyManager.exe`，使用 .NET Framework 4.8 自带库，无第三方依赖。
+- 上位机源码包同时包含 `PhotoManager.cs`、`WifiManagerForm.cs`、`GuardManagerForm.cs`；`Program.cs` 中 `AqmClient` 的长请求节流为上位机→设备方向，文件下载的大应答由固件分块输出。
 
 ## WiFi 快速配网（v0.8.1）
 
@@ -98,3 +98,18 @@
 ### 构建（v0.8.1）
 
 `build.ps1` 现在编译 `Program.cs`、`PhotoManager.cs`、`WifiManagerForm.cs` 三个 C#5 文件。源码 zip 同样包含三者。
+
+## 余额守护（v0.9.0）
+
+- 主窗口右上角 **余额守护** 打开独立窗口（需设备 v0.9.0+）；复用主窗口串口连接，不访问网络、不读取电脑 WiFi/凭据。关闭窗口停止状态轮询，主窗口仍保持连接。
+- **全局提醒设置**：自动发声（默认关）、音量0–100%（默认50%）、重复提醒（不重复/30分钟/1小时/3小时，默认1小时）、静音时段（默认开22:00–08:00，HH:MM 格式，支持跨午夜；起止相同=不静音）。静音只抑制声音，屏幕告警照常显示。
+- **试听**：可选低余额/可用不足/鉴权与账号异常/数据过期四种短音；试听忽略自动发声开关和静音时段，但使用设备**已保存的音量**（0无声）；未保存的界面修改不会影响已保存设置。
+- **每账号规则**：启用此账号告警（含鉴权失败/账号不可用/数据过期）；可选低余额阈值（金额>0、最多6位小数，币种由设备最近数值余额决定）；可选预计可用不足少于1–99天（默认预填3天，需勾选才生效）。未绑定卡片的账号可保存规则但不监控；同一账号绑两卡只算一个告警。
+- **告警语义**：低余额阈值严格小于时触发、回升至阈值105%清除；可用天数低于设定触发、回到阈值120%或趋势无效/无消耗清除；鉴权失败、账号不可用独立触发，鉴权失败期间不重复触发数据过期；数据过期阈值自动为 `max(3×轮询间隔,15分钟)`。正常每轮询不重复发声。
+- **确认**：任意实体键按下会确认全部当前告警（同时保持原页面按键功能），或点击“全部确认”。确认只抑制后续重复音，不隐藏屏幕告警；恢复后再次越线会重新提醒。已确认/触发状态与最近发声写入设备 NVS，普通重启保留；换 Key、删除账号、清凭据或改规则会清理对应告警状态。
+- **趋势估算**：设备从 TF 日志最近 24 小时的 balance Fresh 样本恢复，只统计相邻采样余额下降（充值/返还的上升不计为消耗）；断档超过 `max(2×轮询,30分钟)` 不计入覆盖。至少3个样本、有效覆盖≥6小时且覆盖≥观察跨度50%才有效；`dailyBurn=spent×86400/covered`，预计可用天数=当前余额/日耗。数据不足/无消耗/UNLIMITED/不可用/币种变化时不显示预测。标注“估算/EST.”，不是账单或精度承诺；若两次采样间充值又消耗可能低估消耗。
+- **设备屏幕**：Dashboard 告警时卡片标题前缀 `!`、底部显示主要摘要（`! 余额偏低`、`! 约 1.8 天可用`、`! 鉴权失败`、`! 账号不可用`、`! 数据过期`）；详情页新增 `估算日耗 … · 可用约 … 天` 或 `趋势数据不足`，告警时前置原因。正常（未触发规则）时布局不变；告警声音在相框页也会响，不覆盖相片。
+- **协议**：`guard.status` 返回 audioOk/timeValid/settings/profiles（规则、绑定、余额缓存的数值、reasons/acked、trend valid/reasonCode/dailyBurnMicros/daysLeftMilli/coveredSeconds/spanSeconds/sampleCount）；`guard.set` 保存全局；`guard.rule {profile,enabled,lowEnabled,lowMicros,currency,runwayDays}` 保存规则并请求设备刷新（低阈值要求和最近数值余额币种一致）；`guard.ack` 确认全部；`guard.test {pattern:low|runway|auth|stale}` 试听。错误码：`invalid_arg / profile_not_found / currency_unknown / currency_mismatch / audio_unavailable / save_failed` 等。响应/日志不含 Key 或 WiFi 密码。
+- **上位机验证/诊断**：设备串口文本 `guard status|selftest|ack`；`guard qa trend <id>` 仅用于 QA，向 RAM 注入6小时合成样本（30分钟步进、100→88），重启即恢复日志历史，不写入余额/密钥。`audio status|vol|test|stop` 用于 P1 音频诊断。
+- **已知限制**：仅输出声音（ES8311+扬声器），不启用双麦/语音；重复间隔与跨午夜静音逻辑以设备端自测覆盖，真实硬件等待时长仅验证了首次告警/静音抑制；无手机推送。设备音频不可用时视觉告警仍正常；`v0.9.0` 固件兼容旧账号/相框/文件/WiFi 功能。
+- **证据**：`docs/v0.9.0-balance-guard.md`、`docs/v0.9.0-guard-trend-qa.png`（趋势行为合成 QA 样本）、设备帧 `docs/v0.9.0-device-*.png`、`docs/v0.9.0-final-state.txt`、[方案草案](../../docs/v0.9.0-balance-guard-plan.md)。
