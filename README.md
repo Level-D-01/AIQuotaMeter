@@ -70,7 +70,12 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 & $cli upload -p COM3 --fqbn $fqbn --input-dir $build   # COM3 仅为示例，请换成实际端口
 ```
 
-已有兼容引导/分区的开发板也可以烧录 Release 中的应用镜像 `releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3.bin`；它是**应用槽镜像**（app0 偏移 `0x10000`），不是包含 bootloader/分区表的完整出厂包。首次使用新板请按上面的 Arduino 方式编译上传。
+两种现成烧录包与官方 ESP Flash Download Tool 步骤见 **[releases/v0.9.1/FLASHING.md](releases/v0.9.1/FLASHING.md)**：
+
+- **已有兼容 AIQuotaMeter 固件的同款板**：烧录 [AIQuotaMeter-v0.9.1-esp32s3.bin](releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3.bin)（app-only 应用镜像，app0 偏移 `0x10000`，保留 NVS 配置）。
+- **全新空白板/分区不确定**：烧录 [AIQuotaMeter-v0.9.1-esp32s3-factory.bin](releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3-factory.bin)（2 MB 整机：bootloader/分区表/otadata/app0，写入 `0x0000`；会清空内部 NVS，外置 TF 图片不受影响）。
+
+也可以继续用上面的 Arduino 方式从源码编译上传。
 
 ### 2. 启动电脑上位机
 
@@ -289,9 +294,11 @@ THIRD_PARTY/           第三方许可与归属
 ## 当前发布（v0.9.1，2026-12-26）
 
 - 构建统计：`Sketch uses 1,783,519 bytes (56%)`；`Global variables use 143,936 bytes (43%)`；启动 UI 阶段空闲 heap **176,808 B**（比 v0.9.0 增加约21 KB），稳定空闲内部堆约109–111 KB；两路重复刷新均正常。
-- [AIQuotaMeter-v0.9.1-esp32s3.bin](releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3.bin) — **1,783,664 B**，SHA-256 `7ed85c3453e7639e30face5a8027b660c8b7f4b6043ea94757c164c10e1ca471`（应用槽镜像）
+- [AIQuotaMeter-v0.9.1-esp32s3.bin](releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3.bin) — **1,783,664 B**，SHA-256 `7ed85c3453e7639e30face5a8027b660c8b7f4b6043ea94757c164c10e1ca471`（app-only 应用槽镜像；已有兼容固件，写入 `0x10000`，保留 NVS）
+- [AIQuotaMeter-v0.9.1-esp32s3-factory.bin](releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3-factory.bin) — **2,097,152 B**，SHA-256 `3a8bd7c19055941dcac0bec15bfe379c1339e5880e098dbdf93e52a28f946ba7`（factory 整机镜像；空白/分区不确定板写入 `0x0000`，清内部 NVS）
 - [AIQuotaKeyManager-v0.9.1.exe](releases/v0.9.1/AIQuotaKeyManager-v0.9.1.exe) — **192,000 B**，SHA-256 `ab30327b04d230d10e71639036b40ef601a948a43edeeb8dda7f12f47fc6483d`（未签名）
 - [AIQuotaKeyManager-v0.9.1-source.zip](releases/v0.9.1/AIQuotaKeyManager-v0.9.1-source.zip) — **77,018 B**，SHA-256 `cfaeba69b117bad857cf4713ee0f67493397c0153308bfc9c852fcdeb8de593e`
+- [FLASHING.md：Flash Download Tool / esptool 两种场景烧录步骤](releases/v0.9.1/FLASHING.md) · [releases 索引](releases/README.md)
 - [SHA256SUMS.txt](releases/v0.9.1/SHA256SUMS.txt) · [v0.9.1 修复与回归报告](docs/v0.9.1-refresh-memory-fixes.md)
 - 修复内容：① v0.9.0 告警音频初始化沿用默认 I2S DMA（约23 KB）挤占 TLS 内部堆，后续刷新出现 `SSL - Memory allocation failed`；v0.9.1 将仅输出告警音的 DMA 缩至约3.8 KB并缩小任务栈/生成块，第二次及后续刷新两路均成功。② v0.9.0 上位机槽位“立即刷新”按钮闭包捕获循环变量 `i`，循环结束为2而访问 `Slots[2]`；已改用逐卡 `idx` 并加0/1防御。
 - 实机最终状态：设备运行 v0.9.1（app0）；两账号均 Fresh；守护默认关闭、静音开启、音量50；相框与用户图片保留；最终只读证据见修复报告。
