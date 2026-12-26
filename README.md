@@ -4,7 +4,7 @@
 
 AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套离线桌面信息终端。它用一块 400×300 的反射式 1-bit 单色屏显示时间、日期、温湿度、电池估算和两家 AI 服务的剩余余额，并把环境采样和事件记录写入 TF 卡。设备本身联网、解析余额；Windows 电脑只在需要时通过 USB 串口进行账号、相框、文件、WiFi 和余额告警规则的配置管理。
 
-当前版本：**v0.9.0**。
+当前版本：**v0.9.1**。
 
 | 实机 Dashboard | Windows 管理上位机 |
 |---|---|
@@ -22,7 +22,7 @@ AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套�
 
 ## 功能概览
 
-- **余额守护与本地告警（v0.9.0）**：设备按账号规则监测低余额、预计可用不足、鉴权失败、账号不可用与数据过期；通过板载 ES8311+扬声器发出四类短提示音（仅输出、不用麦克风），默认自动发声关闭。支持阈值回差、静音时段、重复提醒、任意键/上位机确认、重启保持确认状态；屏幕卡片/详情显示告警与趋势估算。
+- **余额守护与本地告警（v0.9.0；v0.9.1 修复刷新稳定性）**：设备按账号规则监测低余额、预计可用不足、鉴权失败、账号不可用与数据过期；通过板载 ES8311+扬声器发出四类短提示音（仅输出、不用麦克风），默认自动发声关闭。支持阈值回差、静音时段、重复提醒、任意键/上位机确认、重启保持确认状态；屏幕卡片/详情显示告警与趋势估算。
 - **桌面仪表**：400×300、1-bit 反射式单色显示；七段数字时钟、日期/星期、实时温湿度、电池电压估算；两张大号余额卡。
 - **余额详情**：DeepSeek 与 xixiapi 独立详情页，显示原始金额精度、来源地址、更新时间和缓存/鉴权失败状态。
 - **多账号 Profile**：设备最多保存 16 个 DeepSeek / xixiapi 账号（独立 Key、别名、最近成功缓存）。左右两张余额卡可以绑定任意账号，支持交叉绑定、重命名、换 Key 和删除。
@@ -70,18 +70,18 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 & $cli upload -p COM3 --fqbn $fqbn --input-dir $build   # COM3 仅为示例，请换成实际端口
 ```
 
-已有兼容引导/分区的开发板也可以烧录 Release 中的应用镜像 `releases/v0.9.0/AIQuotaMeter-v0.9.0-esp32s3.bin`；它是**应用槽镜像**（app0 偏移 `0x10000`），不是包含 bootloader/分区表的完整出厂包。首次使用新板请按上面的 Arduino 方式编译上传。
+已有兼容引导/分区的开发板也可以烧录 Release 中的应用镜像 `releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3.bin`；它是**应用槽镜像**（app0 偏移 `0x10000`），不是包含 bootloader/分区表的完整出厂包。首次使用新板请按上面的 Arduino 方式编译上传。
 
 ### 2. 启动电脑上位机
 
-直接运行 [releases/v0.9.0/AIQuotaKeyManager-v0.9.0.exe](releases/v0.9.0/AIQuotaKeyManager-v0.9.0.exe)：
+直接运行 [releases/v0.9.1/AIQuotaKeyManager-v0.9.1.exe](releases/v0.9.1/AIQuotaKeyManager-v0.9.1.exe)：
 
 1. 用 USB 线连接开发板，关闭其他串口监视器/工具，避免占用端口。
-2. 在顶部“串口”下拉框选择开发板端口（如 COM3），点击 **连接**；识别到固件后显示 `已连接 · v0.9.0`。
+2. 在顶部“串口”下拉框选择开发板端口（如 COM3），点击 **连接**；识别到固件后显示 `已连接 · v0.9.1`。
 3. 设备刚启动或烧录后可稍等几秒再连接。
 4. 顶部四个入口：**WiFi 配网**、**余额守护**、**相框 / 文件**，以及下方主窗口中的账号管理。
 
-> EXE 未签名，Windows SmartScreen 可能提示；请确认文件来自本仓库 Release。[SHA256SUMS.txt](releases/v0.9.0/SHA256SUMS.txt) 提供校验值。
+> EXE 未签名，Windows SmartScreen 可能提示；请确认文件来自本仓库 Release。[SHA256SUMS.txt](releases/v0.9.1/SHA256SUMS.txt) 提供校验值。
 
 ### 3. 首次配置建议顺序
 
@@ -118,7 +118,7 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 - **缓存 / CACHE / Stale**：显示 TF/NVS 中最近成功值；设备未刷新的值不会伪装成 Fresh。
 - **鉴权失败 / AUTH ERROR**：Key 无效或过期，自动轮询暂停；在上位机换 Key 或手动刷新恢复。
 - **网络错误 / 协议错误**：保留最近成功余额，同时按退避重试。
-- **余额守护（v0.9.0）**：启用规则的账号发生低余额/预计可用不足/鉴权失败/账号不可用/数据过期时，卡片标题前显示 `!`、底部显示主摘要，详情页显示原因和趋势估算。任意实体键按下会确认当前全部告警并停止后续重复音，同时保留原导航动作；也可从上位机“余额守护”→“全部确认”确认。确认只静音重复，条件恢复前屏幕提示保留。规则/设置都在上位机完成，设备设置页仍为原6项。
+- **余额守护（v0.9.0）**：启用规则的账号发生低余额/预计可用不足/鉴权失败/账号不可用/数据过期时，卡片标题前显示 `!`、底部显示主摘要，详情页显示原因和趋势估算。任意实体键按下会确认当前全部告警并停止后续重复音，同时保留原导航动作；也可从上位机“余额守护”→“全部确认”确认。确认只静音重复，条件恢复前屏幕提示保留。规则/设置都在上位机完成，设备设置页仍为原6项。**v0.9.1**：缩小告警 I2S DMA/任务栈，释放约21 KB 内部堆，修复再次联网 TLS 内存不足；修复上位机左右卡“立即刷新”按钮的循环闭包越界。
 - 默认 xixiapi 主卡四舍五入到分，DeepSeek 保留两位；完整原始金额仍在缓存、详情页、上位机列表和 TF 日志中。
 
 ## 上位机操作指南
@@ -274,6 +274,7 @@ THIRD_PARTY/           第三方许可与归属
 
 ## 文档
 
+- [v0.9.1 刷新 TLS 内存不足与上位机立即刷新越界修复](docs/v0.9.1-refresh-memory-fixes.md)
 - [v0.9.0 余额守护实现与实机验收](docs/v0.9.0-balance-guard.md)
 - [v0.9.0 余额守护方案](docs/v0.9.0-balance-guard-plan.md)
 - [v0.8.1 WiFi 扫描与快速配网](docs/v0.8.1-wifi-provisioning.md)
@@ -285,15 +286,16 @@ THIRD_PARTY/           第三方许可与归属
 - [上位机源码说明](tools/key_manager/README.md)
 - [第三方声明与许可](THIRD_PARTY_NOTICES.md)
 
-## 当前发布（v0.9.0，2026-12-24）
+## 当前发布（v0.9.1，2026-12-26）
 
-- 构建统计：`Sketch uses 1,783,507 bytes (56%)`；`Global variables use 143,936 bytes (43%)`；Boot 空闲 heap 155,744 B、运行期心跳 heap 106,232 B；告警音频失败时仍保留视觉告警。
-- [AIQuotaMeter-v0.9.0-esp32s3.bin](releases/v0.9.0/AIQuotaMeter-v0.9.0-esp32s3.bin) — **1,783,648 B**，SHA-256 `eddcea59630021120870e45191e2c9be16aa0cdc4cc43cebb804511949e4bc89`（应用槽镜像）
-- [AIQuotaKeyManager-v0.9.0.exe](releases/v0.9.0/AIQuotaKeyManager-v0.9.0.exe) — **192,000 B**，SHA-256 `ee77843ecf9c6712c3c6c0f83e8021bb2b27b7fa8eb1cb3908948ad69f3f5104`（未签名）
-- [AIQuotaKeyManager-v0.9.0-source.zip](releases/v0.9.0/AIQuotaKeyManager-v0.9.0-source.zip) — **76,557 B**，SHA-256 `ec072d16e6050144f6db93837c3d570b6bd14e12745303f91ab83abe4a697c02`
-- [SHA256SUMS.txt](releases/v0.9.0/SHA256SUMS.txt) · [最终只读状态](docs/v0.9.0-final-state.txt)
-- 实机最终状态：设备运行 v0.9.0（app0）；两路账号 Fresh；余额守护恢复默认（自动发声关、两Profile规则关闭、静音开启22:00–08:00、音量50、重复1小时）；真实历史日志恢复约10条近期样本但不足6小时，屏幕/上位机诚实显示趋势数据不足；设备原有相框与用户图片保留。
-- 历史版本（v0.8.1及更早）的发行物/报告未修改；v0.8.1 报告见 [docs/v0.8.1-wifi-provisioning.md](docs/v0.8.1-wifi-provisioning.md)。
+- 构建统计：`Sketch uses 1,783,519 bytes (56%)`；`Global variables use 143,936 bytes (43%)`；启动 UI 阶段空闲 heap **176,808 B**（比 v0.9.0 增加约21 KB），稳定空闲内部堆约109–111 KB；两路重复刷新均正常。
+- [AIQuotaMeter-v0.9.1-esp32s3.bin](releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3.bin) — **1,783,664 B**，SHA-256 `7ed85c3453e7639e30face5a8027b660c8b7f4b6043ea94757c164c10e1ca471`（应用槽镜像）
+- [AIQuotaKeyManager-v0.9.1.exe](releases/v0.9.1/AIQuotaKeyManager-v0.9.1.exe) — **192,000 B**，SHA-256 `ab30327b04d230d10e71639036b40ef601a948a43edeeb8dda7f12f47fc6483d`（未签名）
+- [AIQuotaKeyManager-v0.9.1-source.zip](releases/v0.9.1/AIQuotaKeyManager-v0.9.1-source.zip) — **77,018 B**，SHA-256 `cfaeba69b117bad857cf4713ee0f67493397c0153308bfc9c852fcdeb8de593e`
+- [SHA256SUMS.txt](releases/v0.9.1/SHA256SUMS.txt) · [v0.9.1 修复与回归报告](docs/v0.9.1-refresh-memory-fixes.md)
+- 修复内容：① v0.9.0 告警音频初始化沿用默认 I2S DMA（约23 KB）挤占 TLS 内部堆，后续刷新出现 `SSL - Memory allocation failed`；v0.9.1 将仅输出告警音的 DMA 缩至约3.8 KB并缩小任务栈/生成块，第二次及后续刷新两路均成功。② v0.9.0 上位机槽位“立即刷新”按钮闭包捕获循环变量 `i`，循环结束为2而访问 `Slots[2]`；已改用逐卡 `idx` 并加0/1防御。
+- 实机最终状态：设备运行 v0.9.1（app0）；两账号均 Fresh；守护默认关闭、静音开启、音量50；相框与用户图片保留；最终只读证据见修复报告。
+- 历史版本（v0.9.0/v0.8.1及更早）的发行物/报告保留：v0.9.0 已知刷新问题请升级 v0.9.1，[v0.9.0 报告](docs/v0.9.0-balance-guard.md) 保留作历史。
 
 ## 已知限制
 

@@ -912,9 +912,10 @@ namespace AiQuotaKeyManager
                 slotCombos[i] = combo;
                 card.Controls.Add(combo);
 
+                int idx = i; // C#5: capture a per-card copy, never the loop variable (after the loop i == 2)
                 Button refresh = PlainButton.Make("立即刷新", Palette.Soft, Palette.Ink, 84, 28);
                 refresh.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-                refresh.Click += async delegate { await RefreshSlotAsync(i, true); };
+                refresh.Click += async delegate { await RefreshSlotAsync(idx, true); };
                 slotRefreshBtns[i] = refresh;
                 card.Controls.Add(refresh);
 
@@ -930,7 +931,6 @@ namespace AiQuotaKeyManager
                 slotNoteLabels[i] = note;
                 card.Controls.Add(note);
 
-                int idx = i;
                 combo.SelectedIndexChanged += async delegate { await OnSlotComboChangedAsync(idx); };
                 card.Resize += delegate { LayoutSlotCard(idx); };
             }
@@ -1601,8 +1601,10 @@ namespace AiQuotaKeyManager
             if (addMode || selectedId == 0) return;
             DeviceAccount a = FindAccount(selectedId);
             if (a == null) return;
-            if (a.Bound.Count == 0) { ShowEditorMessage("该账号尚未绑定任何余额卡。请先在下方选择绑定左卡或右卡，绑定后会自动刷新。", true); return; }
-            await RefreshSlotAsync(a.Bound[0], true);
+            int boundSlot = -1;
+            foreach (int b in a.Bound) if (b == 0 || b == 1) { boundSlot = b; break; }
+            if (boundSlot < 0) { ShowEditorMessage("该账号尚未绑定任何余额卡。请先在下方选择绑定左卡或右卡，绑定后会自动刷新。", true); return; }
+            await RefreshSlotAsync(boundSlot, true);
             await Task.Delay(550);
             await RefreshStateAsync(false);
         }
@@ -1610,10 +1612,11 @@ namespace AiQuotaKeyManager
         private async Task RefreshSlotAsync(int slot, bool announce)
         {
             if (!client.IsConnected) return;
-            DeviceSlot sl = snapshot.Slots[slot];
-            if (!sl.Ready) { if (announce) ShowWarning((slot == 0 ? "左卡" : "右卡") + "尚未绑定账号。"); return; }
+            if (slot < 0 || slot > 1) { if (announce) ShowWarning("余额卡索引无效，请刷新后重试。"); return; }
             try
             {
+                DeviceSlot sl = snapshot.Slots[slot];
+                if (sl == null || !sl.Ready) { if (announce) ShowWarning((slot == 0 ? "左卡" : "右卡") + "尚未绑定账号。"); return; }
                 Dictionary<string, object> args = new Dictionary<string, object>(); args["slot"] = slot;
                 await client.RequestAsync("refresh", args, 2500);
                 if (announce) ShowEditorMessage((slot == 0 ? "左卡" : "右卡") + "已请求立即刷新，结果稍后自动更新。", false);

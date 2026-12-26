@@ -16,7 +16,7 @@ constexpr Note kLow[] = { {659,180}, {0,55}, {494,300} };
 constexpr Note kRunway[] = { {784,155}, {0,50}, {659,155}, {0,50}, {523,300} };
 constexpr Note kAuth[] = { {988,115}, {0,55}, {988,115}, {0,55}, {988,115}, {0,55}, {1175,190} };
 constexpr Note kStale[] = { {440,230}, {0,100}, {349,340} };
-constexpr size_t kChunkFrames = 256; // stereo 16-bit = 1 KiB
+constexpr size_t kChunkFrames = 128; // stereo 16-bit = 512 B; keeps task stack small
 
 void paOff() {
   gpio_set_level(static_cast<gpio_num_t>(cfg::kAudioPaPin), 0);
@@ -143,14 +143,19 @@ bool AlertAudio::begin(i2c_master_bus_handle_t i2cBus) {
   i2s_chan_handle_t tx = nullptr;
   i2s_chan_config_t chan = I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_AUTO, I2S_ROLE_MASTER);
   chan.auto_clear = true;
+  // Alert tones are short and only one TX stereo pair is used. The ESP-IDF default
+  // TDM channel reserves 6 x 240 32-bit-slot frames (~23 KB internal DMA). Keep a
+  // much smaller ring (~3.8 KB) so Wi-Fi TLS retains enough internal heap.
+  chan.dma_desc_num = 3;
+  chan.dma_frame_num = 160;
   esp_err_t err = i2s_new_channel(&chan, &tx, nullptr);
   if(err != ESP_OK || !tx) { Serial.printf("[audio] i2s_new_channel err=%d\n", static_cast<int>(err)); return false; }
   i2s_tdm_config_t tdm{};
   const i2s_tdm_clk_config_t tdmClk = I2S_TDM_CLK_DEFAULT_CONFIG(cfg::kAudioSampleRate);
   tdm.clk_cfg = tdmClk;
-  const i2s_tdm_slot_config_t tdmSlot = I2S_TDM_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_STEREO, static_cast<i2s_tdm_slot_mask_t>(I2S_TDM_SLOT0 | I2S_TDM_SLOT1 | I2S_TDM_SLOT2 | I2S_TDM_SLOT3));
+  const i2s_tdm_slot_config_t tdmSlot = I2S_TDM_PHILIPS_SLOT_DEFAULT_CONFIG(I2S_DATA_BIT_WIDTH_32BIT, I2S_SLOT_MODE_STEREO, static_cast<i2s_tdm_slot_mask_t>(I2S_TDM_SLOT0 | I2S_TDM_SLOT1));
   tdm.slot_cfg = tdmSlot;
-  tdm.slot_cfg.total_slot = 4;
+  tdm.slot_cfg.total_slot = 2; // TX-only stereo ES8311; ES7210 4-slot TDM is not enabled
   tdm.gpio_cfg.mclk = static_cast<gpio_num_t>(cfg::kAudioMclkPin);
   tdm.gpio_cfg.bclk = static_cast<gpio_num_t>(cfg::kAudioBclkPin);
   tdm.gpio_cfg.ws = static_cast<gpio_num_t>(cfg::kAudioWsPin);
@@ -192,7 +197,7 @@ bool AlertAudio::begin(i2c_master_bus_handle_t i2cBus) {
 
   queue_ = xQueueCreate(1, sizeof(uint8_t));
   if(!queue_) { Serial.println("[audio] queue allocation failed"); return false; }
-  const BaseType_t taskOk = xTaskCreatePinnedToCore(taskEntry, "alertAudio", 4096, this, 1, &task_, 1);
+  const BaseType_t taskOk = xTaskCreatePinnedToCore(taskEntry, "alertAudio", 3072, this, 1, &task_, 1);
   if(taskOk != pdPASS) { Serial.println("[audio] worker creation failed"); return false; }
   available_.store(true);
   Serial.println("[audio] ES8311 ready (output-only, PA off, 16kHz stereo 16-bit)");
