@@ -375,6 +375,7 @@ static void syncPreferenceModel() {
   g_model.language = g_config.language;
   g_model.tzOffsetMinutes = g_config.tzOffsetMinutes;
   g_model.pollSeconds = g_config.pollSeconds;
+  g_model.photoUiMode = g_config.photoUiMode;
 }
 
 static void applySettingsAction(SettingsAction action) {
@@ -385,6 +386,8 @@ static void applySettingsAction(SettingsAction action) {
       g_config.animationsEnabled = !g_config.animationsEnabled; changed = true; break;
     case SettingsAction::ToggleLanguage:
       g_config.language = g_config.language ? 0 : 1; changed = true; break;
+    case SettingsAction::TogglePhotoUi:
+      g_config.photoUiMode = g_config.photoUiMode ? 0 : 1; changed = true; break;
     case SettingsAction::TimezonePlus:
       g_config.tzOffsetMinutes = static_cast<int16_t>(g_config.tzOffsetMinutes + 30);
       if(g_config.tzOffsetMinutes > 840) g_config.tzOffsetMinutes = -720;
@@ -405,10 +408,12 @@ static void applySettingsAction(SettingsAction action) {
   }
   if(!changed) return;
   syncPreferenceModel();
-  const bool saved = g_store.savePreferences(g_config.animationsEnabled, g_config.language, g_config.tzOffsetMinutes, g_config.pollSeconds);
+  const bool saved = (action == SettingsAction::TogglePhotoUi)
+      ? g_store.savePhotoUiMode(g_config.photoUiMode)
+      : g_store.savePreferences(g_config.animationsEnabled, g_config.language, g_config.tzOffsetMinutes, g_config.pollSeconds);
   if(action == SettingsAction::TimezonePlus || action == SettingsAction::TimezoneMinus) updateLocalClock(g_model);
   if(action == SettingsAction::PollNext) g_net.reconfigure(g_config);
-  Serial.printf("[cfg] settings anim=%d lang=%u tz=%d poll=%us saved=%d\n", static_cast<int>(g_config.animationsEnabled), static_cast<unsigned>(g_config.language), static_cast<int>(g_config.tzOffsetMinutes), static_cast<unsigned>(g_config.pollSeconds), static_cast<int>(saved));
+  Serial.printf("[cfg] settings anim=%d lang=%u tz=%d poll=%us photo_ui=%u saved=%d\n", static_cast<int>(g_config.animationsEnabled), static_cast<unsigned>(g_config.language), static_cast<int>(g_config.tzOffsetMinutes), static_cast<unsigned>(g_config.pollSeconds), static_cast<unsigned>(g_config.photoUiMode), static_cast<int>(saved));
   g_log.setTimezone(g_config.tzOffsetMinutes);
   g_log.logSettings(g_config.animationsEnabled, g_config.language, g_config.tzOffsetMinutes, g_config.pollSeconds, saved);
 }

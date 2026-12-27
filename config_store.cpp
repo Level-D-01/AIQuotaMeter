@@ -190,6 +190,7 @@ AppConfig ConfigStore::load() {
   if(poll >= 60 && poll <= 86400) cfg.pollSeconds = poll;
   const uint32_t frame = prefs_.getUInt("frame_s", cfg.frameIntervalSeconds);
   if(frame == 0 || (frame >= 10 && frame <= 86400)) cfg.frameIntervalSeconds = frame;
+  cfg.photoUiMode = loadPhotoUiMode();
   const int32_t tz = prefs_.getInt("tz_min", cfg.tzOffsetMinutes);
   if(tz >= -720 && tz <= 840 && tz % 30 == 0) cfg.tzOffsetMinutes = static_cast<int16_t>(tz);
   const uint8_t lang = prefs_.getUChar("lang", cfg.language);
@@ -233,6 +234,17 @@ bool ConfigStore::savePollSeconds(uint32_t seconds) {
 bool ConfigStore::saveFrameInterval(uint32_t seconds) {
   if(!ready_ || !(seconds == 0 || (seconds >= 10 && seconds <= 86400))) return false;
   return prefs_.putUInt("frame_s", seconds) > 0;
+}
+
+uint8_t ConfigStore::loadPhotoUiMode() {
+  if(!ready_) return 0;
+  const uint8_t mode = prefs_.getUChar("photo_ui", 0);
+  return mode <= 1 ? mode : 0; // missing/corrupt NVS falls back to the original full-screen UI
+}
+
+bool ConfigStore::savePhotoUiMode(uint8_t mode) {
+  if(!ready_ || mode > 1) return false;
+  return prefs_.putUChar("photo_ui", mode) == 1;
 }
 
 bool ConfigStore::savePreferences(bool animations, uint8_t language, int16_t tzOffsetMinutes, uint32_t pollSeconds) {

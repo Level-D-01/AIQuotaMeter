@@ -84,6 +84,7 @@ struct AppModel {
   uint8_t language = 0; // 0=简体中文, 1=English
   int16_t tzOffsetMinutes = 480; // fixed UTC offset, default UTC+8
   uint32_t pollSeconds = 900;
+  uint8_t photoUiMode = 0; // 0=full-screen raw photo, 1=info-bar photo page
   OtaStage otaStage = OtaStage::Idle;
   uint8_t otaPercent = 0;
   EnvHistoryModel* envHistory = nullptr; // allocated in PSRAM at boot to preserve internal heap for TLS/OTA

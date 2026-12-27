@@ -4,7 +4,7 @@
 
 AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套离线桌面信息终端。它用一块 400×300 的反射式 1-bit 单色屏显示时间、日期、温湿度、电池估算和两家 AI 服务的剩余余额，并把环境采样和事件记录写入 TF 卡。设备本身联网、解析余额；Windows 电脑只在需要时通过 USB 串口进行账号、相框、文件、WiFi 和余额告警规则的配置管理。
 
-当前版本：**v0.9.1**。
+当前版本：**v0.10.0**。
 
 | 实机 Dashboard | Windows 管理上位机 |
 |---|---|
@@ -18,6 +18,10 @@ AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套�
 |---|---|
 | ![Device guard](docs/v0.9.0-device-low-balance.png) | ![Guard host](docs/v0.9.0-guard-trend-qa.png) |
 
+| 信息栏相册（v0.10.0 新增） | 设置页第7项：相册 UI |
+|---|---|
+| ![Info-bar album](docs/v0.10.0-info-album-zh.png) | ![Settings Photo UI](docs/v0.10.0-settings-photo-ui-zh.png) |
+
 > 截图来自实机 I1 帧缓冲回读或 Windows 实际窗口。余额守护趋势截图使用 RAM QA 合成样本验证，不代表实际消费预测。完整版本记录与验证数据见 [CHANGELOG.md](CHANGELOG.md) 和 [docs](docs)。
 
 ## 功能概览
@@ -26,7 +30,7 @@ AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套�
 - **桌面仪表**：400×300、1-bit 反射式单色显示；七段数字时钟、日期/星期、实时温湿度、电池电压估算；两张大号余额卡。
 - **余额详情**：DeepSeek 与 xixiapi 独立详情页，显示原始金额精度、来源地址、更新时间和缓存/鉴权失败状态。
 - **多账号 Profile**：设备最多保存 16 个 DeepSeek / xixiapi 账号（独立 Key、别名、最近成功缓存）。左右两张余额卡可以绑定任意账号，支持交叉绑定、重命名、换 Key 和删除。
-- **单色相框**：与 Dashboard 同级的顶层页面，从 TF 卡读取 400×300 1-bit BMP 全屏显示，支持自动轮播、手动上一张/下一张、暂停/继续。
+- **双相册 UI（v0.10.0）**：与 Dashboard 同级的顶层相册同时保留两种显示模式。**全屏相册**（默认，原 400×300 1-bit 直接屏显逐像素保留）与**信息栏相册**（顶部时间/公历日期/星期/真实农历、左侧竖排温湿度、右侧 328×246 相册区）可在设备设置页第7项“相册 UI”切换并持久化；两种模式共享 `/sdcard/ai-dash/frames`、轮播间隔、手动翻页、暂停/继续和返回 Dashboard 的按键逻辑。
 - **上位机图片编辑**：自动识别格式、尺寸、EXIF 方向和透明通道；支持 ±180° 旋转（1° 步进）、翻转、平移/缩放裁剪、自动色阶、亮度/对比度/阈值、四种黑白抖动算法和实时 1-bit 预览。输出标准 BMP 后分块上传到设备。
 - **SD 卡文件管理**：上位机可浏览、新建目录、上传、下载、重命名、递归删除 `/sdcard` 下任意目录和文件，并显示容量/剩余空间。
 - **WiFi 扫描与快速配网**：由设备扫描附近 2.4GHz 网络，上位机选择 SSID/输入隐藏 SSID、输入密码、保存并连接，并反馈连接成功或失败。
@@ -70,30 +74,30 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 & $cli upload -p COM3 --fqbn $fqbn --input-dir $build   # COM3 仅为示例，请换成实际端口
 ```
 
-两种现成烧录包与官方 ESP Flash Download Tool 步骤见 **[releases/v0.9.1/FLASHING.md](releases/v0.9.1/FLASHING.md)**：
+两种现成烧录包与官方 ESP Flash Download Tool 步骤见 **[releases/v0.10.0/FLASHING.md](releases/v0.10.0/FLASHING.md)**：
 
-- **已有兼容 AIQuotaMeter 固件的同款板**：烧录 [AIQuotaMeter-v0.9.1-esp32s3.bin](releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3.bin)（app-only 应用镜像，app0 偏移 `0x10000`，保留 NVS 配置）。
-- **全新空白板/分区不确定**：烧录 [AIQuotaMeter-v0.9.1-esp32s3-factory.bin](releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3-factory.bin)（2 MB 整机：bootloader/分区表/otadata/app0，写入 `0x0000`；会清空内部 NVS，外置 TF 图片不受影响）。
+- **已有兼容 AIQuotaMeter 固件的同款板**：烧录 [AIQuotaMeter-v0.10.0-esp32s3.bin](releases/v0.10.0/AIQuotaMeter-v0.10.0-esp32s3.bin)（app-only 应用镜像，app0 偏移 `0x10000`，保留 NVS 配置）。
+- **全新空白板/分区不确定**：烧录 [AIQuotaMeter-v0.10.0-esp32s3-factory.bin](releases/v0.10.0/AIQuotaMeter-v0.10.0-esp32s3-factory.bin)（2 MB 整机：bootloader/分区表/otadata/app0，写入 `0x0000`；会清空内部 NVS，外置 TF 图片不受影响）。
 
 也可以继续用上面的 Arduino 方式从源码编译上传。
 
 ### 2. 启动电脑上位机
 
-直接运行 [releases/v0.9.1/AIQuotaKeyManager-v0.9.1.exe](releases/v0.9.1/AIQuotaKeyManager-v0.9.1.exe)：
+直接运行 [releases/v0.10.0/AIQuotaKeyManager-v0.10.0.exe](releases/v0.10.0/AIQuotaKeyManager-v0.10.0.exe)（与 v0.9.1 同一上位机构建，程序无改动）：
 
 1. 用 USB 线连接开发板，关闭其他串口监视器/工具，避免占用端口。
-2. 在顶部“串口”下拉框选择开发板端口（如 COM3），点击 **连接**；识别到固件后显示 `已连接 · v0.9.1`。
+2. 在顶部“串口”下拉框选择开发板端口（如 COM3），点击 **连接**；识别到固件后显示 `已连接 · v0.10.0`。
 3. 设备刚启动或烧录后可稍等几秒再连接。
 4. 顶部四个入口：**WiFi 配网**、**余额守护**、**相框 / 文件**，以及下方主窗口中的账号管理。
 
-> EXE 未签名，Windows SmartScreen 可能提示；请确认文件来自本仓库 Release。[SHA256SUMS.txt](releases/v0.9.1/SHA256SUMS.txt) 提供校验值。
+> EXE 未签名，Windows SmartScreen 可能提示；请确认文件来自本仓库 Release。[SHA256SUMS.txt](releases/v0.10.0/SHA256SUMS.txt) 提供校验值。
 
 ### 3. 首次配置建议顺序
 
 1. **WiFi 配网**：连接 2.4GHz WiFi；成功后可看到余额 Fresh。
 2. **账号管理**：新增 API Key Profile，绑定到左/右余额卡。
 3. 可选：打开 **余额守护**，按需启用本地提示音与账号阈值；默认保持关闭。
-4. 可选：上传单色相框图片；在设置页第 6 项进入相框。
+4. 可选：上传单色相框图片；在设置页第 6 项进入相框，第 7 项“相册 UI”切换全屏相册 / 信息栏相册（默认全屏相册）。
 
 ## 设备操作指南
 
@@ -105,7 +109,7 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 | **余额详情** | 返回 Dashboard | — | 仅刷新当前槽位账号 | 刷新两个槽位 |
 | **环境历史** | 返回 Dashboard | 返回 Dashboard | 切换 1h / 6h / 12h 窗口 | 下一组 3 条采样日志 |
 | **设置页** | 选择下一项 | 返回 Dashboard | 调整/确认当前项 | 时区项：-30 分钟 |
-| **单色相框** | 上一张 | 返回 Dashboard | 下一张 | 暂停 / 继续（暂停角标） |
+| **相册（全屏或信息栏）** | 上一张 | 返回 Dashboard | 下一张 | 暂停 / 继续（暂停角标） |
 
 ### 设置页项目
 
@@ -114,7 +118,10 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 3. 固定时区偏移（短按 +30 分钟，长按 -30 分钟；默认 UTC+08:00）
 4. 余额轮询间隔（5 / 10 / 15 / 30 / 60 分钟）
 5. 清除凭据（二次确认；清除 WiFi、全部 API Profile/Key/余额缓存和槽位绑定，保留偏好与轮播间隔）
-6. **单色相框**（BOOT 短按进入）
+6. **单色相框**（BOOT 短按进入相册；全屏或信息栏布局由第7项决定）
+7. **相册 UI**（BOOT 短按在“全屏相册”/“信息栏相册”间切换，立即保存到 NVS；默认全屏相册；选择第6项后按 BOOT 进入相册）
+
+> 前6项的名称、顺序与行为保持不变；相册 UI 的切换只改变显示布局，不改相册目录、轮播间隔、当前图片、暂停状态，也不要求重传图片。
 
 ### Dashboard 与状态说明
 
@@ -123,7 +130,7 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 - **缓存 / CACHE / Stale**：显示 TF/NVS 中最近成功值；设备未刷新的值不会伪装成 Fresh。
 - **鉴权失败 / AUTH ERROR**：Key 无效或过期，自动轮询暂停；在上位机换 Key 或手动刷新恢复。
 - **网络错误 / 协议错误**：保留最近成功余额，同时按退避重试。
-- **余额守护（v0.9.0）**：启用规则的账号发生低余额/预计可用不足/鉴权失败/账号不可用/数据过期时，卡片标题前显示 `!`、底部显示主摘要，详情页显示原因和趋势估算。任意实体键按下会确认当前全部告警并停止后续重复音，同时保留原导航动作；也可从上位机“余额守护”→“全部确认”确认。确认只静音重复，条件恢复前屏幕提示保留。规则/设置都在上位机完成，设备设置页仍为原6项。**v0.9.1**：缩小告警 I2S DMA/任务栈，释放约21 KB 内部堆，修复再次联网 TLS 内存不足；修复上位机左右卡“立即刷新”按钮的循环闭包越界。
+- **余额守护（v0.9.0）**：启用规则的账号发生低余额/预计可用不足/鉴权失败/账号不可用/数据过期时，卡片标题前显示 `!`、底部显示主摘要，详情页显示原因和趋势估算。任意实体键按下会确认当前全部告警并停止后续重复音，同时保留原导航动作；也可从上位机“余额守护”→“全部确认”确认。确认只静音重复，条件恢复前屏幕提示保留。规则/设置都在上位机完成，设备设置页原6项保留，**v0.10.0** 新增第7项“相册 UI”。**v0.9.1**：缩小告警 I2S DMA/任务栈，释放约21 KB 内部堆，修复再次联网 TLS 内存不足；修复上位机左右卡“立即刷新”按钮的循环闭包越界。
 - 默认 xixiapi 主卡四舍五入到分，DeepSeek 保留两位；完整原始金额仍在缓存、详情页、上位机列表和 TF 日志中。
 
 ## 上位机操作指南
@@ -190,7 +197,17 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 - 相框目录：`/sdcard/ai-dash/frames/`。
 - 支持的文件：**400×300、1-bit 标准 BMP，固定 15,662 字节**（62 字节头/调色板 + 300×52 字节像素行；index0 黑、index1 白）。上位机会自动生成该格式，不建议手动改写。
 - 轮播按文件名字典序循环；`photo.config` / 上位机“轮播”下拉可选：关闭（仅手动）、30 秒、1 分钟、5 分钟、15 分钟、1 小时；默认 60 秒。
-- 空相册、无 TF 卡、无效 BMP 会显示对应提示页；不崩溃。
+- 空相册、无 TF 卡、无效 BMP 会显示对应提示页；不崩溃。信息栏模式下该提示只显示在右侧相册区，顶部时间/农历和左侧温湿度保持显示。
+
+### 5.1 相册双 UI（v0.10.0）
+
+- **入口与持久化**：设置页第7项“相册 UI”。`KEY` 选择该项目，`BOOT` 在全屏相册/信息栏相册间切换，立即写入内部 NVS 键 `aiqm/photo_ui`（`0`=全屏，默认；`1`=信息栏）。升级后未设置时保持原全屏相册。
+- **全屏相册（原模式）**：固定显示 400×300 原图；继续使用直接面板 raw 刷新，不经过 LVGL 合成；暂停角标与 v0.9.1 同像素位置。测试中三张图片无暂停时与源 BMP 逐像素一致，暂停角标逐像素一致，空相册错误页与 v0.9.1 截图字节完全一致。
+- **信息栏相册（新）**：两块 1-bit 屏上的布局——顶部两行居中：`HH:MM:SS  YYYY-MM-DD  周X` 与农历；左侧 `60×248` 窄栏竖排“温湿度数据”、分隔线和实时温度（`27.3℃`）湿度（`27%`）；右侧 `328×246`（精确 4:3）相册画布及 1px 边框。左侧无效环境值显示 `--`。不增加电量、网络或干支生肖。
+- **完整等比显示**：输入 BMP 仍只接受 400×300 1-bit；信息栏模式把整图按 **0.82×** 缩放到 328×246（`400×0.82=328`、`300×0.82=246`），不裁剪、不拉伸。缩放采用中心采样的最近邻，保留 1-bit 抖动层次与小字笔画锐度；离线比较过面积平均后阈值化、Floyd–Steinberg 误差扩散和有序抖动，后三者会损失中间调/产生斑点/断笔，因此未采用。画布缓存约 10 KB 放在 PSRAM。
+- **农历**：采用香港天文台（HKO）官方公历与农历对照表生成紧凑年表 199 年（农历 1901–2099；支持公历 1901-02-19 至 2100-02-08），支持闰月与春节跨年。中文显示如 `农历冬月十九`、`农历腊月廿九`、`农历正月初一`、`农历闰五月初一`；英文为 `Lunar 11/19`、`Lunar leap 11/1` 等本地化形式。超出范围或时钟无效显示 `农历 --` / `Lunar --`，不伪造。
+- **共享行为与错误态**：信息栏与全屏共用 `PhotoService` 的同一目录、同一轮播计时/暂停/上一张/下一张逻辑；暂停徽标位于右侧相册区右上角。空相册、无 TF、无效 BMP 等状态只占右侧相册区，顶栏和左栏继续更新；切换回全屏仍显示原错误页。
+- **上位机兼容**：v0.9.1 上位机无需重编即可继续管理图片和设置轮播间隔；设备 `photo.status` 额外返回 `uiMode`，`photo.config` 接受可选的 `uiMode`（只改布局）或 `interval`（原接口）。实机已验证旧式只带 `interval` 的调用、只改 `uiMode`、同时修改以及非法值拒绝。
 
 ### 6. 串口等高级接口
 
@@ -201,7 +218,7 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 | `hello`, `list`, `add`, `update`, `delete`, `bind`, `refresh` | 账号 Profile 管理（响应不回传 Key） |
 | `wifi.status`, `wifi.scan`, `wifi.set {ssid,password}` | WiFi 状态、设备扫描、保存配置；密码不回传 |
 | `guard.status`, `guard.set`, `guard.rule`, `guard.ack`, `guard.test` | 余额守护状态/全局提醒/账号规则/确认/试听（见报告与上位机 README） |
-| `photo.status`, `photo.config {interval}` | 相框状态与轮播间隔 |
+| `photo.status`, `photo.config {interval?, uiMode?}` | 相框状态（含 `uiMode`: 0=全屏, 1=信息栏）与轮播间隔/相册 UI 配置；保留只带 `interval` 的旧调用，非法 `uiMode` 返回 `bad_ui_mode` |
 | `fs.list`, `fs.free`, `fs.mkdir`, `fs.rename`, `fs.remove` | SD 卡目录/文件管理 |
 | `fs.put.begin/chunk/end/abort`, `fs.get.begin/chunk/end` | 分块上传/下载（384 B 原始块、CRC32、临时文件原子提交） |
 | 文本串口 `help`, `status`, `wifi`, `key`, `clear`, `poll`, `photo`, `log`, `ota`, `snapshot`, `simkey`, `audio`, `guard` | 诊断/底层维护/OTA/测试命令；`guard selftest` 运行内置逻辑测试，`guard qa trend <id>` 仅向RAM注入6h合成趋势供验收 |
@@ -212,7 +229,7 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 
 | 数据 | 位置 | 说明 |
 |---|---|---|
-| WiFi 凭据、API Profile/Key、偏好、槽位绑定、余额缓存 | 内部 NVS 命名空间 `aiqm` | 重启保留；清凭据不会清偏好和轮播间隔 |
+| WiFi 凭据、API Profile/Key、偏好、槽位绑定、余额缓存 | 内部 NVS 命名空间 `aiqm` | 重启保留；含 `photo_ui` 相册 UI 偏好；清凭据不会清偏好、相册 UI 和轮播间隔 |
 | 余额守护全局设置、每账号规则、告警 latch/确认/最近发声 | 内部 NVS `guardset` / `gpNN` | 重启保留确认状态与规则；清凭据删规则、保留全局提醒设置；换Key清该账号告警/趋势session |
 | 相框 BMP | `/sdcard/ai-dash/frames/*.bmp` | 400×300 1-bit，单张 15,662 B |
 | 事件日志 | `/sdcard/ai-dash/history.log`, `history.1.log` | JSONL；每段 5 MiB，总计硬上限 10 MiB；滚动删除旧段 |
@@ -258,7 +275,8 @@ config.h / config_store.*  板级常量、NVS 偏好/Profile/缓存
 network_service.*      独立网络任务：WiFi、SNTP、余额查询、扫描、OTA 调度
 photo_service.*        相框 BMP 校验/轮播 + SD 文件协议/分块传输
 serial_console.*       USB CDC 串口台与 @@AQM 协议
-ui.* / ui_font_*.c      LVGL 1-bit 界面、七段数字、字体
+ui.* / ui_font_*.c      LVGL 1-bit 界面、七段数字、双相册 UI、字体
+lunar.*                 HKO 官方农历年表 1901–2099 与公历→农历/中英文格式化
 display_st7305.*       ST7305 显示驱动与帧发送
 board.*                RTC、SHTC3、电池 ADC
 balance_guard.*        余额守护纯逻辑：趋势估算/告警状态机/确认重复调度
@@ -279,6 +297,7 @@ THIRD_PARTY/           第三方许可与归属
 
 ## 文档
 
+- [v0.10.0 双相册 UI：信息栏相册、农历与设置切换 / 实机验收](docs/v0.10.0-dual-photo-ui.md)
 - [v0.9.1 刷新 TLS 内存不足与上位机立即刷新越界修复](docs/v0.9.1-refresh-memory-fixes.md)
 - [v0.9.0 余额守护实现与实机验收](docs/v0.9.0-balance-guard.md)
 - [v0.9.0 余额守护方案](docs/v0.9.0-balance-guard-plan.md)
@@ -291,18 +310,18 @@ THIRD_PARTY/           第三方许可与归属
 - [上位机源码说明](tools/key_manager/README.md)
 - [第三方声明与许可](THIRD_PARTY_NOTICES.md)
 
-## 当前发布（v0.9.1，2026-12-26）
+## 当前发布（v0.10.0，2026-12-27）
 
-- 构建统计：`Sketch uses 1,783,519 bytes (56%)`；`Global variables use 143,936 bytes (43%)`；启动 UI 阶段空闲 heap **176,808 B**（比 v0.9.0 增加约21 KB），稳定空闲内部堆约109–111 KB；两路重复刷新均正常。
-- [AIQuotaMeter-v0.9.1-esp32s3.bin](releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3.bin) — **1,783,664 B**，SHA-256 `7ed85c3453e7639e30face5a8027b660c8b7f4b6043ea94757c164c10e1ca471`（app-only 应用槽镜像；已有兼容固件，写入 `0x10000`，保留 NVS）
-- [AIQuotaMeter-v0.9.1-esp32s3-factory.bin](releases/v0.9.1/AIQuotaMeter-v0.9.1-esp32s3-factory.bin) — **2,097,152 B**，SHA-256 `3a8bd7c19055941dcac0bec15bfe379c1339e5880e098dbdf93e52a28f946ba7`（factory 整机镜像；空白/分区不确定板写入 `0x0000`，清内部 NVS）
-- [AIQuotaKeyManager-v0.9.1.exe](releases/v0.9.1/AIQuotaKeyManager-v0.9.1.exe) — **192,000 B**，SHA-256 `ab30327b04d230d10e71639036b40ef601a948a43edeeb8dda7f12f47fc6483d`（未签名）
-- [AIQuotaKeyManager-v0.9.1-source.zip](releases/v0.9.1/AIQuotaKeyManager-v0.9.1-source.zip) — **77,018 B**，SHA-256 `cfaeba69b117bad857cf4713ee0f67493397c0153308bfc9c852fcdeb8de593e`
-- [FLASHING.md：Flash Download Tool / esptool 两种场景烧录步骤](releases/v0.9.1/FLASHING.md) · [releases 索引](releases/README.md)
-- [SHA256SUMS.txt](releases/v0.9.1/SHA256SUMS.txt) · [v0.9.1 修复与回归报告](docs/v0.9.1-refresh-memory-fixes.md)
-- 修复内容：① v0.9.0 告警音频初始化沿用默认 I2S DMA（约23 KB）挤占 TLS 内部堆，后续刷新出现 `SSL - Memory allocation failed`；v0.9.1 将仅输出告警音的 DMA 缩至约3.8 KB并缩小任务栈/生成块，第二次及后续刷新两路均成功。② v0.9.0 上位机槽位“立即刷新”按钮闭包捕获循环变量 `i`，循环结束为2而访问 `Slots[2]`；已改用逐卡 `idx` 并加0/1防御。
-- 实机最终状态：设备运行 v0.9.1（app0）；两账号均 Fresh；守护默认关闭、静音开启、音量50；相框与用户图片保留；最终只读证据见修复报告。
-- 历史版本（v0.9.0/v0.8.1及更早）的发行物/报告保留：v0.9.0 已知刷新问题请升级 v0.9.1，[v0.9.0 报告](docs/v0.9.0-balance-guard.md) 保留作历史。
+- 构建统计：`Sketch uses 1,796,491 bytes (57%)`；`Global variables use 144,400 bytes (44%)`，剩余 183,280 B（v0.9.1 为 143,936 B）；新增信息栏相册画布缓存约 10.1 KB 位于 PSRAM。实机测试期间空闲内部堆约 108.7–109.0 KB、PSRAM 空闲约 8.287 MB；两路余额心跳均为 Fresh。
+- [AIQuotaMeter-v0.10.0-esp32s3.bin](releases/v0.10.0/AIQuotaMeter-v0.10.0-esp32s3.bin) — **1,796,640 B**，SHA-256 `a911d0fd0c7aab741c6a630ae3e34d46fc161cc9905943900bdb2f3a84138e44`（app-only 应用槽镜像；已有兼容固件，写入 `0x10000`，保留 NVS）
+- [AIQuotaMeter-v0.10.0-esp32s3-factory.bin](releases/v0.10.0/AIQuotaMeter-v0.10.0-esp32s3-factory.bin) — **2,097,152 B**，SHA-256 `19ccdb84ad9ba581be2259572ae7b3a9bc98a51138f2793838efce26691f35a8`（factory 整机镜像；空白/分区不确定板写入 `0x0000`，清内部 NVS）
+- [AIQuotaKeyManager-v0.10.0.exe](releases/v0.10.0/AIQuotaKeyManager-v0.10.0.exe) — **192,000 B**，SHA-256 `ab30327b04d230d10e71639036b40ef601a948a43edeeb8dda7f12f47fc6483d`（未签名；与 v0.9.1 上位机同一构建，字节一致）
+- [AIQuotaKeyManager-v0.10.0-source.zip](releases/v0.10.0/AIQuotaKeyManager-v0.10.0-source.zip) — **77,018 B**，SHA-256 `cfaeba69b117bad857cf4713ee0f67493397c0153308bfc9c852fcdeb8de593e`（与 v0.9.1 同一源码包）
+- [FLASHING.md：Flash Download Tool / esptool 两种场景烧录步骤](releases/v0.10.0/FLASHING.md) · [releases 索引](releases/README.md) · [SHA256SUMS.txt](releases/v0.10.0/SHA256SUMS.txt)
+- [v0.10.0 双相册 UI 报告与实机验收记录](docs/v0.10.0-dual-photo-ui.md)
+- 本版内容：保留原始全屏相册；新增信息栏相册（时间/公历日期/星期/真实农历、竖排温湿度、328×246 居中画布与边框、0.82× 中心采样最近邻完整缩放）；设置页第7项“相册 UI”在两种布局间切换并写入 NVS `photo_ui`（升级默认0=全屏）；空相册/无效 BMP 提示仅显示于信息栏模式的右区；`photo.status` 增加 `uiMode`，`photo.config` 兼容旧 `interval` 调用并新增可选 `uiMode`。上位机、账号、余额守护、音频、WiFi、文件管理和 OTA 无改动。
+- 实机最终状态：设备运行 v0.10.0；`photo_ui=1`（信息栏相册，测试后保留并已重启验证），轮播恢复 60 秒，语言简体中文，时区 UTC+08:00，轮询 5 分钟；临时测试 BMP 与无效测试文件已全部删除，相册恢复为空，页面停在 Dashboard。测试细节、raw 基线、重启保持与农历日期证据见报告。
+- 历史版本（v0.9.1/v0.9.0/v0.8.1及更早）发行物和报告保留不变；[v0.9.1 修复报告](docs/v0.9.1-refresh-memory-fixes.md) 与 [v0.9.0 余额守护报告](docs/v0.9.0-balance-guard.md) 可继续查阅。
 
 ## 已知限制
 
@@ -310,7 +329,8 @@ THIRD_PARTY/           第三方许可与归属
 - WiFi 仅 2.4GHz；开放网络/加密网络的连接仍取决于路由器配置和信号。
 - 上位机仅支持 GDI+ 可解码的常见图片（JPEG/PNG/BMP/GIF/TIFF，GIF 取第一帧）；**不支持 HEIC/WebP**。
 - 图片/文件传输单次上限 128 MiB，只支持一个上传/下载会话；上传过程中断线会留下由设备在超时后清理的隐藏临时文件。
-- 相框仅在顶层页面显示 BMP；不播放 GIF/视频/灰度图，也不缩放其他尺寸的 BMP。
+- 相框仅在顶层页面显示 BMP；不播放 GIF/视频/灰度图。固件仍只接受 400×300 1-bit BMP；信息栏模式把该 400×300 整图等比显示到 328×246，这不是接受其他尺寸的输入。
+- 信息栏相册的农历表覆盖公历 1901-02-19 至 2100-02-08；范围外或 RTC 无效显示 `农历 --` / `Lunar --`。本次实机设置 2100-01-01 被设备 RTC 判为无效日期（显示回退文案），故农历表的最末端日期仅在主机侧逐日核对，未在实机时钟走到。无 TF 卡的物理拔卡测试本次未执行；空相册与无效 BMP 在信息栏模式已实机验证，无 TF 沿用同一状态渲染路径。
 - 尚未实现深度省电、tickless light sleep、云端同步或 OTA 签名验签/托管一键升级；OTA 通过 USB 串口命令触发。
 - 余额守护提示音只做本地扬声器短音，不支持语音/远程推送；默认关闭自动发声。趋势是按采样余额下降推算的估算值，非账单，不承诺剩余天数精度；真实累计6小时趋势在本次验收中由合成样本验证。
 - 告警重复间隔及跨午夜静音的长时间等待未逐一实机等待，由设备内置自测验证；鉴权失败/账号不可用/数据过期故障注入由自测覆盖，真实链路覆盖了低余额、可用不足（QA趋势）、静音、确认与持久化。

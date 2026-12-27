@@ -2,8 +2,10 @@
 #include "display_st7305.h"
 #include "money_utils.h"
 #include "balance_guard.h"
+#include "lunar.h"
 
 #include <algorithm>
+#include <esp_heap_caps.h>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -444,6 +446,7 @@ void Ui::buildUi() {
   buildSettingsUi();
   buildEnvironmentUi();
   buildPhotoUi();
+  buildPhotoInfoUi();
 }
 
 // Detail-page amount uses the same crisp seven-segment primitives as the clock.
@@ -558,7 +561,7 @@ void Ui::showDashboard() {
   const uint32_t n = lv_obj_get_child_count(lv_screen_active());
   for(uint32_t i = 0; i < n; ++i) {
     lv_obj_t* child = lv_obj_get_child(lv_screen_active(), i);
-    if(child == detailRoot_ || child == settingsRoot_ || child == envRoot_ || child == photoRoot_) lv_obj_add_flag(child, LV_OBJ_FLAG_HIDDEN);
+    if(child == detailRoot_ || child == settingsRoot_ || child == envRoot_ || child == photoRoot_ || child == photoInfoRoot_) lv_obj_add_flag(child, LV_OBJ_FLAG_HIDDEN);
     else lv_obj_clear_flag(child, LV_OBJ_FLAG_HIDDEN);
   }
   hintIsTransient_ = false; hintUntilMs_ = 0;
@@ -670,25 +673,13 @@ void Ui::buildPhotoUi() {
 }
 
 void Ui::showPhotoStatus(PhotoStatus status, const char* detail) {
-  page_ = Page::Photo; photoImageMode_ = false;
-  const char* title = ""; const char* body = "";
-  switch(status) {
-    case PhotoStatus::Loading: title = L("正在载入相框…", "LOADING PHOTO..."); body = L("请稍候", "Please wait"); break;
-    case PhotoStatus::Empty: title = L("相框里还没有图片", "NO PHOTOS YET"); body = L("请用上位机上传 400×300 单色 BMP", "Upload a 400×300 1-bit BMP from the PC manager"); break;
-    case PhotoStatus::NoCard: title = L("SD 卡未就绪", "SD CARD NOT READY"); body = L("请检查 TF 卡，稍后重试", "Check the TF card and try again"); break;
-    case PhotoStatus::Invalid: title = L("没有可显示的图片", "NO DISPLAYABLE IMAGE"); body = L("BMP 校验失败：需要 400×300 1-bit", "BMP check failed: 400×300 1-bit required"); break;
-    default: title = L("相框暂时无法显示", "PHOTO FRAME UNAVAILABLE"); body = detail ? detail : L("请稍后重试", "Please try again later"); break;
-  }
-  if(photoHeadline_) lv_label_set_text(photoHeadline_, title);
-  if(photoDetail_) lv_label_set_text(photoDetail_, detail ? detail : body);
-  if(photoRoot_) {
-    const uint32_t n = lv_obj_get_child_count(lv_screen_active());
-    for(uint32_t i = 0; i < n; ++i) {
-      lv_obj_t* child = lv_obj_get_child(lv_screen_active(), i);
-      if(child == photoRoot_) lv_obj_clear_flag(child, LV_OBJ_FLAG_HIDDEN); else lv_obj_add_flag(child, LV_OBJ_FLAG_HIDDEN);
-    }
-    lv_obj_invalidate(photoRoot_);
-  }
+  page_ = Page::Photo;
+  photoImageMode_ = false;
+  photoContent_ = PhotoContent::Status;
+  photoLastStatus_ = status;
+  if(detail) { strncpy(photoStatusDetail_, detail, sizeof(photoStatusDetail_) - 1); photoStatusDetail_[sizeof(photoStatusDetail_) - 1] = '\0'; }
+  else photoStatusDetail_[0] = '\0';
+  applyPhotoContent();
 }
 
 void Ui::showPhotoPage() {
@@ -704,11 +695,183 @@ void Ui::leavePhoto() {
 
 void Ui::showPhotoImage(const uint8_t* i1, bool paused) {
   if(!i1) return;
-  page_ = Page::Photo; photoImageMode_ = true;
+  page_ = Page::Photo;
+  photoContent_ = PhotoContent::Image;
+  photoFrame_ = i1;
+  photoPaused_ = paused;
+  applyPhotoContent();
+}
+
+void Ui::photoStatusText(PhotoStatus status, const char* detail, const char*& title, const char*& body) const {
+  switch(status) {
+    case PhotoStatus::Loading: title = L("正在载入相框…", "LOADING PHOTO..."); body = L("请稍候", "Please wait"); break;
+    case PhotoStatus::Empty: title = L("相框里还没有图片", "NO PHOTOS YET"); body = L("请用上位机上传 400×300 单色 BMP", "Upload a 400×300 1-bit BMP from the PC manager"); break;
+    case PhotoStatus::NoCard: title = L("SD 卡未就绪", "SD CARD NOT READY"); body = L("请检查 TF 卡，稍后重试", "Check the TF card and try again"); break;
+    case PhotoStatus::Invalid: title = L("没有可显示的图片", "NO DISPLAYABLE IMAGE"); body = L("BMP 校验失败：需要 400×300 1-bit", "BMP check failed: 400×300 1-bit required"); break;
+    default: title = L("相框暂时无法显示", "PHOTO FRAME UNAVAILABLE"); body = (detail && detail[0]) ? detail : L("请稍后重试", "Please try again later"); break;
+  }
+}
+
+void Ui::buildPhotoInfoUi() {
+  lv_obj_t* scr = lv_screen_active();
+  photoInfoRoot_ = lv_obj_create(scr);
+  lv_obj_remove_style_all(photoInfoRoot_);
+  lv_obj_clear_flag(photoInfoRoot_, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_set_pos(photoInfoRoot_, 0, 0);
+  lv_obj_set_size(photoInfoRoot_, 400, 300);
+  lv_obj_set_style_bg_color(photoInfoRoot_, lv_color_white(), 0);
+  lv_obj_set_style_bg_opa(photoInfoRoot_, LV_OPA_COVER, 0);
+  lv_obj_set_style_border_width(photoInfoRoot_, 0, 0);
+  lv_obj_set_style_pad_all(photoInfoRoot_, 0, 0);
+
+  photoInfoLine1_ = makeLabel(photoInfoRoot_, "--:--:--  ---- -- --  RTC --", bodyFont(), 4, 4);
+  lv_obj_set_width(photoInfoLine1_, 392);
+  lv_obj_set_style_text_align(photoInfoLine1_, LV_TEXT_ALIGN_CENTER, 0);
+  photoInfoLine2_ = makeLabel(photoInfoRoot_, "", smallFont(), 4, 21);
+  lv_obj_set_width(photoInfoLine2_, 392);
+  lv_obj_set_style_text_align(photoInfoLine2_, LV_TEXT_ALIGN_CENTER, 0);
+  makeRule(photoInfoRoot_, 4, 42, 392, 1);
+
+  auto makeBox = [&](lv_obj_t* parent, int x, int y, int w, int h, bool border) -> lv_obj_t* {
+    lv_obj_t* b = lv_obj_create(parent);
+    lv_obj_remove_style_all(b);
+    lv_obj_clear_flag(b, LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_set_pos(b, x, y);
+    lv_obj_set_size(b, w, h);
+    lv_obj_set_style_bg_color(b, lv_color_white(), 0);
+    lv_obj_set_style_bg_opa(b, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_color(b, lv_color_black(), 0);
+    lv_obj_set_style_border_opa(b, LV_OPA_COVER, 0);
+    lv_obj_set_style_border_width(b, border ? 1 : 0, 0);
+    lv_obj_set_style_radius(b, 0, 0);
+    lv_obj_set_style_pad_all(b, 0, 0);
+    return b;
+  };
+
+  // Left narrow instrument column (60 x 248 outer, 58 x 246 content).
+  lv_obj_t* leftFrame = makeBox(photoInfoRoot_, 4, 47, 60, 248, true);
+  photoInfoSideTitle_ = makeLabel(leftFrame, "温\n湿\n度\n数\n据", smallFont(), 0, 26);
+  lv_obj_set_width(photoInfoSideTitle_, 58);
+  lv_obj_set_style_text_align(photoInfoSideTitle_, LV_TEXT_ALIGN_CENTER, 0);
+  makeRule(leftFrame, 9, 102, 40, 1);
+  photoInfoTemp_ = makeLabel(leftFrame, "--", bodyFont(), 0, 122);
+  lv_obj_set_width(photoInfoTemp_, 58);
+  lv_obj_set_style_text_align(photoInfoTemp_, LV_TEXT_ALIGN_CENTER, 0);
+  photoInfoHum_ = makeLabel(leftFrame, "--", bodyFont(), 0, 152);
+  lv_obj_set_width(photoInfoHum_, 58);
+  lv_obj_set_style_text_align(photoInfoHum_, LV_TEXT_ALIGN_CENTER, 0);
+
+  // Right photo frame: 330 x 248 outer border, inner 328 x 246 exactly 4:3.
+  makeBox(photoInfoRoot_, 67, 47, 330, 248, true);
+  constexpr int kPhotoW = 328, kPhotoH = 246;
+  const uint32_t stride = lv_draw_buf_width_to_stride(kPhotoW, LV_COLOR_FORMAT_I1);
+  const size_t bytes = 8u + static_cast<size_t>(stride) * static_cast<size_t>(kPhotoH) + 16u;
+  void* raw = heap_caps_malloc(bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+  if(!raw) raw = malloc(bytes);
+  if(raw) {
+    uint8_t* aligned = reinterpret_cast<uint8_t*>((reinterpret_cast<uintptr_t>(raw) + 3u) & ~static_cast<uintptr_t>(3u));
+    photoInfoCanvasAlloc_ = static_cast<uint8_t*>(raw);
+    photoInfoCanvasBuf_ = aligned;
+    photoInfoCanvasStride_ = stride;
+    photoInfoCanvas_ = lv_canvas_create(photoInfoRoot_);
+    lv_obj_set_pos(photoInfoCanvas_, 68, 48);
+    lv_obj_set_style_border_width(photoInfoCanvas_, 0, 0);
+    lv_obj_set_style_pad_all(photoInfoCanvas_, 0, 0);
+    lv_obj_set_style_radius(photoInfoCanvas_, 0, 0);
+    lv_canvas_set_buffer(photoInfoCanvas_, photoInfoCanvasBuf_, kPhotoW, kPhotoH, LV_COLOR_FORMAT_I1);
+    lv_obj_set_size(photoInfoCanvas_, kPhotoW, kPhotoH);
+    lv_color32_t black{}; black.blue = 0; black.green = 0; black.red = 0; black.alpha = 0xFF;
+    lv_color32_t white{}; white.blue = 255; white.green = 255; white.red = 255; white.alpha = 0xFF;
+    lv_canvas_set_palette(photoInfoCanvas_, 0, black);
+    lv_canvas_set_palette(photoInfoCanvas_, 1, white);
+    lv_obj_add_flag(photoInfoCanvas_, LV_OBJ_FLAG_HIDDEN);
+    Serial.printf("[ui] photo info canvas buf=%u bytes stride=%u\n", static_cast<unsigned>(bytes), static_cast<unsigned>(stride));
+  } else {
+    Serial.println("[ui] photo info canvas allocation failed");
+  }
+
+  photoInfoErrTitle_ = makeLabel(photoInfoRoot_, "", titleFont(), 68, 144);
+  lv_obj_set_width(photoInfoErrTitle_, 328);
+  lv_obj_set_style_text_align(photoInfoErrTitle_, LV_TEXT_ALIGN_CENTER, 0);
+  photoInfoErrDetail_ = makeLabel(photoInfoRoot_, "", smallFont(), 84, 176);
+  lv_obj_set_width(photoInfoErrDetail_, 296);
+  lv_obj_set_style_text_align(photoInfoErrDetail_, LV_TEXT_ALIGN_CENTER, 0);
+  lv_label_set_long_mode(photoInfoErrDetail_, LV_LABEL_LONG_MODE_WRAP);
+  lv_obj_add_flag(photoInfoErrTitle_, LV_OBJ_FLAG_HIDDEN);
+  lv_obj_add_flag(photoInfoErrDetail_, LV_OBJ_FLAG_HIDDEN);
+
+  // Pause badge inside the right photo area: same 1-bit frame/field/two bars as raw mode.
+  photoInfoPause_ = makeBox(photoInfoRoot_, 363, 54, 28, 24, true);
+  auto makeBar = [&](int x, int y, int w, int h) {
+    lv_obj_t* bar = makeBox(photoInfoPause_, x, y, w, h, false);
+    lv_obj_set_style_bg_color(bar, lv_color_black(), 0);
+    return bar;
+  };
+  makeBar(9, 5, 4, 12);
+  makeBar(16, 5, 4, 12);
+  lv_obj_add_flag(photoInfoPause_, LV_OBJ_FLAG_HIDDEN);
+
+  lv_obj_add_flag(photoInfoRoot_, LV_OBJ_FLAG_HIDDEN);
+}
+
+void Ui::showPhotoInfoRootOnly() {
+  if(!photoInfoRoot_) return;
+  const uint32_t n = lv_obj_get_child_count(lv_screen_active());
+  for(uint32_t i = 0; i < n; ++i) {
+    lv_obj_t* child = lv_obj_get_child(lv_screen_active(), i);
+    if(child == photoInfoRoot_) lv_obj_clear_flag(child, LV_OBJ_FLAG_HIDDEN);
+    else lv_obj_add_flag(child, LV_OBJ_FLAG_HIDDEN);
+  }
+}
+
+void Ui::updatePhotoInfo() {
+  if(!photoInfoRoot_) return;
+  char l1[64], l2[48], t[24], h[16];
+  static const char* kWdZh[] = {"周日", "周一", "周二", "周三", "周四", "周五", "周六"};
+  static const char* kWdEn[] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
+  if(photoClockValid_) {
+    int wd = photoWeekday_;
+    if(wd < 0 || wd > 6) wd = 0;
+    snprintf(l1, sizeof(l1), "%02u:%02u:%02u  %04d-%02u-%02u  %s",
+             static_cast<unsigned>(photoHour_), static_cast<unsigned>(photoMinute_), static_cast<unsigned>(photoSecond_),
+             static_cast<int>(photoYear_), static_cast<unsigned>(photoMonth_), static_cast<unsigned>(photoDay_),
+             language_ == 1 ? kWdEn[wd] : kWdZh[wd]);
+    LunarDate ld{};
+    if(solarToLunar(static_cast<int>(photoYear_), static_cast<int>(photoMonth_), static_cast<int>(photoDay_), ld)) {
+      if(language_ == 1) formatLunarEn(ld, l2, sizeof(l2)); else formatLunarZh(ld, l2, sizeof(l2));
+    } else {
+      snprintf(l2, sizeof(l2), "%s", L("农历 --", "Lunar --"));
+    }
+  } else {
+    snprintf(l1, sizeof(l1), "%s", L("--:--:--  ---- -- --  RTC --", "--:--:--  ---- -- --  RTC --"));
+    snprintf(l2, sizeof(l2), "%s", L("农历 --", "Lunar --"));
+  }
+  setTextIfChanged(photoInfoLine1_, lastPhotoInfoLine1_, sizeof(lastPhotoInfoLine1_), l1);
+  setTextIfChanged(photoInfoLine2_, lastPhotoInfoLine2_, sizeof(lastPhotoInfoLine2_), l2);
+  setTextIfChanged(photoInfoSideTitle_, lastPhotoInfoSideTitle_, sizeof(lastPhotoInfoSideTitle_), language_ == 1 ? "TEMP\nHUMIDITY" : "温\n湿\n度\n数\n据");
+  if(photoEnvValid_) {
+    if(language_ == 1) {
+      snprintf(t, sizeof(t), "%.1f C", static_cast<double>(photoTempC_));
+      snprintf(h, sizeof(h), "%.0f%%", static_cast<double>(photoHumidity_));
+    } else {
+      snprintf(t, sizeof(t), "%.1f℃", static_cast<double>(photoTempC_));
+      snprintf(h, sizeof(h), "%.0f%%", static_cast<double>(photoHumidity_));
+    }
+  } else {
+    snprintf(t, sizeof(t), "--");
+    snprintf(h, sizeof(h), "--");
+  }
+  setTextIfChanged(photoInfoTemp_, lastPhotoInfoTemp_, sizeof(lastPhotoInfoTemp_), t);
+  setTextIfChanged(photoInfoHum_, lastPhotoInfoHum_, sizeof(lastPhotoInfoHum_), h);
+}
+
+void Ui::renderRawPhotoImage() {
+  if(!photoFrame_) { photoImageMode_ = false; return; }
+  photoImageMode_ = true;
   uint8_t* pix = drawBuf_ + 8;
-  memcpy(pix, i1, cfg::kFrameBytes);
-  if(paused) {
-    // Small pause badge in the top-right corner. 1-bit only: black frame, white field, two bars.
+  memcpy(pix, photoFrame_, cfg::kFrameBytes);
+  if(photoPaused_) {
+    // Original full-screen pause badge: unchanged pixel geometry and appearance.
     auto fill = [&](int x, int y, int w, int h, bool white) {
       for(int yy = y; yy < y + h; ++yy) for(int xx = x; xx < x + w; ++xx) {
         if(xx < 0 || yy < 0 || xx >= cfg::kScreenW || yy >= cfg::kScreenH) continue;
@@ -721,6 +884,87 @@ void Ui::showPhotoImage(const uint8_t* i1, bool paused) {
   const uint32_t n = lv_obj_get_child_count(lv_screen_active());
   for(uint32_t i = 0; i < n; ++i) lv_obj_add_flag(lv_obj_get_child(lv_screen_active(), i), LV_OBJ_FLAG_HIDDEN);
   if(panel_) panel_->show(drawBuf_ + 8);
+}
+
+void Ui::renderRawPhotoStatus() {
+  photoImageMode_ = false;
+  const char* title = ""; const char* body = "";
+  photoStatusText(photoLastStatus_, photoStatusDetail_, title, body);
+  if(photoHeadline_) lv_label_set_text(photoHeadline_, title);
+  if(photoDetail_) lv_label_set_text(photoDetail_, body);
+  if(photoRoot_) {
+    const uint32_t n = lv_obj_get_child_count(lv_screen_active());
+    for(uint32_t i = 0; i < n; ++i) {
+      lv_obj_t* child = lv_obj_get_child(lv_screen_active(), i);
+      if(child == photoRoot_) lv_obj_clear_flag(child, LV_OBJ_FLAG_HIDDEN); else lv_obj_add_flag(child, LV_OBJ_FLAG_HIDDEN);
+    }
+    lv_obj_invalidate(photoRoot_);
+  }
+}
+
+void Ui::renderInfoPhotoImage() {
+  photoImageMode_ = false;
+  showPhotoInfoRootOnly();
+  if(!photoInfoRoot_) return;
+  updatePhotoInfo();
+  if(photoInfoErrTitle_) lv_obj_add_flag(photoInfoErrTitle_, LV_OBJ_FLAG_HIDDEN);
+  if(photoInfoErrDetail_) lv_obj_add_flag(photoInfoErrDetail_, LV_OBJ_FLAG_HIDDEN);
+  if(photoInfoPause_) { if(photoPaused_) lv_obj_clear_flag(photoInfoPause_, LV_OBJ_FLAG_HIDDEN); else lv_obj_add_flag(photoInfoPause_, LV_OBJ_FLAG_HIDDEN); }
+  if(!photoInfoCanvas_ || !photoInfoCanvasBuf_ || !photoFrame_) {
+    if(photoInfoCanvas_) lv_obj_add_flag(photoInfoCanvas_, LV_OBJ_FLAG_HIDDEN);
+    if(photoInfoPause_) lv_obj_add_flag(photoInfoPause_, LV_OBJ_FLAG_HIDDEN);
+    if(photoInfoErrTitle_) { lv_label_set_text(photoInfoErrTitle_, L("显示缓冲区不足", "DISPLAY BUFFER UNAVAILABLE")); lv_obj_clear_flag(photoInfoErrTitle_, LV_OBJ_FLAG_HIDDEN); }
+    if(photoInfoErrDetail_) { lv_label_set_text(photoInfoErrDetail_, L("无法缩放当前图片", "Unable to scale this photo")); lv_obj_clear_flag(photoInfoErrDetail_, LV_OBJ_FLAG_HIDDEN); }
+    lv_obj_invalidate(photoInfoRoot_);
+    return;
+  }
+  // Uniform 0.82x scale (400*0.82 = 328, 300*0.82 = 246), no crop. On real dithered
+  // 1-bit sources, box-average thresholding lost mid-tones and broke small glyph strokes;
+  // error diffusion/ordered dither added speckle. Center-sampled nearest keeps the source's
+  // dither texture and edge crispness. We sample only and leave frame_ untouched.
+  uint8_t* dstBase = static_cast<uint8_t*>(lv_draw_buf_goto_xy(lv_canvas_get_draw_buf(photoInfoCanvas_), 0, 0));
+  constexpr int kOutW = 328, kOutH = 246;
+  for(int y = 0; y < kOutH; ++y) {
+    uint8_t* drow = dstBase + static_cast<uint32_t>(y) * photoInfoCanvasStride_;
+    memset(drow, 0, (kOutW + 7) / 8);
+    const int sy = (50 * y + 25) / 41; // center of dest pixel mapped to source row, 0..299
+    const uint8_t* srow = photoFrame_ + sy * 50; // source stride is 400/8 bytes
+    for(int x = 0; x < kOutW; ++x) {
+      const int sx = (50 * x + 25) / 41; // 0..399
+      if(srow[sx >> 3] & static_cast<uint8_t>(0x80u >> (sx & 7))) drow[x >> 3] |= static_cast<uint8_t>(0x80u >> (x & 7));
+    }
+  }
+  lv_obj_clear_flag(photoInfoCanvas_, LV_OBJ_FLAG_HIDDEN);
+  // Re-seating the canvas through the public API drops any cached decoded image
+  // (palette bytes and pixels live in our PSRAM buffer, which is not cleared here).
+  lv_canvas_set_buffer(photoInfoCanvas_, photoInfoCanvasBuf_, 328, 246, LV_COLOR_FORMAT_I1);
+  lv_obj_invalidate(photoInfoCanvas_);
+  lv_obj_invalidate(photoInfoRoot_);
+}
+
+void Ui::renderInfoPhotoStatus() {
+  photoImageMode_ = false;
+  showPhotoInfoRootOnly();
+  if(!photoInfoRoot_) return;
+  updatePhotoInfo();
+  const char* title = ""; const char* body = "";
+  photoStatusText(photoLastStatus_, photoStatusDetail_, title, body);
+  if(photoInfoCanvas_) lv_obj_add_flag(photoInfoCanvas_, LV_OBJ_FLAG_HIDDEN);
+  if(photoInfoPause_) lv_obj_add_flag(photoInfoPause_, LV_OBJ_FLAG_HIDDEN);
+  if(photoInfoErrTitle_) { lv_label_set_text(photoInfoErrTitle_, title); lv_obj_clear_flag(photoInfoErrTitle_, LV_OBJ_FLAG_HIDDEN); }
+  if(photoInfoErrDetail_) { lv_label_set_text(photoInfoErrDetail_, body); lv_obj_clear_flag(photoInfoErrDetail_, LV_OBJ_FLAG_HIDDEN); }
+  lv_obj_invalidate(photoInfoRoot_);
+}
+
+void Ui::applyPhotoContent() {
+  if(page_ != Page::Photo) { photoImageMode_ = false; return; }
+  if(photoContent_ == PhotoContent::Image) {
+    if(photoUiMode_ == 0) renderRawPhotoImage(); else renderInfoPhotoImage();
+  } else if(photoContent_ == PhotoContent::Status) {
+    if(photoUiMode_ == 0) renderRawPhotoStatus(); else renderInfoPhotoStatus();
+  } else {
+    photoImageMode_ = false;
+  }
 }
 
 void Ui::buildSettingsUi() {
@@ -737,12 +981,12 @@ void Ui::buildSettingsUi() {
   settingsTag_ = makeLabel(settingsRoot_, "", smallFont(), 0, 11);
   lv_obj_align(settingsTag_, LV_ALIGN_TOP_RIGHT, -16, 11);
   makeRule(settingsRoot_, 14, 32, 372, 2);
-  for(int i = 0; i < 6; ++i) {
+  for(int i = 0; i < 7; ++i) {
     lv_obj_t* row = lv_obj_create(settingsRoot_);
     lv_obj_remove_style_all(row);
     lv_obj_clear_flag(row, LV_OBJ_FLAG_SCROLLABLE);
-    lv_obj_set_pos(row, 14, 40 + i * 31);
-    lv_obj_set_size(row, 372, 30);
+    lv_obj_set_pos(row, 14, 39 + i * 28);
+    lv_obj_set_size(row, 372, 26);
     lv_obj_set_style_bg_color(row, lv_color_white(), 0);
     lv_obj_set_style_bg_opa(row, LV_OPA_COVER, 0);
     lv_obj_set_style_border_color(row, lv_color_black(), 0);
@@ -751,11 +995,11 @@ void Ui::buildSettingsUi() {
     lv_obj_set_style_radius(row, 4, 0);
     lv_obj_set_style_pad_all(row, 0, 0);
     settingsRow_[i] = row;
-    settingsLabel_[i] = makeLabel(row, "", bodyFont(), 12, 5);
-    settingsValue_[i] = makeLabel(row, "", bodyFont(), 0, 5);
-    lv_obj_align(settingsValue_[i], LV_ALIGN_TOP_RIGHT, -12, 5);
+    settingsLabel_[i] = makeLabel(row, "", bodyFont(), 12, 4);
+    settingsValue_[i] = makeLabel(row, "", bodyFont(), 0, 4);
+    lv_obj_align(settingsValue_[i], LV_ALIGN_TOP_RIGHT, -12, 4);
   }
-  settingsHelp_ = makeLabel(settingsRoot_, "", smallFont(), 16, 230);
+  settingsHelp_ = makeLabel(settingsRoot_, "", smallFont(), 16, 236);
   makeRule(settingsRoot_, 14, 266, 372, 1);
   settingsHintLeft_ = makeLabel(settingsRoot_, "", smallFont(), 16, 275);
   settingsHintRight_ = makeLabel(settingsRoot_, "", smallFont(), 0, 275);
@@ -795,13 +1039,13 @@ void Ui::showSettings() {
 }
 
 void Ui::updateSettings(const AppModel& m) {
-  const char* labelsZh[6] = {"界面动画", "语言", "时区", "轮询间隔", "清除凭据", "单色相框"};
-  const char* labelsEn[6] = {"Animations", "Language", "Time zone", "Poll interval", "Clear credentials", "Photo frame"};
-  const char* helpsZh[6] = {"短按 BOOT：开启 / 关闭", "短按 BOOT：中文 / English", "短按 BOOT +30 分 · 长按 BOOT -30 分", "短按 BOOT：5 / 10 / 15 / 30 / 60 分钟", "短按 BOOT 进入确认（清除凭据与余额缓存）", "短按 BOOT：进入单色相框主界面"};
-  const char* helpsEn[6] = {"BOOT: toggle on / off", "BOOT: Chinese / English", "BOOT +30 min / hold BOOT -30 min", "BOOT: 5 / 10 / 15 / 30 / 60 min", "BOOT: ask before clearing credentials", "BOOT: open the monochrome photo frame"};
+  const char* labelsZh[7] = {"界面动画", "语言", "时区", "轮询间隔", "清除凭据", "单色相框", "相册 UI"};
+  const char* labelsEn[7] = {"Animations", "Language", "Time zone", "Poll interval", "Clear credentials", "Photo frame", "Photo UI"};
+  const char* helpsZh[7] = {"短按 BOOT：开启 / 关闭", "短按 BOOT：中文 / English", "短按 BOOT +30 分 · 长按 BOOT -30 分", "短按 BOOT：5 / 10 / 15 / 30 / 60 分钟", "短按 BOOT 进入确认（清除凭据与余额缓存）", "短按 BOOT：进入单色相框主界面", "短按 BOOT：切换全屏相册 / 信息栏相册"};
+  const char* helpsEn[7] = {"BOOT: toggle on / off", "BOOT: Chinese / English", "BOOT +30 min / hold BOOT -30 min", "BOOT: 5 / 10 / 15 / 30 / 60 min", "BOOT: ask before clearing credentials", "BOOT: open the monochrome photo frame", "BOOT: Full-screen / Info-bar album"};
   setTextIfChanged(settingsTitle_, lastSettingsTitle_, sizeof(lastSettingsTitle_), L("设置", "SETTINGS"));
   setTextIfChanged(settingsTag_, lastSettingsTag_, sizeof(lastSettingsTag_), L("偏好设置", "PREFERENCES"));
-  for(int i = 0; i < 6; ++i) {
+  for(int i = 0; i < 7; ++i) {
     const char* label = m.language == 1 ? labelsEn[i] : labelsZh[i];
     setTextIfChanged(settingsLabel_[i], lastSettingsLabel_[i], sizeof(lastSettingsLabel_[i]), label);
     char value[32] = "";
@@ -812,6 +1056,7 @@ void Ui::updateSettings(const AppModel& m) {
       case 3: snprintf(value, sizeof(value), "%u %s", static_cast<unsigned>((m.pollSeconds + 59) / 60), L("分钟", "min")); break;
       case 4: snprintf(value, sizeof(value), "%s", L("按 BOOT", "Press BOOT")); break;
       case 5: snprintf(value, sizeof(value), "%s", L("进入", "Open")); break;
+      case 6: snprintf(value, sizeof(value), "%s", m.photoUiMode ? L("信息栏相册", "Info-bar") : L("全屏相册", "Full-screen")); break;
     }
     setTextIfChanged(settingsValue_[i], lastSettingsValue_[i], sizeof(lastSettingsValue_[i]), value);
     if(settingsRow_[i]) lv_obj_set_style_border_width(settingsRow_[i], i == settingsSel_ ? 3 : 1, 0);
@@ -1196,12 +1441,30 @@ void Ui::updateBalanceCard(int index, const BalanceModel& b, uint8_t provider, c
 
 void Ui::update(const AppModel& m) {
   const bool languageChanged = language_ != m.language;
+  const uint8_t newPhotoUiMode = m.photoUiMode ? 1 : 0;
+  const bool photoUiChanged = photoUiMode_ != newPhotoUiMode;
   language_ = m.language; animationsEnabled_ = m.animationsEnabled; tzOffsetMinutes_ = m.tzOffsetMinutes; pollSeconds_ = m.pollSeconds; otaStage_ = m.otaStage;
+  photoUiMode_ = newPhotoUiMode;
+  photoClockValid_ = m.timeValid; photoYear_ = static_cast<int16_t>(m.year); photoMonth_ = static_cast<uint8_t>(m.month);
+  photoDay_ = static_cast<uint8_t>(m.day); photoWeekday_ = static_cast<int8_t>(m.weekday);
+  photoHour_ = static_cast<uint8_t>(m.hour); photoMinute_ = static_cast<uint8_t>(m.minute); photoSecond_ = static_cast<uint8_t>(m.second);
+  photoEnvValid_ = m.envValid; photoTempC_ = m.tempC; photoHumidity_ = m.humidity;
   if(!animationsEnabled_ && (entrancePending_ || entranceRunning_)) finishEntrance();
+  if(page_ == Page::Photo) {
+    // Info-bar mode needs LVGL ticking (photoImageMode_ remains false there). A config/language
+    // change while the photo page is open reuses the last frame/status without reloading from SD.
+    if(photoUiChanged) applyPhotoContent();
+    if(photoUiMode_ == 1) {
+      updatePhotoInfo();
+      if(languageChanged && photoContent_ == PhotoContent::Status) renderInfoPhotoStatus();
+    } else if(languageChanged && photoContent_ == PhotoContent::Status) {
+      renderRawPhotoStatus();
+    }
+    return;
+  }
   if(page_ == Page::Detail) { updateDetail(m); return; }
   if(page_ == Page::Environment) { updateEnvironment(m); return; }
   if(page_ == Page::Settings) { updateSettings(m); return; }
-  if(page_ == Page::Photo) return;
   if(languageChanged) updateFocusStyle();
   if(m.otaStage != OtaStage::Idle) {
     char msg[48];
@@ -1307,7 +1570,7 @@ bool Ui::handleKey(KeyEvent ev) {
       return false;
     }
     if(ev == KeyEvent::KeyLong) { showDashboard(); Serial.println("[ui] settings -> dashboard"); return true; }
-    if(ev == KeyEvent::KeyShort) { settingsSel_ = (settingsSel_ + 1) % 6; settingsNotice_[0] = '\0'; Serial.printf("[ui] settings select=%d\n", settingsSel_); return true; }
+    if(ev == KeyEvent::KeyShort) { settingsSel_ = (settingsSel_ + 1) % 7; settingsNotice_[0] = '\0'; Serial.printf("[ui] settings select=%d\n", settingsSel_); return true; }
     if(ev == KeyEvent::BootShort) {
       settingsNotice_[0] = '\0';
       if(settingsSel_ == 4) {
@@ -1317,6 +1580,7 @@ bool Ui::handleKey(KeyEvent ev) {
         return true;
       }
       if(settingsSel_ == 5) { showPhotoPage(); Serial.println("[ui] settings -> photo frame"); return true; }
+      if(settingsSel_ == 6) { settingsAction_ = SettingsAction::TogglePhotoUi; Serial.println("[ui] settings action=photo-ui"); return true; }
       switch(settingsSel_) {
         case 0: settingsAction_ = SettingsAction::ToggleAnimations; break;
         case 1: settingsAction_ = SettingsAction::ToggleLanguage; break;

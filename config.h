@@ -6,7 +6,7 @@
 // Pin numbers come from the board schematic and the hardware-tested examples.
 namespace cfg {
 
-constexpr const char* kFirmwareVersion = "0.9.1";
+constexpr const char* kFirmwareVersion = "0.10.0";
 constexpr size_t kOtaUrlMax = 384;
 
 constexpr int kScreenW = 400;

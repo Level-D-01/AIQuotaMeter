@@ -432,17 +432,34 @@ void SerialConsole::handleProtocol(char* json) {
     cJSON_AddStringToObject(resp, "framesDir", PhotoService::kFramesDir);
     cJSON_AddNumberToObject(resp, "width", PhotoService::kFrameWidth);
     cJSON_AddNumberToObject(resp, "height", PhotoService::kFrameHeight);
+    cJSON_AddNumberToObject(resp, "uiMode", store_ ? store_->loadPhotoUiMode() : 0);
     finish(true, nullptr); return;
   }
   if(strcmp(op, "photo.config") == 0) {
     const cJSON* iv = cJSON_GetObjectItemCaseSensitive(req, "interval");
-    if(!cJSON_IsNumber(iv) || iv->valuedouble < 0 || iv->valuedouble > 86400 || iv->valuedouble != static_cast<double>(static_cast<int>(iv->valuedouble))) { finish(false, "bad_interval"); return; }
-    const uint32_t seconds = static_cast<uint32_t>(iv->valuedouble);
-    if(!store_->saveFrameInterval(seconds)) { finish(false, "save_failed"); return; }
-    if(photo_) photo_->setInterval(seconds);
+    const cJSON* um = cJSON_GetObjectItemCaseSensitive(req, "uiMode");
+    const bool hasInterval = iv != nullptr;
+    const bool hasMode = um != nullptr;
+    if(!hasInterval && !hasMode) { finish(false, "bad_interval"); return; } // unchanged legacy missing-interval error
+    uint32_t seconds = 0;
+    if(hasInterval) {
+      if(!cJSON_IsNumber(iv) || iv->valuedouble < 0 || iv->valuedouble > 86400 || iv->valuedouble != static_cast<double>(static_cast<int>(iv->valuedouble))) { finish(false, "bad_interval"); return; }
+      seconds = static_cast<uint32_t>(iv->valuedouble);
+    }
+    uint8_t uiMode = 0;
+    if(hasMode) {
+      if(!cJSON_IsNumber(um) || (um->valuedouble != 0.0 && um->valuedouble != 1.0)) { finish(false, "bad_ui_mode"); return; }
+      uiMode = static_cast<uint8_t>(um->valuedouble);
+    }
+    // Validate both fields before writing either preference.
+    if(hasInterval && !store_->saveFrameInterval(seconds)) { finish(false, "save_failed"); return; }
+    if(hasMode && !store_->savePhotoUiMode(uiMode)) { finish(false, "save_failed"); return; }
+    if(hasInterval && photo_) photo_->setInterval(seconds);
     if(log_) log_->logAdmin("photo_config", true);
     notifyConfigChanged();
-    cJSON_AddNumberToObject(resp, "interval", static_cast<double>(seconds));
+    const uint32_t currentInterval = photo_ ? photo_->interval() : (hasInterval ? seconds : 0);
+    cJSON_AddNumberToObject(resp, "interval", static_cast<double>(hasInterval ? seconds : currentInterval));
+    cJSON_AddNumberToObject(resp, "uiMode", static_cast<double>(hasMode ? uiMode : store_->loadPhotoUiMode()));
     finish(true, nullptr); return;
   }
   finish(false, "unknown_op");

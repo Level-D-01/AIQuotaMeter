@@ -9,7 +9,7 @@ class St7305;
 class SegRun;
 class SegView;
 
-enum class SettingsAction : uint8_t { None, ToggleAnimations, ToggleLanguage, TimezonePlus, TimezoneMinus, PollNext };
+enum class SettingsAction : uint8_t { None, ToggleAnimations, ToggleLanguage, TimezonePlus, TimezoneMinus, PollNext, TogglePhotoUi };
 enum class PhotoStatus : uint8_t { Loading, Empty, NoCard, Invalid, Error };
 
 class Ui {
@@ -48,6 +48,7 @@ class Ui {
  private:
   static void flushCb(lv_display_t* disp, const lv_area_t* area, uint8_t* px_map);
   enum class Page : uint8_t { Dashboard, Detail, Environment, Settings, Photo };
+  enum class PhotoContent : uint8_t { None, Image, Status };
   void buildUi();
   void buildDetailUi();
   void buildEnvironmentUi();
@@ -59,6 +60,15 @@ class Ui {
   void setDetailNotice(const char* text, uint32_t durationMs);
   void buildSettingsUi();
   void buildPhotoUi();
+  void buildPhotoInfoUi();
+  void applyPhotoContent();
+  void renderRawPhotoImage();
+  void renderRawPhotoStatus();
+  void renderInfoPhotoImage();
+  void renderInfoPhotoStatus();
+  void showPhotoInfoRootOnly();
+  void updatePhotoInfo();
+  void photoStatusText(PhotoStatus status, const char* detail, const char*& title, const char*& body) const;
   void showSettings();
   void updateSettings(const AppModel& m);
   void finishEntrance();
@@ -218,9 +228,9 @@ class Ui {
   lv_obj_t* settingsRoot_ = nullptr;
   lv_obj_t* settingsTitle_ = nullptr;
   lv_obj_t* settingsTag_ = nullptr;
-  lv_obj_t* settingsRow_[6]{};
-  lv_obj_t* settingsLabel_[6]{};
-  lv_obj_t* settingsValue_[6]{};
+  lv_obj_t* settingsRow_[7]{};
+  lv_obj_t* settingsLabel_[7]{};
+  lv_obj_t* settingsValue_[7]{};
   lv_obj_t* settingsHelp_ = nullptr;
   lv_obj_t* settingsHintLeft_ = nullptr;
   lv_obj_t* settingsHintRight_ = nullptr;
@@ -231,8 +241,8 @@ class Ui {
   lv_obj_t* settingsConfirmHint_ = nullptr;
   char lastSettingsTitle_[24]{};
   char lastSettingsTag_[24]{};
-  char lastSettingsLabel_[6][28]{};
-  char lastSettingsValue_[6][32]{};
+  char lastSettingsLabel_[7][28]{};
+  char lastSettingsValue_[7][32]{};
   char lastSettingsHelp_[100]{};
   char lastSettingsHintLeft_[48]{};
   char lastSettingsHintRight_[40]{};
@@ -241,14 +251,48 @@ class Ui {
   char lastSettingsConfirmLine2_[80]{};
   char lastSettingsConfirmHint_[64]{};
 
-  // New first-level Photo Frame page. Raw image mode bypasses LVGL until returning.
+  // First-level Photo Frame page. Mode 0 renders the original raw 1-bit full-screen
+  // image directly to the panel (LVGL flushing paused). Mode 1 renders a composed
+  // LVGL page with a top clock/lunar bar, left temperature/humidity column and a
+  // 328x246 canvas containing the whole 400x300 source at 0.82x center-sampled
+  // nearest-neighbour (chosen over box-average/error-diffusion for crisp 1-bit text).
   lv_obj_t* photoRoot_ = nullptr;
   lv_obj_t* photoTitle_ = nullptr;
   lv_obj_t* photoTag_ = nullptr;
   lv_obj_t* photoHeadline_ = nullptr;
   lv_obj_t* photoDetail_ = nullptr;
   lv_obj_t* photoHint_ = nullptr;
+  lv_obj_t* photoInfoRoot_ = nullptr;
+  lv_obj_t* photoInfoLine1_ = nullptr;
+  lv_obj_t* photoInfoLine2_ = nullptr;
+  lv_obj_t* photoInfoSideTitle_ = nullptr;
+  lv_obj_t* photoInfoTemp_ = nullptr;
+  lv_obj_t* photoInfoHum_ = nullptr;
+  lv_obj_t* photoInfoCanvas_ = nullptr;
+  lv_obj_t* photoInfoPause_ = nullptr;
+  lv_obj_t* photoInfoErrTitle_ = nullptr;
+  lv_obj_t* photoInfoErrDetail_ = nullptr;
+  uint8_t* photoInfoCanvasAlloc_ = nullptr;
+  uint8_t* photoInfoCanvasBuf_ = nullptr;
+  uint32_t photoInfoCanvasStride_ = 0;
   bool photoImageMode_ = false;
+  uint8_t photoUiMode_ = 0;
+  PhotoContent photoContent_ = PhotoContent::None;
+  PhotoStatus photoLastStatus_ = PhotoStatus::Loading;
+  char photoStatusDetail_[128]{};
+  const uint8_t* photoFrame_ = nullptr;
+  bool photoPaused_ = false;
+  bool photoClockValid_ = false;
+  int16_t photoYear_ = 0;
+  uint8_t photoMonth_ = 0, photoDay_ = 0, photoHour_ = 0, photoMinute_ = 0, photoSecond_ = 0;
+  int8_t photoWeekday_ = 0;
+  bool photoEnvValid_ = false;
+  float photoTempC_ = 0.0f, photoHumidity_ = 0.0f;
+  char lastPhotoInfoLine1_[64]{};
+  char lastPhotoInfoLine2_[48]{};
+  char lastPhotoInfoSideTitle_[24]{};
+  char lastPhotoInfoTemp_[24]{};
+  char lastPhotoInfoHum_[16]{};
   bool enterPhotoRequest_ = false;
   bool photoPrevRequest_ = false;
   bool photoNextRequest_ = false;

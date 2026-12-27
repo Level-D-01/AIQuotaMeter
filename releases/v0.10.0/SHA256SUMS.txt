@@ -1,0 +1,4 @@
+a911d0fd0c7aab741c6a630ae3e34d46fc161cc9905943900bdb2f3a84138e44  AIQuotaMeter-v0.10.0-esp32s3.bin
+19ccdb84ad9ba581be2259572ae7b3a9bc98a51138f2793838efce26691f35a8  AIQuotaMeter-v0.10.0-esp32s3-factory.bin
+ab30327b04d230d10e71639036b40ef601a948a43edeeb8dda7f12f47fc6483d  AIQuotaKeyManager-v0.10.0.exe
+cfaeba69b117bad857cf4713ee0f67493397c0153308bfc9c852fcdeb8de593e  AIQuotaKeyManager-v0.10.0-source.zip

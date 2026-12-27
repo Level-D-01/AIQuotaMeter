@@ -32,6 +32,7 @@ struct AppConfig {
   char slotKey[2][kApiKeyMax]{};
   uint32_t pollSeconds = 900;
   uint32_t frameIntervalSeconds = 60; // 0 = manual-only slideshow
+  uint8_t photoUiMode = 0; // 0 = original full-screen raw album, 1 = info-bar LVGL album
   int16_t tzOffsetMinutes = 480; // fixed UTC offset; default Asia/Shanghai (UTC+8)
   bool animationsEnabled = true;
   uint8_t language = 0; // 0=简体中文, 1=English
@@ -51,7 +52,10 @@ class ConfigStore {
   bool clearWifi();
   bool savePollSeconds(uint32_t seconds);
   bool saveFrameInterval(uint32_t seconds);
-  // Persists the five-setting page state except credentials (which have their own setters).
+  bool savePhotoUiMode(uint8_t mode);
+  uint8_t loadPhotoUiMode();
+  // Persists general display/network preferences (animations, language, timezone, poll).
+  // Credentials and photoUiMode have their own setters; clearing credentials keeps all of them.
   bool savePreferences(bool animations, uint8_t language, int16_t tzOffsetMinutes, uint32_t pollSeconds);
   // Wipes Wi-Fi, every API account/profile, slot bindings and balances; display prefs remain.
   bool clearCredentials();
