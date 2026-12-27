@@ -35,7 +35,7 @@ class Ui {
   void showPhotoPage();
   void leavePhoto();
   void showPhotoStatus(PhotoStatus status, const char* detail = nullptr);
-  void showPhotoImage(const uint8_t* i1, bool paused);
+  void showPhotoImage(const uint8_t* i1, bool paused, uint16_t albumIndex = 0, uint16_t albumTotal = 0);
   bool takeEnterPhotoRequest() { const bool v = enterPhotoRequest_; enterPhotoRequest_ = false; return v; }
   bool takePhotoPrevRequest() { const bool v = photoPrevRequest_; photoPrevRequest_ = false; return v; }
   bool takePhotoNextRequest() { const bool v = photoNextRequest_; photoNextRequest_ = false; return v; }
@@ -263,11 +263,11 @@ class Ui {
   lv_obj_t* photoDetail_ = nullptr;
   lv_obj_t* photoHint_ = nullptr;
   lv_obj_t* photoInfoRoot_ = nullptr;
-  lv_obj_t* photoInfoLine1_ = nullptr;
-  lv_obj_t* photoInfoLine2_ = nullptr;
-  lv_obj_t* photoInfoSideTitle_ = nullptr;
-  lv_obj_t* photoInfoTemp_ = nullptr;
-  lv_obj_t* photoInfoHum_ = nullptr;
+  lv_obj_t* photoInfoClock_ = nullptr;
+  lv_obj_t* photoInfoDate_ = nullptr;
+  lv_obj_t* photoInfoLunar_ = nullptr;
+  lv_obj_t* photoInfoIcons_[5]{};
+  lv_obj_t* photoInfoValues_[5]{};
   lv_obj_t* photoInfoCanvas_ = nullptr;
   lv_obj_t* photoInfoPause_ = nullptr;
   lv_obj_t* photoInfoErrTitle_ = nullptr;
@@ -275,6 +275,9 @@ class Ui {
   uint8_t* photoInfoCanvasAlloc_ = nullptr;
   uint8_t* photoInfoCanvasBuf_ = nullptr;
   uint32_t photoInfoCanvasStride_ = 0;
+  uint8_t* photoInfoIconAlloc_ = nullptr;
+  uint8_t* photoInfoIconBufs_[5]{};
+  int16_t photoInfoIconKey_[5]{-1, -1, -1, -1, -1};
   bool photoImageMode_ = false;
   uint8_t photoUiMode_ = 0;
   PhotoContent photoContent_ = PhotoContent::None;
@@ -288,11 +291,15 @@ class Ui {
   int8_t photoWeekday_ = 0;
   bool photoEnvValid_ = false;
   float photoTempC_ = 0.0f, photoHumidity_ = 0.0f;
-  char lastPhotoInfoLine1_[64]{};
-  char lastPhotoInfoLine2_[48]{};
-  char lastPhotoInfoSideTitle_[24]{};
-  char lastPhotoInfoTemp_[24]{};
-  char lastPhotoInfoHum_[16]{};
+  bool photoBatteryValid_ = false;
+  int photoBatteryPercent_ = -1;
+  bool photoWifiConfigured_ = false;
+  int16_t photoWifiLastRssi_ = 0;
+  uint16_t photoAlbumIndex_ = 0, photoAlbumTotal_ = 0;
+  char lastPhotoInfoClock_[16]{};
+  char lastPhotoInfoDate_[40]{};
+  char lastPhotoInfoLunar_[48]{};
+  char lastPhotoInfoValues_[5][24]{};
   bool enterPhotoRequest_ = false;
   bool photoPrevRequest_ = false;
   bool photoNextRequest_ = false;

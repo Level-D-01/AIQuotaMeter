@@ -437,7 +437,9 @@ static void applyNetEvent(const NetEvent& ev) {
     // Ignore a stale connected event from an in-flight netTask window after clear credentials.
     if(!g_model.wifiConfigured && ev.wifiConnected) return;
     g_model.wifiConfigured = ev.wifiConfigured; g_model.wifiConnected = ev.wifiConnected;
-    Serial.printf("[net-event] wifi configured=%d connected=%d\n", static_cast<int>(ev.wifiConfigured), static_cast<int>(ev.wifiConnected));
+    if(!ev.wifiConfigured) g_model.wifiRssiLast = 0;
+    else if(ev.wifiConnected && ev.wifiRssi < 0) g_model.wifiRssiLast = ev.wifiRssi;
+    Serial.printf("[net-event] wifi configured=%d connected=%d rssi=%d\n", static_cast<int>(ev.wifiConfigured), static_cast<int>(ev.wifiConnected), static_cast<int>(ev.wifiRssi));
     g_log.logWifi(ev.wifiConfigured, ev.wifiConnected);
     return;
   }

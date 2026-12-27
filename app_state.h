@@ -80,6 +80,7 @@ struct AppModel {
   float batteryVolts = 0.0f;
   bool wifiConfigured = false;
   bool wifiConnected = false;
+  int16_t wifiRssiLast = 0; // last connected RSSI in dBm (negative; 0 = unavailable)
   bool animationsEnabled = true;
   uint8_t language = 0; // 0=简体中文, 1=English
   int16_t tzOffsetMinutes = 480; // fixed UTC offset, default UTC+8

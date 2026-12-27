@@ -156,6 +156,29 @@ bool PhotoService::validateBmpLocked(const char* path, uint8_t* destination) {
   fclose(f); return ok;
 }
 
+void PhotoService::updateAlbumPosition() {
+  albumIndex_ = 0; albumTotal_ = 0;
+  if(!log_ || !current_[0] || !log_->sdLock()) return;
+  uint32_t index = 0, total = 0;
+  DIR* d = opendir(kFramesDir);
+  if(d) {
+    struct dirent* e;
+    while((e = readdir(d)) != nullptr) {
+      const char* n = e->d_name;
+      if(n[0] == '.' && (n[1] == '\0' || (n[1] == '.' && n[2] == '\0'))) continue;
+      if(strncmp(n, kTmpPrefix, strlen(kTmpPrefix)) == 0) continue;
+      if(!hasBmpExt(n) || strlen(n) >= 128) continue;
+      ++total;
+      if(strcmp(n, current_) <= 0) ++index;
+    }
+    closedir(d);
+  }
+  log_->sdUnlock();
+  if(index > total) index = total;
+  albumIndex_ = static_cast<uint16_t>(index > 0xffffu ? 0xffffu : index);
+  albumTotal_ = static_cast<uint16_t>(total > 0xffffu ? 0xffffu : total);
+}
+
 PhotoService::LoadResult PhotoService::loadFrame(const char* name) {
   if(!name || !name[0] || strchr(name, '/') || strlen(name) >= 128) return LoadResult::Invalid;
   char path[256]; snprintf(path, sizeof(path), "%s/%s", kFramesDir, name);
@@ -171,7 +194,7 @@ void PhotoService::enter(uint32_t nowMs) {
   if(!log_->sdMounted()) { ui_->showPhotoStatus(PhotoStatus::NoCard); return; }
   if(current_[0]) {
     const LoadResult lr = loadFrame(current_);
-    if(lr == LoadResult::Ok) { hasImage_ = true; nextDueMs_ = nowMs + intervalSeconds_ * 1000UL; ui_->showPhotoImage(frame_, paused_); return; }
+    if(lr == LoadResult::Ok) { hasImage_ = true; updateAlbumPosition(); nextDueMs_ = nowMs + intervalSeconds_ * 1000UL; ui_->showPhotoImage(frame_, paused_, albumIndex_, albumTotal_); return; }
     if(lr == LoadResult::NoSd) { ui_->showPhotoStatus(PhotoStatus::NoCard); return; }
   }
   advance(nowMs, true, true);
@@ -194,7 +217,7 @@ void PhotoService::advance(uint32_t nowMs, bool forward, bool /*fromEnter*/) {
     const LoadResult lr = loadFrame(cand);
     if(lr == LoadResult::Ok) {
       strncpy(current_, cand, sizeof(current_) - 1); current_[sizeof(current_) - 1] = '\0';
-      hasImage_ = true; nextDueMs_ = nowMs + intervalSeconds_ * 1000UL; ui_->showPhotoImage(frame_, paused_); return;
+      hasImage_ = true; updateAlbumPosition(); nextDueMs_ = nowMs + intervalSeconds_ * 1000UL; ui_->showPhotoImage(frame_, paused_, albumIndex_, albumTotal_); return;
     }
     if(lr == LoadResult::NoSd) { hasImage_ = false; ui_->showPhotoStatus(PhotoStatus::NoCard); return; }
     strncpy(cursor, cand, sizeof(cursor) - 1); cursor[sizeof(cursor) - 1] = '\0';
@@ -208,7 +231,7 @@ void PhotoService::togglePause(uint32_t nowMs) {
   if(!active_ || !hasImage_) return;
   paused_ = !paused_;
   if(!paused_) nextDueMs_ = nowMs + intervalSeconds_ * 1000UL;
-  ui_->showPhotoImage(frame_, paused_);
+  ui_->showPhotoImage(frame_, paused_, albumIndex_, albumTotal_);
 }
 void PhotoService::markAlbumChanged() { if(active_) reloadCurrent_ = true; }
 
@@ -225,7 +248,7 @@ void PhotoService::service(uint32_t nowMs) {
     reloadCurrent_ = false;
     if(current_[0]) {
       const LoadResult lr = loadFrame(current_);
-      if(lr == LoadResult::Ok) { hasImage_ = true; nextDueMs_ = nowMs + intervalSeconds_ * 1000UL; ui_->showPhotoImage(frame_, paused_); return; }
+      if(lr == LoadResult::Ok) { hasImage_ = true; updateAlbumPosition(); nextDueMs_ = nowMs + intervalSeconds_ * 1000UL; ui_->showPhotoImage(frame_, paused_, albumIndex_, albumTotal_); return; }
       if(lr == LoadResult::NoSd) { hasImage_ = false; ui_->showPhotoStatus(PhotoStatus::NoCard); return; }
       current_[0] = '\0';
     }

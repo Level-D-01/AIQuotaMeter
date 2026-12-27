@@ -16,6 +16,7 @@ struct NetEvent {
   NetEventType type = NetEventType::WifiState;
   bool wifiConfigured = false;
   bool wifiConnected = false;
+  int16_t wifiRssi = 0; // dBm from the last connected event (negative; 0 = unavailable)
   int provider = -1; // active card slot 0/1 (not the API provider type after v0.7.0)
   uint8_t kind = kProviderNone; // API provider type of the profile that produced this event
   uint16_t profileId = 0;

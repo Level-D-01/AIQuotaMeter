@@ -28,6 +28,8 @@ class PhotoService {
   bool isActive() const { return active_; }
   bool isPaused() const { return paused_; }
   const char* currentName() const { return current_; }
+  uint16_t albumIndex() const { return albumIndex_; }
+  uint16_t albumTotal() const { return albumTotal_; }
 
   // Handles fs.* JSON operations under the shared HistoryLog SD mutex.
   bool handleFsOperation(const char* op, cJSON* req, cJSON* resp, const char** error);
@@ -56,6 +58,7 @@ class PhotoService {
   };
 
   bool ensureFramesDirLocked();
+  void updateAlbumPosition();
   bool findAdjacent(const char* current, bool forward, char* out, size_t cap, bool& anyBmp, bool& sdOk);
   LoadResult loadFrame(const char* name);
   bool validateBmpLocked(const char* path, uint8_t* destination);
@@ -76,6 +79,8 @@ class PhotoService {
   uint32_t intervalSeconds_ = 60;
   uint32_t nextDueMs_ = 0;
   char current_[128]{};
+  uint16_t albumIndex_ = 0; // 1-based sorted position among *.bmp names
+  uint16_t albumTotal_ = 0;
   UploadSession upload_;
   DownloadSession download_;
 };

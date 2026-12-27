@@ -4,7 +4,7 @@
 
 AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套离线桌面信息终端。它用一块 400×300 的反射式 1-bit 单色屏显示时间、日期、温湿度、电池估算和两家 AI 服务的剩余余额，并把环境采样和事件记录写入 TF 卡。设备本身联网、解析余额；Windows 电脑只在需要时通过 USB 串口进行账号、相框、文件、WiFi 和余额告警规则的配置管理。
 
-当前版本：**v0.10.0**。
+当前版本：**v0.11.0**。
 
 | 实机 Dashboard | Windows 管理上位机 |
 |---|---|
@@ -18,9 +18,9 @@ AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套�
 |---|---|
 | ![Device guard](docs/v0.9.0-device-low-balance.png) | ![Guard host](docs/v0.9.0-guard-trend-qa.png) |
 
-| 信息栏相册（v0.10.0 新增） | 设置页第7项：相册 UI |
+| 信息栏相册（v0.11.0 重设计） | 设置页第7项：相册 UI |
 |---|---|
-| ![Info-bar album](docs/v0.10.0-info-album-zh.png) | ![Settings Photo UI](docs/v0.10.0-settings-photo-ui-zh.png) |
+| ![Info-bar album](docs/v0.11.0-info-album-zh.png) | ![Settings Photo UI](docs/v0.11.0-settings-photo-ui-zh.png) |
 
 > 截图来自实机 I1 帧缓冲回读或 Windows 实际窗口。余额守护趋势截图使用 RAM QA 合成样本验证，不代表实际消费预测。完整版本记录与验证数据见 [CHANGELOG.md](CHANGELOG.md) 和 [docs](docs)。
 
@@ -30,7 +30,7 @@ AIQuotaMeter 是运行在 **Waveshare ESP32-S3-RLCD-4.2** 开发板上的一套�
 - **桌面仪表**：400×300、1-bit 反射式单色显示；七段数字时钟、日期/星期、实时温湿度、电池电压估算；两张大号余额卡。
 - **余额详情**：DeepSeek 与 xixiapi 独立详情页，显示原始金额精度、来源地址、更新时间和缓存/鉴权失败状态。
 - **多账号 Profile**：设备最多保存 16 个 DeepSeek / xixiapi 账号（独立 Key、别名、最近成功缓存）。左右两张余额卡可以绑定任意账号，支持交叉绑定、重命名、换 Key 和删除。
-- **双相册 UI（v0.10.0）**：与 Dashboard 同级的顶层相册同时保留两种显示模式。**全屏相册**（默认，原 400×300 1-bit 直接屏显逐像素保留）与**信息栏相册**（顶部时间/公历日期/星期/真实农历、左侧竖排温湿度、右侧 328×246 相册区）可在设备设置页第7项“相册 UI”切换并持久化；两种模式共享 `/sdcard/ai-dash/frames`、轮播间隔、手动翻页、暂停/继续和返回 Dashboard 的按键逻辑。
+- **双相册 UI（v0.10.0 新增；v0.11.0 信息栏重设计）**：与 Dashboard 同级的顶层相册同时保留两种显示模式。**全屏相册**（默认，原 400×300 1-bit 直接屏显逐像素保留）与**信息栏相册**（顶部大时钟居左居中、日期/星期与真实农历原比例右对齐；左侧五组图标+数值：温度、湿度、电量、WiFi 最近 RSSI、相册当前序号/状态；右侧 328×246 相册区）可在设备设置页第7项“相册 UI”切换并持久化；两种模式共享 `/sdcard/ai-dash/frames`、轮播间隔、手动翻页、暂停/继续和返回 Dashboard 的按键逻辑。
 - **上位机图片编辑**：自动识别格式、尺寸、EXIF 方向和透明通道；支持 ±180° 旋转（1° 步进）、翻转、平移/缩放裁剪、自动色阶、亮度/对比度/阈值、四种黑白抖动算法和实时 1-bit 预览。输出标准 BMP 后分块上传到设备。
 - **SD 卡文件管理**：上位机可浏览、新建目录、上传、下载、重命名、递归删除 `/sdcard` 下任意目录和文件，并显示容量/剩余空间。
 - **WiFi 扫描与快速配网**：由设备扫描附近 2.4GHz 网络，上位机选择 SSID/输入隐藏 SSID、输入密码、保存并连接，并反馈连接成功或失败。
@@ -74,23 +74,23 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 & $cli upload -p COM3 --fqbn $fqbn --input-dir $build   # COM3 仅为示例，请换成实际端口
 ```
 
-两种现成烧录包与官方 ESP Flash Download Tool 步骤见 **[releases/v0.10.0/FLASHING.md](releases/v0.10.0/FLASHING.md)**：
+两种现成烧录包与官方 ESP Flash Download Tool 步骤见 **[releases/v0.11.0/FLASHING.md](releases/v0.11.0/FLASHING.md)**：
 
-- **已有兼容 AIQuotaMeter 固件的同款板**：烧录 [AIQuotaMeter-v0.10.0-esp32s3.bin](releases/v0.10.0/AIQuotaMeter-v0.10.0-esp32s3.bin)（app-only 应用镜像，app0 偏移 `0x10000`，保留 NVS 配置）。
-- **全新空白板/分区不确定**：烧录 [AIQuotaMeter-v0.10.0-esp32s3-factory.bin](releases/v0.10.0/AIQuotaMeter-v0.10.0-esp32s3-factory.bin)（2 MB 整机：bootloader/分区表/otadata/app0，写入 `0x0000`；会清空内部 NVS，外置 TF 图片不受影响）。
+- **已有兼容 AIQuotaMeter 固件的同款板**：烧录 [AIQuotaMeter-v0.10.0-esp32s3.bin](releases/v0.11.0/AIQuotaMeter-v0.11.0-esp32s3.bin)（app-only 应用镜像，app0 偏移 `0x10000`，保留 NVS 配置）。
+- **全新空白板/分区不确定**：烧录 [AIQuotaMeter-v0.10.0-esp32s3-factory.bin](releases/v0.11.0/AIQuotaMeter-v0.11.0-esp32s3-factory.bin)（2 MB 整机：bootloader/分区表/otadata/app0，写入 `0x0000`；会清空内部 NVS，外置 TF 图片不受影响）。
 
 也可以继续用上面的 Arduino 方式从源码编译上传。
 
 ### 2. 启动电脑上位机
 
-直接运行 [releases/v0.10.0/AIQuotaKeyManager-v0.10.0.exe](releases/v0.10.0/AIQuotaKeyManager-v0.10.0.exe)（与 v0.9.1 同一上位机构建，程序无改动）：
+直接运行 [releases/v0.11.0/AIQuotaKeyManager-v0.11.0.exe](releases/v0.11.0/AIQuotaKeyManager-v0.11.0.exe)（与 v0.9.1 同一上位机构建，程序无改动）：
 
 1. 用 USB 线连接开发板，关闭其他串口监视器/工具，避免占用端口。
-2. 在顶部“串口”下拉框选择开发板端口（如 COM3），点击 **连接**；识别到固件后显示 `已连接 · v0.10.0`。
+2. 在顶部“串口”下拉框选择开发板端口（如 COM3），点击 **连接**；识别到固件后显示 `已连接 · v0.11.0`。
 3. 设备刚启动或烧录后可稍等几秒再连接。
 4. 顶部四个入口：**WiFi 配网**、**余额守护**、**相框 / 文件**，以及下方主窗口中的账号管理。
 
-> EXE 未签名，Windows SmartScreen 可能提示；请确认文件来自本仓库 Release。[SHA256SUMS.txt](releases/v0.10.0/SHA256SUMS.txt) 提供校验值。
+> EXE 未签名，Windows SmartScreen 可能提示；请确认文件来自本仓库 Release。[SHA256SUMS.txt](releases/v0.11.0/SHA256SUMS.txt) 提供校验值。
 
 ### 3. 首次配置建议顺序
 
@@ -197,17 +197,22 @@ $build = Join-Path $env:TEMP 'aiquota_meter_build'
 - 相框目录：`/sdcard/ai-dash/frames/`。
 - 支持的文件：**400×300、1-bit 标准 BMP，固定 15,662 字节**（62 字节头/调色板 + 300×52 字节像素行；index0 黑、index1 白）。上位机会自动生成该格式，不建议手动改写。
 - 轮播按文件名字典序循环；`photo.config` / 上位机“轮播”下拉可选：关闭（仅手动）、30 秒、1 分钟、5 分钟、15 分钟、1 小时；默认 60 秒。
-- 空相册、无 TF 卡、无效 BMP 会显示对应提示页；不崩溃。信息栏模式下该提示只显示在右侧相册区，顶部时间/农历和左侧温湿度保持显示。
+- 空相册、无 TF 卡、无效 BMP 会显示对应提示页；不崩溃。信息栏模式下该提示只显示在右侧相册区，顶栏和左栏其余状态保持显示。
 
-### 5.1 相册双 UI（v0.10.0）
+### 5.1 相册双 UI（v0.10.0 新增；v0.11.0 信息栏重设计）
 
 - **入口与持久化**：设置页第7项“相册 UI”。`KEY` 选择该项目，`BOOT` 在全屏相册/信息栏相册间切换，立即写入内部 NVS 键 `aiqm/photo_ui`（`0`=全屏，默认；`1`=信息栏）。升级后未设置时保持原全屏相册。
-- **全屏相册（原模式）**：固定显示 400×300 原图；继续使用直接面板 raw 刷新，不经过 LVGL 合成；暂停角标与 v0.9.1 同像素位置。测试中三张图片无暂停时与源 BMP 逐像素一致，暂停角标逐像素一致，空相册错误页与 v0.9.1 截图字节完全一致。
-- **信息栏相册（新）**：两块 1-bit 屏上的布局——顶部两行居中：`HH:MM:SS  YYYY-MM-DD  周X` 与农历；左侧 `60×248` 窄栏竖排“温湿度数据”、分隔线和实时温度（`27.3℃`）湿度（`27%`）；右侧 `328×246`（精确 4:3）相册画布及 1px 边框。左侧无效环境值显示 `--`。不增加电量、网络或干支生肖。
-- **完整等比显示**：输入 BMP 仍只接受 400×300 1-bit；信息栏模式把整图按 **0.82×** 缩放到 328×246（`400×0.82=328`、`300×0.82=246`），不裁剪、不拉伸。缩放采用中心采样的最近邻，保留 1-bit 抖动层次与小字笔画锐度；离线比较过面积平均后阈值化、Floyd–Steinberg 误差扩散和有序抖动，后三者会损失中间调/产生斑点/断笔，因此未采用。画布缓存约 10 KB 放在 PSRAM。
+- **全屏相册（原模式）**：固定显示 400×300 原图；继续使用直接面板 raw 刷新，不经过 LVGL 合成；暂停角标与 v0.9.1 同像素位置。三张测试图与源 BMP 逐像素一致，暂停角标逐像素一致，空相册错误页与 v0.9.1 截图字节完全一致。
+- **信息栏相册（v0.11.0 布局）**：
+  - **顶栏**：高 44px。左侧大号时钟 `HH:MM:SS` 使用专用 `uiFont36`（实际墨高 25px），在左区居中；右侧两行保持原字号：日期+星期（14px）与真实农历（12px），整体右对齐到最右边距。
+  - **左栏**：`64×248` 外框（原 60×248），去掉竖排标题与文字说明。五组“22×18 1-bit 图标 + 居中数值”纵向排列，以短线分隔：温度计 + `27.3℃`；水滴 + `27%`；按百分比填充的电池图标 + `91%`；WiFi 弧线 + 最近一次连接 RSSI（如 `-62dBm`，无有效值/未配置时加斜线并显示 `--`）；相片图标 + `当前序号/总数`（如 `1/3`）。
+  - **相册状态图标**：有图时显示相片图标与 `当前/总数`，暂停时图标叠加暂停双竖线并保留计数；空相册为空相片框 + `0`；无效 BMP 为斜线相片框 + `!`；无 TF 卡为斜线 SD 图标 + `--`；载入中三点图标 + `--`；其他错误斜线相片框 + `!`。
+  - **右侧**：`328×246`（精确 4:3）相册画布与边框坐标保持不变，仍将整张 400×300 按 **0.82×** 中心采样最近邻完整显示，不裁剪、不拉伸。画布缓存约 10 KB 放 PSRAM；顶部/左栏与相册区互不重叠。
+- **电量与网络说明**：电量百分比来自既有电压曲线估算；WiFi 数值来自网络任务已有的 `WiFi.RSSI()`，经 `WifiState` 事件带入界面模型。固件按需关闭射频，因此显示的是**最近一次成功连接的 RSSI**，待机时保留，重启后首次联网前显示 `--`；它不代表实时在线状态。
+- **相册计数**：`PhotoService` 在每次成功载入/翻页/自动轮播/重载时按字典序遍历相册 `.bmp` 文件名统计总数和当前序号（不逐张读取校验）；无效文件/目录混用时进入 `!` 状态。
 - **农历**：采用香港天文台（HKO）官方公历与农历对照表生成紧凑年表 199 年（农历 1901–2099；支持公历 1901-02-19 至 2100-02-08），支持闰月与春节跨年。中文显示如 `农历冬月十九`、`农历腊月廿九`、`农历正月初一`、`农历闰五月初一`；英文为 `Lunar 11/19`、`Lunar leap 11/1` 等本地化形式。超出范围或时钟无效显示 `农历 --` / `Lunar --`，不伪造。
 - **共享行为与错误态**：信息栏与全屏共用 `PhotoService` 的同一目录、同一轮播计时/暂停/上一张/下一张逻辑；暂停徽标位于右侧相册区右上角。空相册、无 TF、无效 BMP 等状态只占右侧相册区，顶栏和左栏继续更新；切换回全屏仍显示原错误页。
-- **上位机兼容**：v0.9.1 上位机无需重编即可继续管理图片和设置轮播间隔；设备 `photo.status` 额外返回 `uiMode`，`photo.config` 接受可选的 `uiMode`（只改布局）或 `interval`（原接口）。实机已验证旧式只带 `interval` 的调用、只改 `uiMode`、同时修改以及非法值拒绝。
+- **上位机兼容**：v0.9.1 上位机无需重编即可继续管理图片和设置轮播间隔；设备 `photo.status` 额外返回 `uiMode`，`photo.config` 接受可选的 `uiMode`（只改布局）或 `interval`（原接口）。实机已验证旧式只带 `interval` 的调用、只改 `uiMode`、同时修改以及非法值拒绝；v0.11.0 未改协议。
 
 ### 6. 串口等高级接口
 
@@ -275,7 +280,7 @@ config.h / config_store.*  板级常量、NVS 偏好/Profile/缓存
 network_service.*      独立网络任务：WiFi、SNTP、余额查询、扫描、OTA 调度
 photo_service.*        相框 BMP 校验/轮播 + SD 文件协议/分块传输
 serial_console.*       USB CDC 串口台与 @@AQM 协议
-ui.* / ui_font_*.c      LVGL 1-bit 界面、七段数字、双相册 UI、字体
+ui.* / ui_font_*.c      LVGL 1-bit 界面、七段数字、双相册 UI、字体（含 36px 大时钟 uiFont36）
 lunar.*                 HKO 官方农历年表 1901–2099 与公历→农历/中英文格式化
 display_st7305.*       ST7305 显示驱动与帧发送
 board.*                RTC、SHTC3、电池 ADC
@@ -297,6 +302,7 @@ THIRD_PARTY/           第三方许可与归属
 
 ## 文档
 
+- [v0.11.0 信息栏相册重设计：大时钟、右对齐日期/农历、图标化数值左栏 / 实机验收](docs/v0.11.0-info-bar-redesign.md)
 - [v0.10.0 双相册 UI：信息栏相册、农历与设置切换 / 实机验收](docs/v0.10.0-dual-photo-ui.md)
 - [v0.9.1 刷新 TLS 内存不足与上位机立即刷新越界修复](docs/v0.9.1-refresh-memory-fixes.md)
 - [v0.9.0 余额守护实现与实机验收](docs/v0.9.0-balance-guard.md)
@@ -310,18 +316,19 @@ THIRD_PARTY/           第三方许可与归属
 - [上位机源码说明](tools/key_manager/README.md)
 - [第三方声明与许可](THIRD_PARTY_NOTICES.md)
 
-## 当前发布（v0.10.0，2026-12-27）
+## 当前发布（v0.11.0，2026-12-27）
 
-- 构建统计：`Sketch uses 1,796,491 bytes (57%)`；`Global variables use 144,400 bytes (44%)`，剩余 183,280 B（v0.9.1 为 143,936 B）；新增信息栏相册画布缓存约 10.1 KB 位于 PSRAM。实机测试期间空闲内部堆约 108.7–109.0 KB、PSRAM 空闲约 8.287 MB；两路余额心跳均为 Fresh。
-- [AIQuotaMeter-v0.10.0-esp32s3.bin](releases/v0.10.0/AIQuotaMeter-v0.10.0-esp32s3.bin) — **1,796,640 B**，SHA-256 `a911d0fd0c7aab741c6a630ae3e34d46fc161cc9905943900bdb2f3a84138e44`（app-only 应用槽镜像；已有兼容固件，写入 `0x10000`，保留 NVS）
-- [AIQuotaMeter-v0.10.0-esp32s3-factory.bin](releases/v0.10.0/AIQuotaMeter-v0.10.0-esp32s3-factory.bin) — **2,097,152 B**，SHA-256 `19ccdb84ad9ba581be2259572ae7b3a9bc98a51138f2793838efce26691f35a8`（factory 整机镜像；空白/分区不确定板写入 `0x0000`，清内部 NVS）
-- [AIQuotaKeyManager-v0.10.0.exe](releases/v0.10.0/AIQuotaKeyManager-v0.10.0.exe) — **192,000 B**，SHA-256 `ab30327b04d230d10e71639036b40ef601a948a43edeeb8dda7f12f47fc6483d`（未签名；与 v0.9.1 上位机同一构建，字节一致）
-- [AIQuotaKeyManager-v0.10.0-source.zip](releases/v0.10.0/AIQuotaKeyManager-v0.10.0-source.zip) — **77,018 B**，SHA-256 `cfaeba69b117bad857cf4713ee0f67493397c0153308bfc9c852fcdeb8de593e`（与 v0.9.1 同一源码包）
-- [FLASHING.md：Flash Download Tool / esptool 两种场景烧录步骤](releases/v0.10.0/FLASHING.md) · [releases 索引](releases/README.md) · [SHA256SUMS.txt](releases/v0.10.0/SHA256SUMS.txt)
-- [v0.10.0 双相册 UI 报告与实机验收记录](docs/v0.10.0-dual-photo-ui.md)
-- 本版内容：保留原始全屏相册；新增信息栏相册（时间/公历日期/星期/真实农历、竖排温湿度、328×246 居中画布与边框、0.82× 中心采样最近邻完整缩放）；设置页第7项“相册 UI”在两种布局间切换并写入 NVS `photo_ui`（升级默认0=全屏）；空相册/无效 BMP 提示仅显示于信息栏模式的右区；`photo.status` 增加 `uiMode`，`photo.config` 兼容旧 `interval` 调用并新增可选 `uiMode`。上位机、账号、余额守护、音频、WiFi、文件管理和 OTA 无改动。
-- 实机最终状态：设备运行 v0.10.0；`photo_ui=1`（信息栏相册，测试后保留并已重启验证），轮播恢复 60 秒，语言简体中文，时区 UTC+08:00，轮询 5 分钟；临时测试 BMP 与无效测试文件已全部删除，相册恢复为空，页面停在 Dashboard。测试细节、raw 基线、重启保持与农历日期证据见报告。
-- 历史版本（v0.9.1/v0.9.0/v0.8.1及更早）发行物和报告保留不变；[v0.9.1 修复报告](docs/v0.9.1-refresh-memory-fixes.md) 与 [v0.9.0 余额守护报告](docs/v0.9.0-balance-guard.md) 可继续查阅。
+- 构建统计：`Sketch uses 1,802,079 bytes (57%)`；`Global variables use 144,544 bytes (44%)`，剩余 183,136 B（v0.10.0 为 144,400 B）。新增 36px 时钟字库约 16.8 KB Flash；左栏 5 个 22×18 图标 canvas 的 PSRAM 缓冲约 320 B，右侧相册画布约 10.1 KB PSRAM 不变。
+- [AIQuotaMeter-v0.11.0-esp32s3.bin](releases/v0.11.0/AIQuotaMeter-v0.11.0-esp32s3.bin) — **1,802,224 B**，SHA-256 `f35011cc6a7db0ceb7b739a051fb7f63f27ae61b19c66d20b6925c1574bbc0e7`（app-only 应用槽镜像；已有兼容固件写入 `0x10000`，保留 NVS）
+- [AIQuotaMeter-v0.11.0-esp32s3-factory.bin](releases/v0.11.0/AIQuotaMeter-v0.11.0-esp32s3-factory.bin) — **2,097,152 B**，SHA-256 `bee240a1302fde1a52b8a64779e3ca43e8bc12cb5a074987c7e7695a9f69dbec`（factory 整机镜像；空白/分区不确定板写入 `0x0000`，清内部 NVS）
+- [AIQuotaKeyManager-v0.11.0.exe](releases/v0.11.0/AIQuotaKeyManager-v0.11.0.exe) — **192,000 B**，SHA-256 `ab30327b04d230d10e71639036b40ef601a948a43edeeb8dda7f12f47fc6483d`（未签名；上位机未改动，与 v0.9.1/v0.10.0 字节一致）
+- [AIQuotaKeyManager-v0.11.0-source.zip](releases/v0.11.0/AIQuotaKeyManager-v0.11.0-source.zip) — **77,018 B**，SHA-256 `cfaeba69b117bad857cf4713ee0f67493397c0153308bfc9c852fcdeb8de593e`（同一未改动源码包）
+- [FLASHING.md：Flash Download Tool / esptool 两种场景烧录步骤](releases/v0.11.0/FLASHING.md) · [releases 索引](releases/README.md) · [SHA256SUMS.txt](releases/v0.11.0/SHA256SUMS.txt)
+- [v0.11.0 信息栏重设计报告与实机验收](docs/v0.11.0-info-bar-redesign.md)
+- 本版内容：仅重设计信息栏相册——顶栏大时钟（36px 字库）居左居中、日期/星期/农历保持原字号右对齐到最右侧；左栏取消竖排文字，改为五组自绘 1-bit 图标+数值：温度、湿度、按比例填充的电池百分比、最近一次 WiFi 连接 RSSI（dBm）、相册当前序号/总数及暂停/空/无效/无卡状态图标。右侧 328×246 相册画布与 0.82× 最近邻缩放逐像素不变；全屏相册、设置第7项/NVS/协议、农历和 WiFi/账号/守护/文件/OTA 功能无行为变化。
+- 实机验证：大时钟与右侧日期/农历中英文无重叠；相册按 1/3→2/3→3/3 更新，自动轮播与暂停图标正确；右侧画布双图逐像素差异 0；切回原全屏图与源 BMP 逐字节一致；空相册 `0` 与无效 BMP `!` 图标正确；设置第7项切换与硬复位保持 `uiMode=1, interval=60` 通过。
+- 实机最终状态：设备运行 v0.11.0；`photo_ui=1`（信息栏相册），轮播 60 秒，简体中文，时区 UTC+08:00，轮询 5 分钟；测试 BMP 与无效文件已删除，相册恢复为空，页面停在 Dashboard。
+- 历史版本（v0.10.0/v0.9.1/v0.9.0 及更早）发行物和报告保留不变；[v0.10.0 双相册报告](docs/v0.10.0-dual-photo-ui.md) 与 [v0.9.1 修复报告](docs/v0.9.1-refresh-memory-fixes.md) 可继续查阅。
 
 ## 已知限制
 
@@ -330,6 +337,7 @@ THIRD_PARTY/           第三方许可与归属
 - 上位机仅支持 GDI+ 可解码的常见图片（JPEG/PNG/BMP/GIF/TIFF，GIF 取第一帧）；**不支持 HEIC/WebP**。
 - 图片/文件传输单次上限 128 MiB，只支持一个上传/下载会话；上传过程中断线会留下由设备在超时后清理的隐藏临时文件。
 - 相框仅在顶层页面显示 BMP；不播放 GIF/视频/灰度图。固件仍只接受 400×300 1-bit BMP；信息栏模式把该 400×300 整图等比显示到 328×246，这不是接受其他尺寸的输入。
+- 信息栏相册显示的网络数值是最近一次成功连接的 WiFi RSSI（固件在轮询窗口间关闭射频，待机时保留最近值，重启后未联网时为 `--`），不是实时在线状态指示；相册序号按排序后的 `.bmp` 文件名统计，不逐张校验内容，目录混入无效文件时以 `!` 状态提示。
 - 信息栏相册的农历表覆盖公历 1901-02-19 至 2100-02-08；范围外或 RTC 无效显示 `农历 --` / `Lunar --`。本次实机设置 2100-01-01 被设备 RTC 判为无效日期（显示回退文案），故农历表的最末端日期仅在主机侧逐日核对，未在实机时钟走到。无 TF 卡的物理拔卡测试本次未执行；空相册与无效 BMP 在信息栏模式已实机验证，无 TF 沿用同一状态渲染路径。
 - 尚未实现深度省电、tickless light sleep、云端同步或 OTA 签名验签/托管一键升级；OTA 通过 USB 串口命令触发。
 - 余额守护提示音只做本地扬声器短音，不支持语音/远程推送；默认关闭自动发声。趋势是按采样余额下降推算的估算值，非账单，不承诺剩余天数精度；真实累计6小时趋势在本次验收中由合成样本验证。

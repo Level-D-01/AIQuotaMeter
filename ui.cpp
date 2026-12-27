@@ -17,6 +17,7 @@ St7305* g_flush_panel = nullptr;
 extern "C" const lv_font_t uiFont12;
 extern "C" const lv_font_t uiFont14;
 extern "C" const lv_font_t uiFont16;
+extern "C" const lv_font_t uiFont36;
 const lv_font_t* bodyFont() { return &uiFont14; }
 const lv_font_t* smallFont() { return &uiFont12; }
 const lv_font_t* titleFont() { return &uiFont16; }
@@ -677,6 +678,7 @@ void Ui::showPhotoStatus(PhotoStatus status, const char* detail) {
   photoImageMode_ = false;
   photoContent_ = PhotoContent::Status;
   photoLastStatus_ = status;
+  photoAlbumIndex_ = 0; photoAlbumTotal_ = 0;
   if(detail) { strncpy(photoStatusDetail_, detail, sizeof(photoStatusDetail_) - 1); photoStatusDetail_[sizeof(photoStatusDetail_) - 1] = '\0'; }
   else photoStatusDetail_[0] = '\0';
   applyPhotoContent();
@@ -693,12 +695,13 @@ void Ui::leavePhoto() {
   if(lv_screen_active()) lv_obj_invalidate(lv_screen_active());
 }
 
-void Ui::showPhotoImage(const uint8_t* i1, bool paused) {
+void Ui::showPhotoImage(const uint8_t* i1, bool paused, uint16_t albumIndex, uint16_t albumTotal) {
   if(!i1) return;
   page_ = Page::Photo;
   photoContent_ = PhotoContent::Image;
   photoFrame_ = i1;
   photoPaused_ = paused;
+  photoAlbumIndex_ = albumIndex; photoAlbumTotal_ = albumTotal;
   applyPhotoContent();
 }
 
@@ -712,6 +715,141 @@ void Ui::photoStatusText(PhotoStatus status, const char* detail, const char*& ti
   }
 }
 
+namespace {
+constexpr int kInfoIconW = 22;
+constexpr int kInfoIconH = 18;
+constexpr int kInfoIconStride = 3;
+constexpr int kInfoIconSlotBytes = 64; // 8-byte palette + 3x18 pixels + alignment padding
+
+void infoIconPx(uint8_t* buf, int x, int y, bool black) {
+  if(x < 0 || x >= kInfoIconW || y < 0 || y >= kInfoIconH) return;
+  uint8_t& cell = buf[8 + y * kInfoIconStride + (x >> 3)];
+  const uint8_t mask = static_cast<uint8_t>(0x80u >> (x & 7));
+  if(black) cell &= static_cast<uint8_t>(~mask); else cell |= mask;
+}
+void infoIconClear(uint8_t* buf) { memset(buf + 8, 0xFF, kInfoIconStride * kInfoIconH); }
+void infoIconRect(uint8_t* buf, int x0, int y0, int x1, int y1, bool black) {
+  for(int y = y0; y <= y1; ++y) for(int x = x0; x <= x1; ++x) infoIconPx(buf, x, y, black);
+}
+void infoIconHLine(uint8_t* buf, int x0, int x1, int y, bool black) { infoIconRect(buf, x0, y, x1, y, black); }
+void infoIconCircle(uint8_t* buf, float cx, float cy, float r, bool black) {
+  const float r2 = r * r;
+  for(int y = 0; y < kInfoIconH; ++y) for(int x = 0; x < kInfoIconW; ++x) {
+    const float dx = (x + 0.5f) - cx, dy = (y + 0.5f) - cy;
+    if(dx * dx + dy * dy <= r2) infoIconPx(buf, x, y, black);
+  }
+}
+void infoIconThickLine(uint8_t* buf, float x0, float y0, float x1, float y1, float halfW, bool black) {
+  const float vx = x1 - x0, vy = y1 - y0; const float len2 = vx * vx + vy * vy;
+  if(len2 <= 0.0001f) return;
+  for(int y = 0; y < kInfoIconH; ++y) for(int x = 0; x < kInfoIconW; ++x) {
+    const float px = (x + 0.5f) - x0, py = (y + 0.5f) - y0;
+    float t = (px * vx + py * vy) / len2; if(t < 0.0f) t = 0.0f; else if(t > 1.0f) t = 1.0f;
+    const float dx = px - t * vx, dy = py - t * vy;
+    if(dx * dx + dy * dy <= halfW * halfW) infoIconPx(buf, x, y, black);
+  }
+}
+
+void infoIconThermo(uint8_t* buf) {
+  infoIconClear(buf);
+  infoIconRect(buf, 9, 1, 12, 11, true);
+  infoIconPx(buf, 9, 1, false); infoIconPx(buf, 12, 1, false);
+  infoIconRect(buf, 10, 2, 11, 10, false);
+  infoIconCircle(buf, 10.5f, 13.0f, 4.05f, true);
+  infoIconCircle(buf, 10.5f, 13.0f, 2.55f, false);
+  infoIconRect(buf, 10, 6, 11, 12, true);
+  infoIconCircle(buf, 10.5f, 13.0f, 1.5f, true);
+  infoIconHLine(buf, 14, 15, 3, true);
+  infoIconHLine(buf, 14, 15, 5, true);
+  infoIconHLine(buf, 14, 15, 7, true);
+}
+void infoIconDrop(uint8_t* buf) {
+  infoIconClear(buf);
+  const float cx = 10.5f, cy = 12.2f, radius = 4.7f;
+  for(int y = 0; y < kInfoIconH; ++y) for(int x = 0; x < kInfoIconW; ++x) {
+    const float px = x + 0.5f, py = y + 0.5f, dx = px - cx, dy = py - cy;
+    const bool body = dx * dx + dy * dy <= radius * radius;
+    const bool taper = py >= 1.0f && py < cy && fabsf(dx) <= (py - 1.0f) * 0.43f + 0.25f;
+    if(body || taper) infoIconPx(buf, x, y, true);
+  }
+  infoIconThickLine(buf, 8.0f, 9.4f, 7.2f, 12.0f, 0.55f, false);
+  infoIconCircle(buf, 8.0f, 8.5f, 0.9f, false);
+}
+void infoIconBattery(uint8_t* buf, bool valid, int percent) {
+  infoIconClear(buf);
+  infoIconRect(buf, 2, 4, 18, 14, true);
+  infoIconRect(buf, 3, 5, 17, 13, false);
+  infoIconRect(buf, 19, 7, 20, 10, true);
+  if(valid) {
+    int p = percent < 0 ? 0 : (percent > 100 ? 100 : percent);
+    const int fill = (p * 15 + 50) / 100;
+    if(fill > 0) infoIconRect(buf, 3, 5, 3 + fill - 1, 13, true);
+  }
+}
+void infoIconWifi(uint8_t* buf, bool available) {
+  infoIconClear(buf);
+  const float cx = 10.5f, cy = 15.1f;
+  for(int y = 0; y < kInfoIconH; ++y) for(int x = 0; x < kInfoIconW; ++x) {
+    const float dx = (x + 0.5f) - cx, dy = (y + 0.5f) - cy;
+    if(dy < -0.5f && fabsf(dx) <= -dy * 1.25f) {
+      const float r = sqrtf(dx * dx + dy * dy);
+      if(fabsf(r - 9.5f) <= 0.95f || fabsf(r - 6.6f) <= 0.95f || fabsf(r - 3.7f) <= 0.95f) infoIconPx(buf, x, y, true);
+    }
+  }
+  infoIconCircle(buf, 10.5f, 15.0f, 1.6f, true);
+  if(!available) {
+    infoIconThickLine(buf, 2.0f, 2.0f, 19.5f, 16.5f, 2.4f, false);
+    infoIconThickLine(buf, 2.0f, 2.0f, 19.5f, 16.5f, 0.9f, true);
+  }
+}
+// state: 0=image, 1=paused, 2=empty, 3=loading, 4=invalid, 5=no card, 6=error
+void infoIconPhoto(uint8_t* buf, int state) {
+  infoIconClear(buf);
+  if(state == 5) {
+    // memory card icon with diagonal slash
+    infoIconRect(buf, 5, 2, 16, 15, true);
+    infoIconRect(buf, 6, 3, 15, 14, false);
+    infoIconRect(buf, 7, 4, 7, 6, true); infoIconRect(buf, 9, 4, 9, 6, true); infoIconRect(buf, 11, 4, 11, 6, true); infoIconRect(buf, 13, 4, 13, 6, true);
+    infoIconThickLine(buf, 4.0f, 3.0f, 17.0f, 14.0f, 2.0f, false);
+    infoIconThickLine(buf, 4.0f, 3.0f, 17.0f, 14.0f, 0.8f, true);
+    return;
+  }
+  infoIconRect(buf, 2, 2, 19, 15, true);
+  infoIconRect(buf, 3, 3, 18, 14, false);
+  if(state == 0 || state == 1) {
+    infoIconCircle(buf, 14.6f, 6.5f, 1.7f, true);
+    for(int y = 3; y <= 14; ++y) for(int x = 3; x <= 18; ++x) {
+      const float px = x + 0.5f, py = y + 0.5f;
+      const bool m1 = py >= 7.0f && fabsf(px - 9.5f) <= (py - 6.8f) * 0.95f;
+      const bool m2 = py >= 10.5f && fabsf(px - 15.0f) <= (py - 10.0f) * 0.9f;
+      if(m1 || m2) infoIconPx(buf, x, y, true);
+    }
+  }
+  if(state == 1) {
+    // small pause badge overlaid on the lower-right of the photo icon
+    infoIconRect(buf, 11, 0, 21, 10, false);
+    infoIconRect(buf, 12, 1, 20, 9, true);
+    infoIconRect(buf, 13, 2, 19, 8, false);
+    infoIconRect(buf, 14, 3, 15, 7, true);
+    infoIconRect(buf, 17, 3, 18, 7, true);
+  } else if(state == 3) {
+    infoIconCircle(buf, 7.7f, 9.5f, 1.0f, true); infoIconCircle(buf, 11.0f, 9.5f, 1.0f, true); infoIconCircle(buf, 14.3f, 9.5f, 1.0f, true);
+  } else if(state == 4 || state == 6) {
+    infoIconThickLine(buf, 3.0f, 3.0f, 18.0f, 14.0f, 2.1f, false);
+    infoIconThickLine(buf, 3.0f, 3.0f, 18.0f, 14.0f, 0.85f, true);
+  }
+}
+void infoIconRender(lv_obj_t* canvas, uint8_t* buf, int index, int key) {
+  if(index == 0) infoIconThermo(buf);
+  else if(index == 1) infoIconDrop(buf);
+  else if(index == 2) infoIconBattery(buf, key > 0, key > 0 ? key - 1 : 0);
+  else if(index == 3) infoIconWifi(buf, key != 0);
+  else infoIconPhoto(buf, key);
+  lv_canvas_set_buffer(canvas, buf, kInfoIconW, kInfoIconH, LV_COLOR_FORMAT_I1);
+  lv_obj_invalidate(canvas);
+}
+} // namespace
+
 void Ui::buildPhotoInfoUi() {
   lv_obj_t* scr = lv_screen_active();
   photoInfoRoot_ = lv_obj_create(scr);
@@ -724,12 +862,17 @@ void Ui::buildPhotoInfoUi() {
   lv_obj_set_style_border_width(photoInfoRoot_, 0, 0);
   lv_obj_set_style_pad_all(photoInfoRoot_, 0, 0);
 
-  photoInfoLine1_ = makeLabel(photoInfoRoot_, "--:--:--  ---- -- --  RTC --", bodyFont(), 4, 4);
-  lv_obj_set_width(photoInfoLine1_, 392);
-  lv_obj_set_style_text_align(photoInfoLine1_, LV_TEXT_ALIGN_CENTER, 0);
-  photoInfoLine2_ = makeLabel(photoInfoRoot_, "", smallFont(), 4, 21);
-  lv_obj_set_width(photoInfoLine2_, 392);
-  lv_obj_set_style_text_align(photoInfoLine2_, LV_TEXT_ALIGN_CENTER, 0);
+  // Top bar: large clock centered in the left area; date/weekday and lunar
+  // remain at their original font sizes, right-aligned as a two-line block.
+  photoInfoClock_ = makeLabel(photoInfoRoot_, "--:--:--", &uiFont36, 4, 8);
+  lv_obj_set_width(photoInfoClock_, 226);
+  lv_obj_set_style_text_align(photoInfoClock_, LV_TEXT_ALIGN_CENTER, 0);
+  photoInfoDate_ = makeLabel(photoInfoRoot_, "", bodyFont(), 232, 4);
+  lv_obj_set_width(photoInfoDate_, 160);
+  lv_obj_set_style_text_align(photoInfoDate_, LV_TEXT_ALIGN_RIGHT, 0);
+  photoInfoLunar_ = makeLabel(photoInfoRoot_, "", smallFont(), 232, 21);
+  lv_obj_set_width(photoInfoLunar_, 160);
+  lv_obj_set_style_text_align(photoInfoLunar_, LV_TEXT_ALIGN_RIGHT, 0);
   makeRule(photoInfoRoot_, 4, 42, 392, 1);
 
   auto makeBox = [&](lv_obj_t* parent, int x, int y, int w, int h, bool border) -> lv_obj_t* {
@@ -748,20 +891,42 @@ void Ui::buildPhotoInfoUi() {
     return b;
   };
 
-  // Left narrow instrument column (60 x 248 outer, 58 x 246 content).
-  lv_obj_t* leftFrame = makeBox(photoInfoRoot_, 4, 47, 60, 248, true);
-  photoInfoSideTitle_ = makeLabel(leftFrame, "温\n湿\n度\n数\n据", smallFont(), 0, 26);
-  lv_obj_set_width(photoInfoSideTitle_, 58);
-  lv_obj_set_style_text_align(photoInfoSideTitle_, LV_TEXT_ALIGN_CENTER, 0);
-  makeRule(leftFrame, 9, 102, 40, 1);
-  photoInfoTemp_ = makeLabel(leftFrame, "--", bodyFont(), 0, 122);
-  lv_obj_set_width(photoInfoTemp_, 58);
-  lv_obj_set_style_text_align(photoInfoTemp_, LV_TEXT_ALIGN_CENTER, 0);
-  photoInfoHum_ = makeLabel(leftFrame, "--", bodyFont(), 0, 152);
-  lv_obj_set_width(photoInfoHum_, 58);
-  lv_obj_set_style_text_align(photoInfoHum_, LV_TEXT_ALIGN_CENTER, 0);
+  // Left instrument column: 64 x 248 outer, 62 x 246 content. No vertical title;
+  // five stacked icon + numeric cells (temperature, humidity, battery, WiFi RSSI, album).
+  lv_obj_t* leftFrame = makeBox(photoInfoRoot_, 1, 47, 64, 248, true);
+  lv_color32_t iconBlack{}; iconBlack.blue = 0; iconBlack.green = 0; iconBlack.red = 0; iconBlack.alpha = 0xFF;
+  lv_color32_t iconWhite{}; iconWhite.blue = 255; iconWhite.green = 255; iconWhite.red = 255; iconWhite.alpha = 0xFF;
+  void* iconRaw = heap_caps_malloc(5u * kInfoIconSlotBytes + 16u, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+  if(!iconRaw) iconRaw = malloc(5u * kInfoIconSlotBytes + 16u);
+  uint8_t* iconBase = nullptr;
+  if(iconRaw) {
+    photoInfoIconAlloc_ = static_cast<uint8_t*>(iconRaw);
+    iconBase = reinterpret_cast<uint8_t*>((reinterpret_cast<uintptr_t>(iconRaw) + 3u) & ~static_cast<uintptr_t>(3u));
+  } else Serial.println("[ui] photo info icon allocation failed");
+  for(int i = 0; i < 5; ++i) {
+    if(iconBase) {
+      uint8_t* buf = iconBase + i * kInfoIconSlotBytes;
+      memset(buf, 0, kInfoIconSlotBytes);
+      photoInfoIconBufs_[i] = buf;
+      lv_obj_t* c = lv_canvas_create(leftFrame);
+      lv_obj_set_pos(c, 20, 20 + i * 42);
+      lv_obj_set_style_border_width(c, 0, 0);
+      lv_obj_set_style_pad_all(c, 0, 0);
+      lv_obj_set_style_radius(c, 0, 0);
+      lv_canvas_set_buffer(c, buf, kInfoIconW, kInfoIconH, LV_COLOR_FORMAT_I1);
+      lv_obj_set_size(c, kInfoIconW, kInfoIconH);
+      lv_canvas_set_palette(c, 0, iconBlack);
+      lv_canvas_set_palette(c, 1, iconWhite);
+      photoInfoIcons_[i] = c;
+    }
+    lv_obj_t* v = makeLabel(leftFrame, "--", bodyFont(), 0, 38 + i * 42);
+    lv_obj_set_width(v, 62);
+    lv_obj_set_style_text_align(v, LV_TEXT_ALIGN_CENTER, 0);
+    photoInfoValues_[i] = v;
+  }
+  for(int i = 0; i < 4; ++i) makeRule(leftFrame, 12, 59 + i * 42, 38, 1);
 
-  // Right photo frame: 330 x 248 outer border, inner 328 x 246 exactly 4:3.
+  // Right photo frame and canvas coordinates are unchanged (330 x 248 border; 328 x 246 inner).
   makeBox(photoInfoRoot_, 67, 47, 330, 248, true);
   constexpr int kPhotoW = 328, kPhotoH = 246;
   const uint32_t stride = lv_draw_buf_width_to_stride(kPhotoW, LV_COLOR_FORMAT_I1);
@@ -810,8 +975,8 @@ void Ui::buildPhotoInfoUi() {
   makeBar(9, 5, 4, 12);
   makeBar(16, 5, 4, 12);
   lv_obj_add_flag(photoInfoPause_, LV_OBJ_FLAG_HIDDEN);
-
   lv_obj_add_flag(photoInfoRoot_, LV_OBJ_FLAG_HIDDEN);
+  updatePhotoInfo();
 }
 
 void Ui::showPhotoInfoRootOnly() {
@@ -826,43 +991,65 @@ void Ui::showPhotoInfoRootOnly() {
 
 void Ui::updatePhotoInfo() {
   if(!photoInfoRoot_) return;
-  char l1[64], l2[48], t[24], h[16];
+  char clock[16], dateLine[40], lunarLine[48];
   static const char* kWdZh[] = {"周日", "周一", "周二", "周三", "周四", "周五", "周六"};
   static const char* kWdEn[] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
   if(photoClockValid_) {
     int wd = photoWeekday_;
     if(wd < 0 || wd > 6) wd = 0;
-    snprintf(l1, sizeof(l1), "%02u:%02u:%02u  %04d-%02u-%02u  %s",
-             static_cast<unsigned>(photoHour_), static_cast<unsigned>(photoMinute_), static_cast<unsigned>(photoSecond_),
-             static_cast<int>(photoYear_), static_cast<unsigned>(photoMonth_), static_cast<unsigned>(photoDay_),
-             language_ == 1 ? kWdEn[wd] : kWdZh[wd]);
+    snprintf(clock, sizeof(clock), "%02u:%02u:%02u", static_cast<unsigned>(photoHour_), static_cast<unsigned>(photoMinute_), static_cast<unsigned>(photoSecond_));
+    snprintf(dateLine, sizeof(dateLine), "%04d-%02u-%02u  %s", static_cast<int>(photoYear_), static_cast<unsigned>(photoMonth_), static_cast<unsigned>(photoDay_), language_ == 1 ? kWdEn[wd] : kWdZh[wd]);
     LunarDate ld{};
     if(solarToLunar(static_cast<int>(photoYear_), static_cast<int>(photoMonth_), static_cast<int>(photoDay_), ld)) {
-      if(language_ == 1) formatLunarEn(ld, l2, sizeof(l2)); else formatLunarZh(ld, l2, sizeof(l2));
+      if(language_ == 1) formatLunarEn(ld, lunarLine, sizeof(lunarLine)); else formatLunarZh(ld, lunarLine, sizeof(lunarLine));
     } else {
-      snprintf(l2, sizeof(l2), "%s", L("农历 --", "Lunar --"));
+      snprintf(lunarLine, sizeof(lunarLine), "%s", L("农历 --", "Lunar --"));
     }
   } else {
-    snprintf(l1, sizeof(l1), "%s", L("--:--:--  ---- -- --  RTC --", "--:--:--  ---- -- --  RTC --"));
-    snprintf(l2, sizeof(l2), "%s", L("农历 --", "Lunar --"));
+    snprintf(clock, sizeof(clock), "--:--:--");
+    snprintf(dateLine, sizeof(dateLine), "%s", "RTC --");
+    snprintf(lunarLine, sizeof(lunarLine), "%s", L("农历 --", "Lunar --"));
   }
-  setTextIfChanged(photoInfoLine1_, lastPhotoInfoLine1_, sizeof(lastPhotoInfoLine1_), l1);
-  setTextIfChanged(photoInfoLine2_, lastPhotoInfoLine2_, sizeof(lastPhotoInfoLine2_), l2);
-  setTextIfChanged(photoInfoSideTitle_, lastPhotoInfoSideTitle_, sizeof(lastPhotoInfoSideTitle_), language_ == 1 ? "TEMP\nHUMIDITY" : "温\n湿\n度\n数\n据");
+  setTextIfChanged(photoInfoClock_, lastPhotoInfoClock_, sizeof(lastPhotoInfoClock_), clock);
+  setTextIfChanged(photoInfoDate_, lastPhotoInfoDate_, sizeof(lastPhotoInfoDate_), dateLine);
+  setTextIfChanged(photoInfoLunar_, lastPhotoInfoLunar_, sizeof(lastPhotoInfoLunar_), lunarLine);
+
+  char values[5][24];
   if(photoEnvValid_) {
-    if(language_ == 1) {
-      snprintf(t, sizeof(t), "%.1f C", static_cast<double>(photoTempC_));
-      snprintf(h, sizeof(h), "%.0f%%", static_cast<double>(photoHumidity_));
-    } else {
-      snprintf(t, sizeof(t), "%.1f℃", static_cast<double>(photoTempC_));
-      snprintf(h, sizeof(h), "%.0f%%", static_cast<double>(photoHumidity_));
+    snprintf(values[0], sizeof(values[0]), "%.1f℃", static_cast<double>(photoTempC_));
+    snprintf(values[1], sizeof(values[1]), "%.0f%%", static_cast<double>(photoHumidity_));
+  } else { snprintf(values[0], sizeof(values[0]), "--"); snprintf(values[1], sizeof(values[1]), "--"); }
+  int batteryPct = photoBatteryPercent_;
+  if(batteryPct < 0) batteryPct = 0; else if(batteryPct > 100) batteryPct = 100;
+  if(photoBatteryValid_ && photoBatteryPercent_ >= 0) snprintf(values[2], sizeof(values[2]), "%d%%", photoBatteryPercent_);
+  else snprintf(values[2], sizeof(values[2]), "--");
+  const bool wifiHasSignal = photoWifiConfigured_ && photoWifiLastRssi_ < 0;
+  if(wifiHasSignal) snprintf(values[3], sizeof(values[3]), "%ddBm", static_cast<int>(photoWifiLastRssi_));
+  else snprintf(values[3], sizeof(values[3]), "--");
+
+  int iconKey[5] = {0, 0, (photoBatteryValid_ && photoBatteryPercent_ >= 0) ? (1 + batteryPct) : 0, wifiHasSignal ? 1 : 0, 2};
+  if(photoContent_ == PhotoContent::Image) {
+    if(photoAlbumTotal_ > 0) snprintf(values[4], sizeof(values[4]), "%u/%u", static_cast<unsigned>(photoAlbumIndex_), static_cast<unsigned>(photoAlbumTotal_));
+    else snprintf(values[4], sizeof(values[4]), "--");
+    iconKey[4] = photoPaused_ ? 1 : 0;
+  } else if(photoContent_ == PhotoContent::Status) {
+    switch(photoLastStatus_) {
+      case PhotoStatus::Loading: iconKey[4] = 3; snprintf(values[4], sizeof(values[4]), "--"); break;
+      case PhotoStatus::Empty: iconKey[4] = 2; snprintf(values[4], sizeof(values[4]), "0"); break;
+      case PhotoStatus::NoCard: iconKey[4] = 5; snprintf(values[4], sizeof(values[4]), "--"); break;
+      case PhotoStatus::Invalid: iconKey[4] = 4; snprintf(values[4], sizeof(values[4]), "!"); break;
+      default: iconKey[4] = 6; snprintf(values[4], sizeof(values[4]), "!"); break;
     }
   } else {
-    snprintf(t, sizeof(t), "--");
-    snprintf(h, sizeof(h), "--");
+    iconKey[4] = 2; snprintf(values[4], sizeof(values[4]), "--");
   }
-  setTextIfChanged(photoInfoTemp_, lastPhotoInfoTemp_, sizeof(lastPhotoInfoTemp_), t);
-  setTextIfChanged(photoInfoHum_, lastPhotoInfoHum_, sizeof(lastPhotoInfoHum_), h);
+  for(int i = 0; i < 5; ++i) {
+    setTextIfChanged(photoInfoValues_[i], lastPhotoInfoValues_[i], sizeof(lastPhotoInfoValues_[i]), values[i]);
+    if(photoInfoIcons_[i] && photoInfoIconBufs_[i] && photoInfoIconKey_[i] != iconKey[i]) {
+      infoIconRender(photoInfoIcons_[i], photoInfoIconBufs_[i], i, iconKey[i]);
+      photoInfoIconKey_[i] = static_cast<int16_t>(iconKey[i]);
+    }
+  }
 }
 
 void Ui::renderRawPhotoImage() {
@@ -1449,6 +1636,8 @@ void Ui::update(const AppModel& m) {
   photoDay_ = static_cast<uint8_t>(m.day); photoWeekday_ = static_cast<int8_t>(m.weekday);
   photoHour_ = static_cast<uint8_t>(m.hour); photoMinute_ = static_cast<uint8_t>(m.minute); photoSecond_ = static_cast<uint8_t>(m.second);
   photoEnvValid_ = m.envValid; photoTempC_ = m.tempC; photoHumidity_ = m.humidity;
+  photoBatteryValid_ = m.batteryValid; photoBatteryPercent_ = m.batteryPercent;
+  photoWifiConfigured_ = m.wifiConfigured; photoWifiLastRssi_ = m.wifiRssiLast;
   if(!animationsEnabled_ && (entrancePending_ || entranceRunning_)) finishEntrance();
   if(page_ == Page::Photo) {
     // Info-bar mode needs LVGL ticking (photoImageMode_ remains false there). A config/language

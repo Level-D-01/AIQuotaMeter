@@ -263,6 +263,7 @@ void NetworkService::runOtaRequest(const AppConfig& cfg, const char* manifestUrl
   if(!wifiOk) { wifiLink_.store(0); wifiLastResult_.store(3); fail("Wi-Fi connect failed"); return; }
   wifiLink_.store(2); wifiLastResult_.store(2);
   if(scanLock_) { xSemaphoreTake(scanLock_, portMAX_DELAY); wifiRssi_ = static_cast<int16_t>(WiFi.RSSI()); snprintf(wifiIp_, sizeof(wifiIp_), "%s", WiFi.localIP().toString().c_str()); xSemaphoreGive(scanLock_); }
+  ws.wifiRssi = wifiRssi_;
   ws.wifiConnected = true; send(ws);
   Serial.printf("[net] Wi-Fi connected: %s rssi=%d (OTA window)\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
   bool haveValidTime = time(nullptr) >= kMinEpoch;
@@ -482,6 +483,7 @@ void NetworkService::taskLoop() {
     }
     wifiLink_.store(2); wifiLastResult_.store(2);
     if(scanLock_) { xSemaphoreTake(scanLock_, portMAX_DELAY); wifiRssi_ = static_cast<int16_t>(WiFi.RSSI()); snprintf(wifiIp_, sizeof(wifiIp_), "%s", WiFi.localIP().toString().c_str()); xSemaphoreGive(scanLock_); }
+    ws.wifiRssi = wifiRssi_;
     ws.wifiConnected = true; send(ws);
     Serial.printf("[net] Wi-Fi connected: %s rssi=%d\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
 
